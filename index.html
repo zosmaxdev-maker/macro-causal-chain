@@ -169,9 +169,8 @@ const STOCKS = [
 
 const YEARS_DATA = {
 
-// ============================================================
-// 2022 - 通胀加息周期
-// ============================================================
+// 2022 改写版 - 完整可粘贴
+// 核心升级：每个事件从「事件→反应」变成「T-1 共识 vs 实际 = 预期差 → 反应」
 '2022': {
   title: '通胀失控之年',
   subtitle: '当所有因果链同时跑通',
@@ -200,13 +199,37 @@ const YEARS_DATA = {
       headline: 'Fed 转鹰，市场提前定价',
       summary: '12 月 CPI 印出 7.0%，创 40 年新高。鲍威尔在国会听证暗示更激进的紧缩路径。市场不等加息真的到来，已经先杀估值。',
       data: { cpi: '7.0%', fedRate: '0.00–0.25%', us10y: '1.78%', nasdaq: '-9%' },
+      expectations: {
+        consensus: '12 月底市场共识：Fed funds futures 隐含 2022 年加息 3-4 次（约 75-100bp），首加在 3 月或 5 月；2022 年终点利率 ≈ 0.85%。CPI 12 月 consensus 7.0%（Bloomberg）。',
+        actual: 'CPI 7.0% 符合预期，但 Powell 1/11 国会听证显著鹰派 + 1/26 FOMC 暗示 3 月加息 + 缩表「可能更早更快」。市场迅速 price in 2022 年加息 5-6 次。',
+        surprise: '✦ 鹰派意外：Fed 沟通比 12 月 dot plot 更激进，2022 终点利率预期月内从 0.85% → 1.20% (+35bp)。',
+      },
       chain: ['inflation', 'rates', 'liquidity', 'risk'],
       steps: [
-        { from: 'inflation', to: 'rates', cause: 'CPI 7.0%（40 年最高）', effect: '市场预期 Fed 必须加息', why: '通胀失控时，央行的核心工具就是加息——通过让借钱变贵，抑制消费和投资，给经济降温。CPI 越高，市场预期的加息次数就越多。' },
-        { from: 'rates', to: 'liquidity', cause: '加息预期上升', effect: '美债收益率上行（10Y 从 1.5% → 1.78%）', why: '债券价格和收益率反向。市场预期未来利率会涨，现在持有的低息债券就不值钱，被抛售导致收益率上升。这相当于「无风险回报」变高了。' },
-        { from: 'liquidity', to: 'risk', cause: '无风险收益率上升', effect: '高估值科技股遭抛售', why: '股票估值 = 未来现金流的折现。折现率（≈无风险利率+风险溢价）变高，未来现金流的现值就变低。越是「远期回报」的成长股，受伤越深——这就是「久期长」的资产。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: '12 月 CPI consensus 7.0%（Bloomberg）。市场已经定价 Fed 3 月或 5 月首加 25bp，2022 加 3-4 次。',
+          actual: 'CPI 7.0% 准点命中，但 Powell 1/11 国会听证 + 1/26 FOMC 把节奏前置——明确 3 月加息 + 缩表讨论提前。',
+          reaction: '1 月最后一周 Fed funds futures 重定价：2022 加息次数预期从 3-4 次跳到 5-6 次，2Y 国债 +30bp 单周。',
+          why: '通胀失控时央行核心工具是加息——CPI 越高、市场对终点利率的预期就越高。但真正驱动市场重定价的不是 CPI 数字本身（已 price in），是 Fed 沟通鹰派**程度**超出 dot plot。',
+        },
+        {
+          from: 'rates', to: 'liquidity',
+          expected: 'T-1 已 price in 的加息路径对应 10Y 公允价值约 1.75%。',
+          actual: 'Fed 路径前置 + 缩表预期提前 → 10Y 从 1.51% (12/31) → 1.78% (1/31)，月内 +27bp。',
+          reaction: 'MOVE 指数（债券波动率）从 78 → 92，反映债市对「Fed 节奏不确定」定价上升。',
+          why: '10Y 收益率 ≈ 未来 10 年平均短期利率的预期 + 期限溢价。加息路径前置 + 缩表 = 期限溢价同时上行。这相当于「无风险回报」整条曲线被抬高。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: '基于 10Y ≈ 1.75% 的折现率，纳指 2022 年开年合理估值已经反映。',
+          actual: '10Y 比共识多涨 ~25bp + 缩表预期 → 高久期资产被强制重估值。',
+          reaction: '纳指 1 月 -9.0%（自 2008 年 1 月以来最差开局），ARKK -20%，10x P/S SaaS 板块跌幅普遍 -25~30%。',
+          why: '股票估值 = 未来现金流折现。折现率多涨 25bp，对久期 15-20 年的成长股估值压缩 ≈ 20-30%。最远期、最不盈利、最纯估值游戏的资产首当其冲。',
+          feedback: '股价下跌触发被动产品（ARKK、TIGR 散户账户）赎回 → 基金被迫卖出 → 跌幅加剧。1 月最后一周 ARKK 单周 -10%，30% 跌幅由赎回潮放大。',
+        },
       ],
-      insight: '市场是预期机器。Fed 还没动手，纳指当月已跌 9%。这就是「价格领先于政策」——你看到新闻时，价格往往已经反映了。',
+      insight: '市场是预期机器。Fed 还没动手，纳指当月已跌 9%——但这 9% 跌幅不是 CPI 7.0% 引起的（已 price in），是 Fed 沟通比 dot plot 鹰 35bp 引起的。新手要学的不是「通胀高股票跌」，是「实际 - 预期 = 反应」。',
     },
     {
       month: 'Feb', monthCN: '二月',
@@ -214,13 +237,36 @@ const YEARS_DATA = {
       headline: '地缘冲击叠加通胀',
       summary: '2 月 24 日俄罗斯入侵乌克兰。原油从 90 飙至 120 美元，小麦、镍、化肥同步暴涨。原本的通胀问题瞬间升级为「能源 + 粮食」的双重冲击。',
       data: { cpi: '7.9%', fedRate: '0.00–0.25%', us10y: '1.83%', nasdaq: '-3%' },
+      expectations: {
+        consensus: 'T-1 共识：2 月初国际关系专家调查（n=362）虽有 56% 认为俄会动武，但金融市场基本不定价——油价 90 美元只含 ~5-10 美元的「俄乌风险溢价」，VIX ≈ 24，标普期货稳定。市场主线还在「Fed 鹰派」上。',
+        actual: '2/24 全面入侵，规模和速度超出几乎所有 base case。西方 48 小时内宣布 SWIFT 制裁 + 冻结俄央行 6300 亿外储，俄断供威胁同步发酵。',
+        surprise: '✦ 几乎纯 left-field surprise：金融市场 price in 的是「边境对峙 + 部分制裁」，actual 是「全面战争 + 历史级制裁 + 储备货币武器化」。',
+      },
       chain: ['inflation', 'dollar', 'risk'],
       steps: [
-        { from: 'inflation', to: 'inflation', cause: '俄罗斯（全球第二大石油出口国）遭制裁', effect: '原油从 90 → 120 美元，天然气、小麦、化肥全面暴涨', why: '通胀有两种来源：①「需求端」——大家手里钱多了拼命买；②「供给端」——东西本身变少或运不出来。这次是典型的供给冲击，而且 Fed 加息对它毫无办法——加息不能让俄罗斯重新出口石油。' },
-        { from: 'inflation', to: 'risk', cause: '滞胀风险上升（高通胀 + 低增长）', effect: '风险资产承压，资金涌向避险资产', why: '滞胀是最难处理的宏观环境——降息会让通胀更失控，加息会让经济衰退。市场不知道 Fed 该怎么走，于是干脆离开风险资产，去买黄金、美元、短期国债这类「无论发生什么都不会太亏」的资产。' },
-        { from: 'risk', to: 'dollar', cause: '全球避险情绪 + 美国能源自给率高', effect: '美元指数走强，欧元、日元相对走弱', why: '当世界乱套时，资金会涌向「最不坏的选择」——美元。原因有三：①美元是全球储备货币；②美国能源自给，受冲击小；③美国是战争的「外部观察者」而非参与者。这就是美元的「避风港属性」。' },
+        {
+          from: 'inflation', to: 'inflation',
+          expected: 'T-1 共识：油价 90 美元已含部分地缘溢价，市场基准情景是「外交 deescalation」，2022 年油价中枢 80-85 美元。',
+          actual: 'Brent 一周内 90 → 120（+33%），3/8 一度冲到 139。天然气 TTF 三天涨 60%，小麦芝商所连续涨停 +40%，镍 LME 单日 +250%（被迫停盘）。',
+          reaction: '5Y breakeven 通胀预期从 2.95% → 3.55%（月内 +60bp），创 2003 年以来新高。HY 信用利差（BAML HY OAS）从 343bp → 421bp。',
+          why: '通胀有两种来源：①需求端（钱多）②供给端（货少）。这次是典型供给冲击——而且 Fed 加息对它毫无办法（加息不能让俄罗斯重新出口石油）。市场被迫把「Fed 紧缩 + 通胀仍可能继续上行」同时定价。',
+        },
+        {
+          from: 'inflation', to: 'risk',
+          expected: 'T-1 共识：滞胀概率被认为是「尾部风险」，标普 EPS 2022 consensus 仍维持 +9%。',
+          actual: '滞胀情景从尾部跳到主线：高油价压消费 + Fed 必须继续加息 → 增长 + 估值同时被压。',
+          reaction: 'VIX 一周内从 27 → 36，2/24 当日纳指开盘 -3.5%、收盘竟反弹 +3.3%（典型「利空出尽」假反弹）。当月纳指 -3.4%，3 月延续杀跌。',
+          why: '滞胀是最难处理的宏观环境——降息会让通胀更失控，加息会让经济衰退。市场不知道 Fed 该怎么走，于是离开风险资产。短线「利空出尽」反弹是反身性反应，不是趋势反转。',
+        },
+        {
+          from: 'risk', to: 'dollar',
+          expected: 'T-1 共识：美元指数 DXY 96-97 区间震荡，市场预期欧洲加息预期会支撑欧元。',
+          actual: '欧洲能源安全骤变 + 战争前线在欧洲门口 → 欧元被抛售。DXY 从 96 → 99（+3%），欧元 1.13 → 1.10。',
+          reaction: '黄金从 1900 → 2050 美元（+8%），10Y TIPS 实际利率从 -0.55% 升至 -0.42%（避险买盘 + 通胀预期上升的混合）。',
+          why: '当世界乱套时，资金涌向「最不坏的选择」——美元。原因有三：①美元是全球储备货币；②美国能源自给，受冲击小；③美国是战争的「外部观察者」而非参与者。这是美元的「避风港属性」。',
+        },
       ],
-      insight: '通胀的来源不只是「印钱太多」。供应冲击同样可以推高通胀，而它对 Fed 来说几乎无解。这一年通胀的「顽固性」很大程度上来自这次能源冲击。',
+      insight: '这是教科书级的 left-field event：市场几乎完全没有 price in。给新手的核心 takeaway——**当事件本身完全在共识之外时，反应不是「重定价 X bp」，而是「整个 base case 被重写」**。这种事件无法预判，但你能学到的是：永远留一份对冲（黄金、长波动率、避险资产）来 absorb 这种 fat tail。',
     },
     {
       month: 'Mar', monthCN: '三月',
@@ -228,13 +274,37 @@ const YEARS_DATA = {
       headline: '首次加息 25bp，正式开局',
       summary: '3 月 16 日 Fed 首次加息 25 个基点。这是 2018 年以来首次加息。点阵图显示年内还要加 6 次。市场短线反弹（利空出尽），但债券收益率快速上行。',
       data: { cpi: '8.5%', fedRate: '0.25–0.50%', us10y: '2.32%', nasdaq: '+3%' },
+      expectations: {
+        consensus: 'T-1 共识：3 月会议前 CME FedWatch 显示 25bp 概率 ~95%，2022 年内累计加息预期 ~7 次（175bp），2022 年底终点利率 ≈ 1.9%。dot plot 12 月版本显示 2022 终点 0.9%。',
+        actual: '3/16 加息 25bp（符合）。但点阵图大跳：2022 终点利率从 12 月的 0.9% 跳到 1.9%（+100bp），且 8 位委员认为应超过 7 次。Powell 5 月可能 50bp。',
+        surprise: '✦ 鹰派意外（dot plot vs market）：dot plot 中位数从 0.9% → 1.9%，与市场已 price in 的 1.9% 大致重合，但「分布右偏」+ Powell 暗示 50bp 让市场进一步上调。',
+      },
       chain: ['rates', 'treasury', 'risk'],
       steps: [
-        { from: 'rates', to: 'rates', cause: 'Fed 加息 25bp（2018 年来首次）', effect: '联邦基金利率从 0–0.25% → 0.25–0.50%', why: '联邦基金利率是「银行之间隔夜借钱的利率」，它是所有美国利率的基准——你的房贷、信用卡、企业贷款都以它为锚定。Fed 调整它，等于调整了「全美国的钱的价格」。' },
-        { from: 'rates', to: 'treasury', cause: '点阵图显示年内还要加 6 次', effect: '10 年期国债收益率从 1.83% → 2.32%', why: '10 年期国债收益率 ≈ 未来 10 年「平均短期利率」的预期。Fed 说要持续加息，市场就把未来 10 年的利率预期向上调整，反映在 10Y 收益率上。' },
-        { from: 'risk', to: 'risk', cause: '「靴子落地」+ 加息节奏温和', effect: '股市短线反弹，纳指当月 +3%', why: '市场最怕不确定性。一旦 Fed 终于动手且节奏「符合预期」，短期不确定性消除，资金会回流博反弹。但这只是「情绪修复」，不是「趋势反转」。' },
+        {
+          from: 'rates', to: 'rates',
+          expected: 'T-1 共识：3 月 25bp 已 95% price in（CME FedWatch），市场关注重点已从「加不加」转向「点阵图给到哪」。',
+          actual: '加息 25bp 落地，dot plot 中位数从 0.9% → 1.9%（+100bp 跳升）追平市场，且偏鹰分布暗示更激进路径。',
+          reaction: 'Fed funds futures 隐含 5 月 50bp 概率从 30% → 75%（一周内）。2022 累计加息预期升到 8-9 次。',
+          why: '联邦基金利率是「银行之间隔夜借钱的利率」，它是所有美国利率的基准。Fed 调整它，等于调整了「全美国的钱的价格」。但对市场更重要的不是单次幅度，是 Fed「沟通的路径」——Powell 暗示加速本身就是个 hawkish signal。',
+        },
+        {
+          from: 'rates', to: 'treasury',
+          expected: 'T-1 共识：基于 dot plot 0.9% 终点，10Y 公允价值 ≈ 2.0%（月初 1.83%）。',
+          actual: 'dot plot 跳到 1.9% 终点 + 缩表前置 → 10Y 月内从 1.83% → 2.32%（+49bp）。2Y 暴涨更猛：1.43% → 2.28%（+85bp）。',
+          reaction: '2s10s 利差从 +40bp 压缩到 +4bp，月底一度短暂倒挂。MOVE 指数冲到 130（年内新高）。',
+          why: '10Y 收益率 ≈ 未来 10 年「平均短期利率」的预期。Fed 说要持续加息，市场把未来 10 年的利率预期向上调整。短端比长端反应更猛——因为短端跟着 Fed 走，长端还要看「Fed 会不会加过头引发衰退」。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: 'T-1 共识：「靴子落地」剧本——加息符合预期 + 不确定性消除 → 短线情绪修复。',
+          actual: '剧本兑现：纳指 3 月 +3.4%（年内最强单月）。',
+          reaction: '纳指反弹至 14500（前高的 95%），TSLA +24%、NVDA +18%——成长股 dead cat bounce。',
+          why: '市场最怕不确定性。Fed 终于动手且首次幅度温和，短期不确定性消除，资金回流博反弹。但这只是「情绪修复」，不是「趋势反转」——这种「靴子落地反弹」是熊市第一波 trap，4 月就被打回去。',
+          feedback: '反弹本身让市场低估了 Fed 后续路径，4 月 Powell 的鹰派言论反而被放大解读 → 4 月纳指 -13.3%，把 3 月反弹完全吞没。',
+        },
       ],
-      insight: '「利空出尽」只是短期情绪。真正的杀伤还没开始——加息是个过程，不是事件。',
+      insight: '「利空出尽」只是短期情绪。新手要学：dot plot 中位数 = Fed 自己说的路径，市场 price in 的 = 期货曲线，两者的 gap 决定 reaction 方向。3 月这次 dot plot 跳了 100bp 追上市场——表面是 catch up，实际暗示 Fed 比市场更鹰。',
     },
     {
       month: 'Apr', monthCN: '四月',
@@ -242,13 +312,37 @@ const YEARS_DATA = {
       headline: 'Netflix 单日 -35%',
       summary: 'Netflix 4 月 19 日财报披露流失 20 万用户（10 年来首次净流失），股价单日暴跌 35%。市场开始意识到：「成长股」的故事，可能并不是永远成长。',
       data: { cpi: '8.3%', fedRate: '0.25–0.50%', us10y: '2.93%', nasdaq: '-13%' },
+      expectations: {
+        consensus: 'T-1 共识：分析师预期 Netflix Q1 净增 280 万用户（部分 sell-side estimate 高达 +400 万），EPS $2.89 / 营收 $7.93B（Refinitiv）。Q2 guidance 共识 +250 万用户。整个 FAANG 板块仍被给予「永续增长」估值（NFLX forward PE ~30x）。',
+        actual: 'Netflix 实际 Q1 净流失 20 万用户（10 年首次），且 Q2 guidance 给出 -200 万用户（vs 共识 +250 万，差 450 万）。EPS $3.53（beat）但增长故事被击穿。',
+        surprise: '✦ 极端鸽派 surprise（用户面）：Q1 vs 共识差 -300 万用户，Q2 guidance vs 共识差 -450 万。EPS beat 但市场只看用户数。',
+      },
       chain: ['rates', 'risk', 'cycle'],
       steps: [
-        { from: 'rates', to: 'cycle', cause: '利率上升 + 疫情红利消退', effect: '科技公司的「永远高增长」叙事开始动摇', why: '低利率时代（2020-2021），市场愿意为成长股付极高的 PE（甚至 100 倍），因为「未来现金流便宜」。利率一上升，远期现金流的现值崩塌，市场重新审视：这些公司真的能维持高增长吗？' },
-        { from: 'cycle', to: 'risk', cause: 'Netflix 用户净流失（10 年首次）', effect: '单日 -35%，引发 FAANG 集体重估', why: '一个标志性事件可以改变整个板块的「叙事」。Netflix 流失用户说明：疫情期间的「居家红利」是一次性的。市场开始用「成熟期公司」的标准给科技股估值——估值倍数被腰斩。' },
-        { from: 'risk', to: 'risk', cause: '科技龙头集体杀估值', effect: '纳指当月 -13%，VIX 破 30', why: '当市场最大的几家公司都开始下跌时，恐慌会扩散——基金被迫减仓，散户开始止损，杠杆头寸被强平。下跌本身会引发更多下跌，这叫「负反馈循环」。' },
+        {
+          from: 'rates', to: 'cycle',
+          expected: 'T-1 共识：成长股 forward PE 在加息环境下应「温和压缩」，从 30x → 25x，跌幅 ~15%。市场已部分定价。',
+          actual: '10Y 4 月从 2.32% → 2.93%（+61bp，本年最大单月升幅）—— 折现率压力远超预期 + Netflix 击穿增长叙事 → 估值范式被强制切换。',
+          reaction: '高久期 SaaS（Snowflake、Datadog、Cloudflare）月内 -25~35%，10x P/S 板块整体回到 2020 年初水平。',
+          why: '低利率时代（2020-2021），市场愿意为成长股付极高的 PE（甚至 100 倍），因为「未来现金流便宜」。利率上升 + 增长故事失效双杀——前者压折现率，后者压未来现金流，两个分母同时变。这是 2022 杀估值最猛的 setup。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：Netflix 财报会平稳，疫情红利会从 +800 万/季逐步回归到 +300-400 万/季。',
+          actual: '一份财报戳破整个板块的「居家红利可持续」叙事。Netflix 单日 -35%（蒸发 540 亿市值）。',
+          reaction: '当周 FAANG 集体重估：NFLX -35%、META -8%、AMZN -14%、GOOGL -8%。Q2 财报预期被全面下调，2022 EPS 共识从年初 +9% 砍到 +5%。',
+          why: '一个标志性事件可以改变整个板块的「叙事」。Netflix 流失用户说明：疫情期间的「居家红利」是一次性的。市场开始用「成熟期公司」的标准给科技股估值——估值倍数被腰斩。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: 'T-1 共识：4 月历史上是「财报季偏正面」月份（季节性 +1.5%），市场情绪温和。',
+          actual: 'Netflix 引发的板块重估 + Powell 4/21 IMF 演讲明确 5 月 50bp → 月内 -13.3%。',
+          reaction: '纳指 4 月 -13.3%（2008 年 10 月以来最差单月），VIX 破 33，Russell 2000 -10%。',
+          why: '当市场最大的几家公司都开始下跌，恐慌会扩散——基金被迫减仓，散户止损，杠杆头寸被强平。下跌引发更多下跌，这叫「负反馈循环」。',
+          feedback: 'NFLX 的「叙事破灭」事件被推广到所有「故事股」——Coinbase、Roblox、Peloton、Robinhood 当月跌幅 -25~40%。市场进入「证伪叙事」阶段：每家公司都要重新证明自己。',
+        },
       ],
-      insight: '低利率时代结束的真正信号，不是 Fed 加息，而是「成长神话」被一个个具体的财报戳破。每个时代的明星股，都是那个时代宏观环境的产物。',
+      insight: '低利率时代结束的真正信号，不是 Fed 加息（已 price in），而是「成长神话」被一个个具体的财报戳破——而戳破的方式是「用户/订阅 vs 共识差」这种最难造假的硬数字。新手框架：成长股财报看「指引差」（Guidance vs Consensus），不看「EPS beat/miss」。Netflix EPS beat 22%，照样跌 35%。',
     },
     {
       month: 'May', monthCN: '五月',
@@ -256,13 +350,38 @@ const YEARS_DATA = {
       headline: 'Fed 双管齐下',
       summary: '5 月 4 日 Fed 加息 50bp，同时宣布从 6 月开始每月缩表 475 亿。同月，Crypto 世界的 Terra/Luna 在一周内归零，蒸发 400 亿美元。',
       data: { cpi: '8.6%', fedRate: '0.75–1.00%', us10y: '2.94%', nasdaq: '-2%' },
+      expectations: {
+        consensus: 'T-1 共识：5/4 会议前 CME FedWatch 显示 50bp 概率 ~99%（已完全 price in），但 75bp 暗黑情景被市场担忧（约 15% 概率定价进 6 月期货）。Powell 是否「open 75bp」是核心 swing factor。',
+        actual: '5/4 加息 50bp（符合），但 Powell 在记者会明确说「75bp not actively considering」—— 短线鸽派 surprise。市场当日 SP500 +2.99%、纳指 +3.2%。然而第二天 5/5 完全反转 -3.6%，因为市场重新意识到「即使每次 50bp，年内累计加 200bp 仍很狠」。',
+        surprise: '✦ 短线鸽派 → 隔日鹰派重定价：Powell 排除 75bp 的话只让市场嗨了 24 小时。同月 5/9 Terra/Luna 崩盘是 left-field 事件。',
+      },
       chain: ['rates', 'liquidity', 'risk', 'treasury'],
       steps: [
-        { from: 'rates', to: 'rates', cause: '加息幅度从 25bp → 50bp', effect: '加息速度翻倍，市场紧缩预期升级', why: '加息节奏加快本身就是个信号——Fed 认为通胀比之前判断的更严重。25bp 是「正常步伐」，50bp 是「赶时间」，75bp 是「紧急救火」。市场会从节奏读出 Fed 的焦虑程度。' },
-        { from: 'rates', to: 'liquidity', cause: '同时宣布缩表 QT（每月减 475 亿）', effect: '美联储资产负债表开始萎缩', why: '加息让钱「变贵」，缩表让钱「变少」——这是两件不同的事。Fed 缩表方式是：让到期的国债不再续投，相当于从市场抽走现金。资产负债表从 9 万亿开始往下走。' },
-        { from: 'liquidity', to: 'risk', cause: 'Terra/Luna 一周归零', effect: 'Crypto 市场恐慌，资金从风险资产撤离', why: '低利率时代的杠杆结构在流动性收紧时最先暴露。Terra 的「算法稳定币」依赖持续的资金涌入维持锚定，一旦市场情绪转向，挤兑会瞬间撕开庞氏特征。Luna 从 116 美元跌到 0.0001 美元，用了 7 天。' },
+        {
+          from: 'rates', to: 'rates',
+          expected: 'T-1 共识：50bp 已被 99% price in，市场关注 Powell 是否暗示 75bp 进入工具箱。',
+          actual: 'Powell 5/4 明确「75bp not actively considering」→ 1 个月后（6/15）就加了 75bp。Fed 沟通 vs 行动出现明显割裂。',
+          reaction: '5/4 当日 Fed funds futures 6 月 75bp 概率从 18% 跌到 4%（鸽派定价），5/5 又冲回 20%，5 月底 CPI 后冲到 95%。',
+          why: '加息节奏加快本身就是个信号——25bp 是「正常步伐」，50bp 是「赶时间」，75bp 是「紧急救火」。市场会从节奏读出 Fed 的焦虑程度。Powell 5/4 表态后实际行动反转，这次是 Fed 公信力第一次受质疑。',
+          feedback: 'Powell「排除 75bp」→ 市场短线松一口气 → 6 月 CPI 冲 9.1% 后 Fed 被迫 75bp → 市场对 Fed forward guidance 信任度下降，开始更看 CPI 不看 Fed 嘴。',
+        },
+        {
+          from: 'rates', to: 'liquidity',
+          expected: 'T-1 共识：缩表细节（每月 475 亿，3 个月内增至 950 亿）大致符合 3 月会议纪要透露的方向。',
+          actual: '缩表 6 月正式启动，QT 节奏比 2017-2019 年那轮快 2 倍（彼时上限 500 亿/月，且分阶段推进 1 年才到位）。',
+          reaction: '美联储资产负债表从 4/13 峰值 8.965 万亿开始下滑，5 月底 8.91 万亿。10Y 期限溢价（ACM model）从 -30bp 升至 -10bp。',
+          why: '加息让钱「变贵」，缩表让钱「变少」——这是两件不同的事。Fed 缩表方式是：让到期的国债不再续投，相当于从市场抽走现金。两者叠加才是真正的杀估值利器。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: 'T-1 共识：Crypto 在 BTC 38000 附近震荡（已较 11 月 69000 高位 -45%），UST 作为算法稳定币市值 180 亿、被认为「过大不能倒」。',
+          actual: '5/7-5/12 一周内 UST 从 $1 → $0.10，LUNA 从 $80 → $0.0001（-99.99%）。算法稳定币模型瞬间证伪，蒸发 600 亿美元。',
+          reaction: 'BTC 一周内从 38000 → 27000（-29%），ETH -35%。Crypto 总市值从 1.7 万亿 → 1.2 万亿。Coinbase 月内 -50%。',
+          why: '低利率时代的杠杆结构在流动性收紧时最先暴露。UST 的「算法稳定币」依赖持续资金涌入维持锚定，一旦市场情绪转向，挤兑会瞬间撕开庞氏特征。Anchor protocol 上 140 亿 UST 的 20% APY 本身就是不可持续的——只有新钱进来才能付旧钱利息。',
+          feedback: 'UST 崩盘 → Crypto 整体信任危机 → 三箭资本（3AC）持有 LUNA 大额头寸暴雷 → 6 月 Voyager、7 月 Celsius 接连破产，形成 Crypto 版「雷曼链式反应」，为 11 月 FTX 倒闭埋下种子。',
+        },
       ],
-      insight: '加息 ≠ 流动性收紧。加息只是「钱变贵」，缩表才是「钱变少」。两者叠加才是真正的杀估值利器。',
+      insight: '加息 ≠ 流动性收紧。加息只是「钱变贵」，缩表才是「钱变少」。两者叠加才是真正的杀估值利器。同时这个月教会一件事：Powell 的 forward guidance 也会失效——「75bp not considering」一个月后就食言。新手框架：当数据（CPI）和 Fed 嘴（Powell 表态）矛盾时，市场最终会跟数据走。',
     },
     {
       month: 'Jun', monthCN: '六月',
@@ -270,28 +389,83 @@ const YEARS_DATA = {
       headline: '通胀逼宫，Fed 史诗级加速',
       summary: '6 月 10 日 CPI 印出 9.1%，是 40 年最高。6 月 15 日 Fed 加息 75bp，1994 年以来最大单次幅度。',
       data: { cpi: '9.1%', fedRate: '1.50–1.75%', us10y: '3.49%', nasdaq: '-9%' },
+      expectations: {
+        consensus: 'T-1 共识：6/10 CPI 公布前 Bloomberg consensus 8.8%（YoY），核心 CPI 5.7%。6/15 FOMC 会议前市场预期 50bp（CME FedWatch 概率 ~95%），75bp 概率 <5%。Fed 6 月 dot plot 终点利率预期 ~3.4%（年底）。',
+        actual: 'CPI 9.1%（vs 8.8% consensus，+0.3 鹰派 surprise）。CPI 出来后 6/13 周一 WSJ 提前放风 75bp，6/15 Fed 加 75bp（vs 5/4 Powell 明确排除）。dot plot 终点利率跳到 3.4% 年底，1.7% → 3.4% 等于「年内还要加 170bp」。',
+        surprise: '✦ 三连鹰派 surprise：CPI +0.3 超预期 → Fed forward guidance 食言 → dot plot 跳 +75bp。这是 Fed 公信力受冲击的关键月。',
+      },
       chain: ['inflation', 'rates', 'liquidity', 'risk', 'treasury'],
       steps: [
-        { from: 'inflation', to: 'inflation', cause: 'CPI 跳升至 9.1%', effect: '通胀预期从「可控」转向「失控」', why: 'CPI 不只是当月数据，它会重塑「未来通胀预期」——而预期本身会推动通胀。员工要求涨薪、企业提前涨价、消费者抢购囤货，这些行为会进一步推高通胀。一旦预期失控，遏制通胀的难度会几何级上升。' },
-        { from: 'inflation', to: 'rates', cause: 'Fed 公信力受质疑', effect: 'Fed 必须用更激进的加息「找回话语权」', why: 'Fed 的核心资产是「市场相信它能控制通胀」。CPI 一直超预期就是在打 Fed 的脸。这时候必须用超预期的鹰派行动证明自己——这就是为什么 6 月加息 75bp。' },
-        { from: 'rates', to: 'treasury', cause: '终点利率预期从 3% → 4%+', effect: '10Y 国债收益率冲到 3.49%', why: '10Y 收益率反映「未来 10 年平均利率」的预期。Fed 越鹰，市场对未来利率的中位数预期就越高，10Y 收益率就越高。这又会反过来压低所有以它为折现率的资产价格。' },
-        { from: 'liquidity', to: 'risk', cause: '加息 + 缩表 + 高通胀的「三杀」', effect: '比特币从 30000 → 19000，纳指 -9%', why: '高风险资产是流动性最敏感的「末梢神经」。当市场里的钱在变少、变贵、还跟不上物价，最先被抛弃的就是「不产生现金流的纯估值游戏」。' },
+        {
+          from: 'inflation', to: 'inflation',
+          expected: 'T-1 共识：CPI 5 月已经 8.6%，市场预期 6 月报 8.8%（已开始环比降温）。「通胀达峰」叙事在 5 月开始萌芽。',
+          actual: 'CPI 9.1%（YoY），核心 CPI 5.9%。「峰值通胀」叙事被瞬间证伪，市场开始定价「通胀更顽固」。',
+          reaction: 'CPI 公布当日（6/10）SP500 -2.9%，5Y breakeven inflation +25bp，密歇根大学 5-10 年通胀预期跳到 3.3%（11 年新高）—— Fed 最怕的「通胀预期脱锚」信号。',
+          why: 'CPI 不只是当月数据，它会重塑「未来通胀预期」——而预期本身会推动通胀。员工要求涨薪、企业提前涨价、消费者抢购囤货，这些行为会进一步推高通胀。一旦预期失控，遏制通胀的难度会几何级上升。这就是为什么密歇根 5-10Y 预期跳到 3.3% 直接逼 Fed 出手。',
+          feedback: '通胀预期脱锚 → Fed 必须用「shock therapy」找回锚定 → 75bp + 鹰派 dot plot → 短期通胀预期回落（7 月密歇根 5-10Y 预期回到 2.9%）。Fed 的 credibility crisis 用一次激进行动 reset。',
+        },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'T-1 共识：Fed 6 月 50bp 已 95% price in，dot plot 终点利率会从 3 月的 1.9% 上调到 ~2.8%。',
+          actual: 'Fed 6/15 加息 75bp（1994 年以来最大单次），dot plot 跳到 3.4% 年底 + 3.8% 2023 终点。Powell 记者会明确：「未来会议 50 或 75 都在桌上」。',
+          reaction: 'Fed funds futures 终点利率预期从 3.5% → 4.0%（一周内）。2Y 国债从 2.79% → 3.43%（+64bp 一周）。',
+          why: 'Fed 的核心资产是「市场相信它能控制通胀」。CPI 一直超预期就是在打 Fed 的脸。Powell 5/4「75bp not considering」一个月后就食言——必须用超预期的鹰派行动证明自己，这是 Fed 的「reset credibility」机制。',
+        },
+        {
+          from: 'rates', to: 'treasury',
+          expected: 'T-1 共识：基于 dot plot 2.8% 终点，10Y 公允价值 ≈ 3.0%。',
+          actual: '终点利率重定价到 3.8% → 10Y 6/14 冲到 3.49%（11 年新高）。',
+          reaction: '30Y 房贷利率单周从 5.55% → 5.78%（freddie mac），创 2008 年以来最高。HY 信用利差冲到 569bp（年内峰值）。',
+          why: '10Y 收益率反映「未来 10 年平均利率」的预期。Fed 越鹰，未来利率中位数预期越高，10Y 越高。这又会反过来压低所有以它为折现率的资产价格。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: 'T-1 共识：基于「Fed 50bp + 缓和路径」，BTC 合理估值 25000-30000，纳指见底信号需要看 Fed 转鸽。',
+          actual: '加息 + 缩表 + 通胀失控的「三杀」叠加 → 风险资产强制重估。',
+          reaction: 'BTC 6 月从 30000 → 19000（-37%），3AC 6/15 被强平，5/9 Terra 崩盘的余震继续传染。纳指 -8.7%、SP500 -8.4%（年内最差单月之一）。',
+          why: '高风险资产是流动性最敏感的「末梢神经」。当市场里的钱在变少、变贵、还跟不上物价，最先被抛弃的就是「不产生现金流的纯估值游戏」。',
+          feedback: '3AC 6/15 默认 → Voyager、Celsius 也暴雷 → Crypto lender 链式爆破 → Genesis、BlockFi 被波及。这次「Crypto 版雷曼时刻」奠定了 11 月 FTX 倒闭的债务基础。',
+        },
       ],
-      insight: '七概念全部联动的经典时刻。通胀失控 → 利率被迫加速 → 流动性急剧收缩 → 风险偏好崩溃 → 高 Beta 资产先死。把这一个月的链条理解透了，就理解了 2022 年的核心剧本。',
+      insight: '六月是「教科书级预期差」案例。新手框架要记住三点：①CPI 看 vs Bloomberg consensus 的偏差（+0.3 = 强鹰派）②Fed forward guidance 不可信，市场最终跟 CPI 走 ③dot plot 跳幅 = Fed 自己承认「我之前太鸽」。这一个月的链条理解透了，就理解了 2022 整个剧本——通胀预期失控 → Fed 公信力受质疑 → Fed 必须激进 → 流动性急速收紧 → 风险资产末梢神经先死。',
     },
     {
       month: 'Jul', monthCN: '七月',
-      title: '收益率曲线倒挂深化',
-      headline: '债市发出衰退警告',
-      summary: '2 年期国债收益率超过 10 年期，且差距持续扩大——这就是「收益率曲线倒挂」。历史上每次倒挂之后，6-18 个月内都发生过衰退。',
+      title: '收益率曲线倒挂深化 + Fed 转鸽预期',
+      headline: '债市发出衰退警告，股市反弹押 pivot',
+      summary: '2 年期国债收益率超过 10 年期，且差距持续扩大——这就是「收益率曲线倒挂」。同时 Q2 GDP 二度负增长 + Fed 7/27 加 75bp 后 Powell 措辞偏温和，市场押注「Fed 即将转鸽」，纳指反弹 12%。',
       data: { cpi: '8.5%', fedRate: '2.25–2.50%', us10y: '2.65%', nasdaq: '+12%' },
+      expectations: {
+        consensus: 'T-1 共识：6 月 CPI 9.1% 后市场一度 price in 7/27 会议 100bp（CME FedWatch 7 月初 100bp 概率 ~80%），月中回落到 75bp 共识（概率 ~75%）。终点利率预期 ~3.9% 年底。',
+        actual: '7/27 加息 75bp（符合月中共识，但短线对此前 100bp 担忧而言是「鸽派」）。Powell 记者会措辞「at some point will be appropriate to slow the pace」+ 「rates are now at neutral」—— 被市场解读为「pivot 信号」。',
+        surprise: '✦ 鸽派 surprise（措辞 vs 行动）：行动 75bp 符合预期，但 Powell「中性利率已到」+「将来某时会放慢」让市场 price in 9 月降速（50bp）。事后看是市场的 wishful thinking。',
+      },
       chain: ['rates', 'treasury', 'cycle'],
       steps: [
-        { from: 'rates', to: 'treasury', cause: 'Fed 短期内激进加息', effect: '短端利率（2Y）快速上行至 2.9%', why: '2 年期国债对 Fed 政策最敏感——它反映的是「未来 2 年」的利率预期，几乎等于跟着 Fed 走。' },
-        { from: 'treasury', to: 'cycle', cause: '长端利率（10Y）反而走低', effect: '2Y > 10Y，曲线倒挂', why: '10Y 反映「未来 10 年」的平均利率。它走低意味着市场认为：Fed 加息会引发衰退，所以未来不得不降息。「现在加得越狠 → 未来降得越多」，这就是倒挂的本质——市场在预测衰退。' },
-        { from: 'cycle', to: 'risk', cause: '历史上每次倒挂都先于衰退', effect: '市场短线反弹（基于「Fed 会降息」的押注）', why: '股市反弹 12% 看似矛盾，其实是市场押注「衰退会迫使 Fed 转鸽」。这种「坏消息就是好消息」的反弹叫熊市反弹，后面 8 月 Powell 一句话就把它打回去。' },
+        {
+          from: 'rates', to: 'treasury',
+          expected: 'T-1 共识：Fed 短端激进加息会推高 2Y 至 ~3.0-3.2%，10Y 维持在 3.0-3.2%。',
+          actual: '2Y 7 月在 2.9-3.0% 震荡，10Y 反而从 3.0% 跌到 2.65%（-35bp）—— 市场开始定价「Fed 加过头，未来会降息」。',
+          reaction: '2s10s 月底倒挂至 -22bp（2000 年以来最深倒挂之一），「衰退预测器」官方触发。Atlanta Fed GDPNow 从 +2.5% 跳水至 -1.6%（Q2 实际 -0.9%）。',
+          why: '2Y 反映 Fed 当下路径，10Y 反映「Fed 终点之后的未来」。10Y 走低意味着市场认为：Fed 加息会引发衰退，所以未来不得不降息。「现在加得越狠 → 未来降得越多」，这就是倒挂的本质——市场在预测衰退。',
+        },
+        {
+          from: 'treasury', to: 'cycle',
+          expected: 'T-1 共识：Q2 GDP advance estimate consensus +0.4%（Bloomberg），市场预期勉强保住正增长。',
+          actual: '7/28 Q2 GDP -0.9%（vs +0.4% consensus），连续两季负增长 = 「技术性衰退」。',
+          reaction: '同日（7/28）SP500 +1.2%—— 「坏消息就是好消息」反弹逻辑：经济差 → Fed 必须服软。10Y 进一步下杀至 2.65%。',
+          why: '历史上每次 2s10s 倒挂之后，6-18 个月内都发生过衰退（1989/2000/2007 三次都验证）。但「倒挂 → 衰退」的传导有 lag，期间股市可以反弹（基于 Fed 救市预期），这种反弹叫「bear market rally」。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：纳指在 11000-11500 区间震荡，市场情绪悲观。',
+          actual: 'Fed pivot 预期 + bear market rally + 7 月财报相对稳健 → 纳指月内 +12.4%（2020 年 4 月以来最强单月）。',
+          reaction: '高 beta 反弹更猛：TSLA +32%、AMZN +27%、SHOP +30%、BTC 从 19000 → 24000（+26%）。VIX 从 28 跌到 21。',
+          why: '股市反弹 12% 看似矛盾，其实是市场押注「衰退会迫使 Fed 转鸽」。这种「坏消息就是好消息」的反弹叫熊市反弹（bear market rally），后面 8 月 Powell 一句话就把它打回去。',
+          feedback: '反弹本身让市场进一步 price in pivot → 金融条件指数（FCI）8 月初放松到 2 月以来最宽 → Fed 看到这个会觉得「市场没听进去话」→ Powell 必须用 Jackson Hole 重新收紧（这就是 8 月剧本）。',
+        },
       ],
-      insight: '债市比股市更聪明。当 2Y 反超 10Y 时，债券交易员们已经在押注衰退。这是「周期」第一次清晰发声——它告诉你，我们正在进入剧本的下一幕。',
+      insight: '债市比股市更聪明。当 2Y 反超 10Y 时，债券交易员们已经在押注衰退。但新手要小心：股市反弹不是「底部确认」，而是「Fed pivot 押注」—— 当押注被证伪（8 月 Jackson Hole）时反弹会被瞬间打回去。框架：**金融条件放松 = Fed 任务未完成 = Fed 必将再次硬下来**。',
     },
     {
       month: 'Aug', monthCN: '八月',
@@ -299,76 +473,198 @@ const YEARS_DATA = {
       headline: 'Powell 八分钟，市场两万亿',
       summary: '8 月 26 日 Fed 主席 Powell 在 Jackson Hole 央行年会演讲。8 分钟，30 次提到「通胀」，明确表态「即使经济疼痛也要打通胀」。当天标普 500 跌 3.4%。',
       data: { cpi: '8.3%', fedRate: '2.25–2.50%', us10y: '3.20%', nasdaq: '-5%' },
+      expectations: {
+        consensus: 'T-1 共识：8 月初市场已 price in「Fed pivot」—— Fed funds futures 隐含 2023 年降息 50bp，终点利率预期回落到 3.7%（vs 6 月峰值 4.0%）。市场预期 Powell Jackson Hole 演讲会「温和确认软着陆路径」，措辞接近 7/27 记者会。',
+        actual: 'Powell 8/26 演讲只用 8 分钟（往年平均 30+ 分钟），1305 字（往年 3140 字平均），措辞极硬：「pain to households and businesses」、「historical record cautions strongly against prematurely loosening」、「must keep at it until the job is done」。',
+        surprise: '✦ 极端鹰派 surprise（措辞 vs market expectations）：市场原本期待「微鹰确认」，actual 是「短促硬鹰击碎 pivot 押注」。这是 2022 年最大的「沟通预期差」事件。',
+      },
       chain: ['rates', 'risk', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: '7 月「Fed 转鸽」预期已经计价', effect: '市场反弹了一个月，估值修复', why: '前面我们说过——市场是预期机器。7 月那波反弹本质是赌「Fed 看到衰退信号会服软」。这个预期推高了股价，但它本身只是一个赌注，没有政策面的支持。' },
-        { from: 'rates', to: 'risk', cause: 'Powell 明确表态「经济疼痛也要打通胀」', effect: '「Fed 转鸽」预期被瞬间击碎', why: 'Powell 这次演讲特别短（8 分钟），措辞特别硬。他知道市场在赌他服软，他必须用最强烈的信号告诉市场：别赌，我不会救你们。这种「沟通」本身就是货币政策工具。' },
-        { from: 'risk', to: 'cycle', cause: '市场被迫重新定价「终点利率」', effect: '终点利率预期从 3.5% → 4.5%+', why: '一次央行行长的演讲，可以让市场对未来 12 个月的利率路径预期整体上移 100bp。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：「Fed 转鸽」预期已经计价 7-8 月反弹 17%（6 月底到 8 月中），纳指从 10646 反弹到 13128。',
+          actual: 'Powell 8/26 演讲让 pivot 预期 8 分钟内被击碎。同日 Fed funds futures 2023 年「降息」预期被全部抹除，反而开始 price in 2023 维持高位。',
+          reaction: '8/26 当日：SP500 -3.37%、纳指 -3.94%（一天蒸发 1.25 万亿美元市值）、福布斯前 500 富豪一天损失 780 亿。VIX 一天从 21 跳到 26。',
+          why: '前面我们说过——市场是预期机器。7 月那波反弹本质是赌「Fed 看到衰退信号会服软」。这个预期推高了股价，但它本身只是一个赌注，没有政策面的支持。当政策面用最直接的方式说「我不会救你们」时，反弹的整个估值基础消失。',
+        },
+        {
+          from: 'rates', to: 'risk',
+          expected: 'T-1 共识：终点利率预期 ~3.7%，2023 会有 50bp 降息空间。',
+          actual: 'Powell 演讲后市场被迫重新定价——2023 年降息预期归零，终点利率上调到 ~4.0%。',
+          reaction: '2Y 国债从 3.4% 单周升至 3.5%（+10bp），10Y 从 3.04% → 3.20%（+16bp 月内）。月底 Fed funds futures 9 月 75bp 概率从 50% → 75%。',
+          why: 'Powell 这次演讲特别短（8 分钟），措辞特别硬。他知道市场在赌他服软，他必须用最强烈的信号告诉市场：别赌，我不会救你们。**演讲的「短」本身就是 hawkish signal**——没有 caveat，没有「但是」，没有「数据相关」的弹性话术。',
+          feedback: '市场不信 Powell 7/27 措辞 → 反弹定价 pivot → Powell 必须用 Jackson Hole 强力反击 → 反弹被击碎 → 市场学到「不要再赌 pivot」→ 9 月 dot plot 跳到 4.6% 才被「认真对待」。',
+        },
+        {
+          from: 'risk', to: 'cycle',
+          expected: 'T-1 共识：终点利率 3.7%。',
+          actual: '一次央行行长的演讲 → 终点利率预期月内从 3.7% → 4.0%（+30bp）—— 不是数据驱动，纯沟通驱动。',
+          reaction: '8 月最后一周纳指 -4.4%，全月 -4.6%。HY 信用利差从 458bp → 502bp。',
+          why: '一次央行行长的演讲，可以让市场对未来 12 个月的利率路径预期整体上移 30-50bp。这种「沟通即政策」的力量来自市场对 Fed credibility 的尊重——Powell 用 8 分钟硬话兑现了 6 月 75bp 的 commitment。',
+        },
       ],
-      insight: '中央银行最有力的工具不是利率本身，而是「预期管理」。Powell 那 8 分钟蒸发了全球股市 2 万亿美元市值——没动一根手指，只是说了几句话。这就是「央行行长讲话的权力」。',
+      insight: '中央银行最有力的工具不是利率本身，而是「预期管理」。Powell 那 8 分钟蒸发了全球股市 2 万亿美元市值——没动一根手指，只是说了几句话。新手框架：**关注 Fed 演讲的「length 和 tone」而不仅是「内容」**——演讲越短、措辞越绝对（pain、unconditional、whatever it takes），鹰派程度越强。这个框架适用任何央行（ECB Lagarde、BOE Bailey、BOJ 黑田）。',
     },
     {
       month: 'Sep', monthCN: '九月',
-      title: '美元飓风席卷全球',
+      title: '美元飓风席卷全球 + 4.6% 终点利率',
       headline: '强美元就是世界的地震',
-      summary: 'Fed 鹰派叠加欧洲能源危机，美元指数 DXY 一度冲到 114——20 年新高。日元跌破 145，英镑触及历史新低，新兴市场货币集体崩盘。',
+      summary: 'Fed 9/21 大幅上调 dot plot 终点利率至 4.6%，叠加欧洲能源危机，美元指数 DXY 一度冲到 114——20 年新高。日元跌破 145，英镑触及历史新低，新兴市场货币集体崩盘。',
       data: { cpi: '8.2%', fedRate: '3.00–3.25%', us10y: '3.83%', nasdaq: '-11%' },
+      expectations: {
+        consensus: 'T-1 共识：9/21 FOMC 会议前市场预期 75bp（概率 ~80%），dot plot 终点利率上调到 ~4.0%（vs 6 月版 3.4% 提升 ~60bp）。8 月 CPI 仍然顽固在 8.3%，市场担心但仍 price in「peak hawkishness」。',
+        actual: '9/21 加息 75bp（符合），但 dot plot 终点利率跳到 4.6%（vs 共识 4.0%，+60bp surprise）。9/13 公布的 8 月 CPI 8.3% vs consensus 8.1%，核心 CPI 6.3% vs 6.1% 都超预期。',
+        surprise: '✦ 双重鹰派 surprise：CPI 8/13 超预期（+0.2）+ dot plot 终点利率超预期（+60bp）。这是从 6 月以来最猛的一波鹰派重定价。',
+      },
       chain: ['dollar', 'rates', 'liquidity', 'risk'],
       steps: [
-        { from: 'rates', to: 'dollar', cause: '美国利率远高于欧日（美 3% vs 欧 0.75% vs 日 -0.1%）', effect: '资金从全球涌入美元，DXY 冲到 114', why: '钱永远会流向收益最高的地方。当美国 1 年期国债给你 4%，欧洲只给 1%、日本给负的，全球资金当然把欧元、日元换成美元来吃这个利差。这种行为本身就推高了美元。' },
-        { from: 'dollar', to: 'liquidity', cause: '美元升值 = 非美国家的美元债务成本暴增', effect: '新兴市场陷入「美元荒」', why: '全球有 13 万亿美元的美元债务是由非美国家欠的。日元从 110 跌到 145，意味着一家日本公司的美元债务还款负担增加了 30%——还没违约就先损失了 30%。' },
-        { from: 'liquidity', to: 'risk', cause: '新兴市场资本外逃 + 央行外汇储备消耗', effect: '斯里兰卡、巴基斯坦排队找 IMF', why: '美元升值时，新兴市场央行要做两件事：①卖出美元储备买入本币撑汇率；②加息阻止资本外逃。两件事都会消耗经济活力，最终很多国家撑不住。' },
+        {
+          from: 'rates', to: 'dollar',
+          expected: 'T-1 共识：美国终点利率 ~4.0% vs 欧洲 ~2.5% vs 日本 -0.1%，DXY 公允价值 ~108-110。',
+          actual: 'Fed 终点 4.6% + ECB 不及 Fed 速度 + BOJ 仍维持负利率 → 美日利差扩大到 380bp，美欧利差扩大到 250bp。',
+          reaction: 'DXY 9 月从 108 → 114.78（9/27 触顶，20 年高），欧元跌破 0.96（20 年低），英镑 9/26 触及 1.035（史上低）。日元从 140 → 145（9/22 BOJ 启动 1998 年来首次买日元干预，规模 2.84 万亿日元）。',
+          why: '钱永远会流向收益最高的地方。当美国 1 年期国债给你 4%，欧洲只给 1%、日本给负的，全球资金当然把欧元、日元换成美元来吃这个利差。这种行为本身就推高了美元——这是「利率平价」机制。',
+          feedback: 'DXY 走强 → 美元资产升值 → 更多资金涌入美元 → 非美货币更弱 → 各国央行被迫加速加息追赶 Fed → 全球流动性进一步收紧 → 风险资产跌得更猛。这是「美元挤压」的反身性循环。',
+        },
+        {
+          from: 'dollar', to: 'liquidity',
+          expected: 'T-1 共识：美元升值会增加非美国家的美元债务负担，但范围有限（个别新兴市场）。',
+          actual: '美元升值幅度（DXY YTD +18%）和速度都是 1985 广场协议以来最大，触发全球美元荒（global dollar shortage）。',
+          reaction: '欧美 cross-currency basis swap（EUR/USD 3M）扩大到 -50bp（年内最负），新兴市场债券利差 EMBI+ 冲到 525bp。BIS 估算非美国家美元债务约 13 万亿美元，月内债务负担因汇率变动增加 ~4000 亿美元。',
+          why: '全球有 13 万亿美元的美元债务由非美国家欠的。日元从 110 跌到 145，意味着一家日本公司的美元债务还款负担增加了 30%——还没违约就先损失了 30%。这种「无声的违约」是美元强势对世界的真实代价。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: 'T-1 共识：新兴市场会承压但有央行储备做缓冲，不会出现大面积危机。',
+          actual: '斯里兰卡 5 月已经违约，巴基斯坦 9 月外储跌到 8 周覆盖率排队找 IMF，加纳、埃及、阿根廷接连求助。',
+          reaction: '新兴市场货币普遍 -10~25%（巴基斯坦卢比 -25%、土耳其里拉 -28%、阿根廷比索 -30%）。MSCI 新兴市场指数 9 月 -11.9%。',
+          why: '美元升值时，新兴市场央行要做两件事：①卖出美元储备买入本币撑汇率；②加息阻止资本外逃。两件事都会消耗经济活力，最终很多国家撑不住。',
+        },
       ],
-      insight: '美元强势不是中性事件。它意味着「全球美元荒」——非美经济体借了大量美元债务，美元上涨等于债务暴增，引发新兴市场连锁危机。美元的每一次心跳，都是世界的地震。',
+      insight: '美元强势不是中性事件。它意味着「全球美元荒」——非美经济体借了大量美元债务，美元上涨等于债务暴增，引发新兴市场连锁危机。新手框架：**Fed dot plot vs 市场 pricing 的 gap = DXY 单月最大 driver**。9 月 dot plot 跳 +60bp 直接推 DXY +3%、推 EM 货币 -10%。美元的每一次心跳，都是世界的地震。',
     },
     {
       month: 'Oct', monthCN: '十月',
       title: '英国国债危机',
       headline: '英国版「雷曼时刻」',
-      summary: '英国新首相特拉斯推出大规模减税计划，英国国债收益率单日飙升 100bp+，养老金被迫平仓。10 月 20 日特拉斯辞职，任期 45 天，史上最短首相。',
+      summary: '9/23 英国新首相特拉斯推出 450 亿英镑减税计划，英国国债收益率 3 天飙升 120bp，养老金 LDI 策略被迫强平。10/14 财政大臣 Kwarteng 被免，10/20 特拉斯辞职，任期 45 天，史上最短首相。',
       data: { cpi: '7.7%', fedRate: '3.00–3.25%', us10y: '4.05%', nasdaq: '+4%' },
+      expectations: {
+        consensus: 'T-1 共识：9 月初市场预期 Truss 政府会「中等规模刺激 + 财政纪律框架」，预算总规模 ~150-200 亿英镑（市场已 price in），且配套 OBR 独立财政预测。30Y 英国国债 9 月初 ~3.5%。',
+        actual: '9/23 Kwarteng 宣布 450 亿英镑无资金（unfunded）减税——是市场预期规模的 2-3 倍，且**没有 OBR 财政预测**（违反惯例）。市场视之为「失控的财政民粹」。',
+        surprise: '✦ 极端 tail-risk surprise：规模 +200%、unfunded、绕过 OBR——三重违反市场对成熟经济体财政纪律的基本假设。',
+      },
       chain: ['treasury', 'dollar', 'liquidity', 'risk', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'treasury', cause: '特拉斯宣布 450 亿英镑减税计划', effect: '市场预期英国财政赤字大幅扩大', why: '政府减税意味着收入减少，要靠借钱补窟窿——也就是发行更多国债。市场看到供给增加，价格下跌，收益率上升。同时市场怀疑英国的还债能力，要求更高的「风险溢价」。' },
-        { from: 'treasury', to: 'liquidity', cause: '英国 30 年期国债收益率单日 +100bp', effect: '养老金的 LDI 策略被强平', why: '英国养老金用了一种叫 LDI 的策略——拿国债做抵押借钱再买国债，用杠杆放大收益。一旦国债价格暴跌，抵押品贬值，他们被要求追加保证金。没钱追加就要变卖国债——价格更跌——更多追保——形成死亡螺旋。' },
-        { from: 'liquidity', to: 'risk', cause: '英国央行被迫紧急购债', effect: '出现「财政与货币政策的撕裂」', why: '英国央行本来在加息打通胀，结果财政部减税刺激经济，央行不得不掉头买债救市——这相当于在踩刹车的同时踩油门。这种「政策不一致」会摧毁市场信心。' },
+        {
+          from: 'cycle', to: 'treasury',
+          expected: 'T-1 共识：Truss 减税会推高 gilt 收益率 20-30bp（合理财政溢价）。',
+          actual: '9/23 公告后 30Y gilt 3 天 +120bp（从 3.6% → 5.0%，史上最猛 3 天涨幅之一）。英镑同步暴跌，9/26 触及 1.035（史上最低）。',
+          reaction: '9/26 英镑亚洲早盘一度闪崩 4%。CDS（英国 5Y 主权 CDS）从 16bp 跳到 50bp（历史新高，超过部分新兴市场）。',
+          why: '政府减税意味着收入减少，要靠借钱补窟窿——也就是发行更多国债。市场看到供给增加，价格下跌，收益率上升。同时市场怀疑英国的还债能力，要求更高的「风险溢价」。这次 unfunded 性质让市场把英国短暂当成新兴市场定价。',
+        },
+        {
+          from: 'treasury', to: 'liquidity',
+          expected: 'T-1 共识：英国养老金 LDI 策略可承受 50-80bp 的 yield 上升（基于 2008 年以来的压力测试）。',
+          actual: '120bp 单周上升远超 LDI 压测假设 → 抵押品贬值触发 margin call → 养老金被迫卖国债 → 国债更跌 → 更多 margin call → 死亡螺旋。',
+          reaction: '英国央行 9/28 紧急介入：宣布最多 650 亿英镑（每天 50 亿×13 天）紧急购债，10/10 又把每日上限提到 100 亿英镑。30Y gilt 应声从 5.0% 回落到 4.0%。',
+          why: '英国养老金用了一种叫 LDI 的策略——拿国债做抵押借钱再买国债，用杠杆放大收益。一旦国债价格暴跌，抵押品贬值，他们被要求追加保证金。没钱追加就要变卖国债——价格更跌——更多追保——形成死亡螺旋。这是 2008 年雷曼之后欧美第一次出现这么快的强平螺旋。',
+          feedback: '养老金强平 → BOE 必须紧急购债 → BOE 在加息打通胀的同时被迫做 QE → 「同时踩刹车和油门」摧毁政策一致性 → 英镑进一步走弱 → 通胀进口压力加大。这是教科书级的「财政与货币政策撕裂」反身性循环。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: 'T-1 共识：英国是发达经济体，主权债务问题在欧债危机后已经体系化解决。',
+          actual: '英国主权债 + 养老金机制 + 政治信任三重危机叠加 → 全球资金重新审视「发达经济体」的尾部风险。',
+          reaction: '美国 10Y 同步上行（亚洲早盘担心传染，10Y 10/21 触及 4.33% 年内峰值）。但美元因避险买盘进一步走强，DXY 维持 110+ 高位。',
+          why: '英国养老金事件让全球意识到：低利率时代藏在金融体系深处的杠杆结构有多脆弱。BOE 干预成功避免了系统性危机，但「主权债 → 养老金 → 强平」这个传导链被记入教科书。',
+        },
       ],
-      insight: '美债不是「借条」，是抵押品。一旦国债收益率剧烈波动，整个金融系统的抵押品价值会瞬间重定价——这就是为什么各国央行最怕国债市场失序。2023 年硅谷银行倒闭，本质是同一个机制在美国版本的演绎。',
+      insight: '美债不是「借条」，是抵押品。一旦国债收益率剧烈波动，整个金融系统的抵押品价值会瞬间重定价——这就是为什么各国央行最怕国债市场失序。新手框架：**当政策（财政 vs 货币）出现明显撕裂时，市场会用「极端定价」逼一方让步**。Truss 财政 vs BOE 货币撕裂 → 市场用 gilt 暴跌逼 Truss 下台（45 天首相）。2023 年硅谷银行倒闭，本质是同一个机制（利率波动 → 抵押品贬值 → 强平）在美国版本的演绎。',
     },
     {
       month: 'Nov', monthCN: '十一月',
-      title: 'FTX 帝国崩塌',
-      headline: '潮水退去，谁在裸泳',
-      summary: '11 月 11 日 FTX 申请破产，SBF 一夜之间从「加密世界 JP Morgan」变成阶下囚。900 万用户资金归零。Crypto 总市值从 2.2 万亿跌至 8000 亿。',
+      title: 'CPI 7.7% 鸽派 surprise + FTX 帝国崩塌',
+      headline: '潮水退去，谁在裸泳；通胀低于预期，单日逼空',
+      summary: '11/10 公布的 10 月 CPI 7.7% vs 共识 8.0%（鸽派 surprise -0.3），SP500 单日 +5.5%、纳指 +7.4%（2020 年 4 月以来最大单日）。同时 11/11 FTX 申请破产，SBF 一夜之间从「加密世界 JP Morgan」变成阶下囚。900 万用户资金归零。',
       data: { cpi: '7.1%', fedRate: '3.75–4.00%', us10y: '3.61%', nasdaq: '+4%' },
+      expectations: {
+        consensus: 'T-1 共识：CPI 11/10 公布前 Bloomberg consensus 8.0%（YoY），核心 CPI 6.5%，市场担心通胀「stuck above 8%」。FTX 11 月初被 Forbes 估值 320 亿、市场普遍认为 FTX 是 Crypto 行业 best-in-class（流动性、合规、SBF 政治影响力）。',
+        actual: 'CPI 7.7%（vs 8.0% consensus，-0.3 鸽派 surprise，2022 第一次明确 break below 8%）。核心 CPI 6.3% vs 6.5% consensus。同周 11/2 CoinDesk 曝光 Alameda 资产负债表里 146 亿美元中 58 亿是 FTT（自家代币）→ 11/6 CZ 宣布抛售 5.8 亿 FTT → 48 小时内挤兑 60 亿 → 11/11 FTX 申请破产。',
+        surprise: '✦ 双重 surprise：CPI 鸽派 -0.3（推动单日 +5.5% 史诗级反弹）+ FTX 完全 left-field（市场前一周还信 FTX 是「too big to fail」）。',
+      },
       chain: ['liquidity', 'risk', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'liquidity', cause: '低利率时代大量资金涌入 Crypto', effect: 'FTX 估值在 2 年内从 12 亿冲到 320 亿', why: '零利率环境下，资金疯狂寻找高收益。FTX 是「为低利率时代而生」的公司——它的商业模式（高杠杆交易、客户存款混用、关联实体互保）只有在不断有新钱进来时才能维持。' },
-        { from: 'liquidity', to: 'risk', cause: 'Fed 加息抽走流动性', effect: 'Crypto 没有新增资金进入，存量在退出', why: 'Crypto 不产生现金流，它的价格完全靠「下一个人愿意出更高价」维持。当流动性收紧，新进入的人数下降，价格开始下跌——下跌引发更多人离开——形成抛售螺旋。这就叫「庞氏特征」在熊市暴露。' },
-        { from: 'risk', to: 'risk', cause: 'CoinDesk 曝光 FTX 资产负债表问题', effect: '挤兑 + 关联方 Alameda 同时崩盘', why: '一篇报道发现 FTX 用自家发行的 FTT 代币作为主要资产——这是用「自己写的欠条」给自己估值。市场看穿后，48 小时内提款达 60 亿，FTX 立刻没钱了。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'T-1 共识：CPI 8.0%（仍 stuck），Fed 12 月仍需 75bp，终点利率 5.0%+。',
+          actual: 'CPI 7.7% break below 8%—— 第一个「peak inflation」可信号。',
+          reaction: '11/10 单日 SP500 +5.54%（2020 年 4 月以来最大），纳指 +7.35%，10Y 国债从 4.13% → 3.81%（-32bp 单日，2009 以来最大单日下行），DXY 从 110 → 108（-1.8%）。Fed funds futures 12 月 50bp 概率从 50% → 85%。',
+          why: '当市场长期 stuck 在「通胀顽固」叙事时，第一次明确的鸽派 surprise 会触发 violent short cover + FOMO 追涨。**反应不对称——鸽派 surprise 比同等鹰派 surprise 反应剧烈 2-3 倍**，因为前者解套了大量 short 头寸 + 重置了所有资产的折现率。',
+          feedback: 'CPI 7.7% → 市场重新 price in pivot → 金融条件指数（FCI）放松 100bp → Fed 看到这个又会觉得「市场太乐观」→ 12 月 dot plot 必须再次硬鹰（5.1%）→ 12 月 SP500 -5.9%。Powell 在 8 月 Jackson Hole 之后第二次「市场放松金融条件 → Fed 必须收紧」反身性循环。',
+        },
+        {
+          from: 'cycle', to: 'liquidity',
+          expected: 'T-1 共识：FTX 是 Crypto 行业系统重要机构，与监管沟通良好，资产负债表健康。',
+          actual: '11/2 CoinDesk 曝光：Alameda Research 总资产 146 亿中 58 亿是 FTT，且大量与 FTX 相互抵押。等于「用自己写的欠条给自己估值」。',
+          reaction: '11/6 CZ 宣布抛售 FTT → FTT 从 22 → 2（-91% 一周）。FTX 11/8 暂停提款，11/11 申请 Chapter 11 破产，900 万用户 ~80 亿美元资产被冻结。',
+          why: '低利率时代下大量资金涌入 Crypto，FTX 估值在 2 年内从 12 亿冲到 320 亿。它的商业模式（高杠杆交易、客户存款混用、关联实体互保）只有在不断有新钱进来时才能维持——这是典型的「ZIRP 时代产物」。一旦 Fed 加息抽走流动性，新进入资金骤减，庞氏特征暴露只是时间问题。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: 'T-1 共识：BTC 已较 11 月 2021 年高点跌 -75%，市场认为「该跌的都跌完了」。',
+          actual: 'FTX 倒闭 → 链式传染（Genesis、BlockFi、Voyager 受影响），Crypto 总市值从 1.05 万亿跌到 8000 亿（-24% 月内）。',
+          reaction: 'BTC 一周内从 21000 → 15500（-26%），ETH -25%，COIN -20%。Crypto 借贷平台 Genesis 11/16 暂停赎回，BlockFi 11/28 申请破产。',
+          why: 'Crypto 不产生现金流，价格完全靠「下一个人愿意出更高价」维持。流动性收紧 → 新进入人数下降 → 价格下跌 → 更多人离开 → 抛售螺旋。FTX 一倒，整个 Crypto lending 体系的 counterparty risk 被 reprice。',
+          feedback: 'FTX 的客户资金被混用 → 用户对所有中心化交易所失去信任 → Coinbase、Binance 都出现大额提款 → 行业进入「自证清白」阶段（公布 PoR 储备证明）→ 但 PoR 本身不能证明负债，信任危机延续到 2023。',
+        },
       ],
-      insight: '潮水退去才知道谁在裸泳。低利率周期里靠杠杆建立的脆弱结构（Crypto、SPAC、Meme 股），在流动性收紧时会以你想象不到的速度崩塌。FTX 不是孤立事件，它是 2020-2021 流动性盛宴必然的清算。',
+      insight: '11 月教会两件事。**鸽派 surprise 案例**：CPI 仅 -0.3 偏差就触发单日 +5.5% 史诗级反弹——这是「预期重定价」最教科书的例子，新手要学的不是「通胀降股票涨」，是「实际 - 预期 = 反应幅度」（同样幅度的鸽派 surprise vs 鹰派 surprise，rally 幅度大 2-3 倍因为短头寸被逼平）。**FTX 案例**：潮水退去才知道谁在裸泳。低利率周期里靠杠杆建立的脆弱结构（Crypto、SPAC、Meme 股），在流动性收紧时会以你想象不到的速度崩塌——FTX 不是孤立事件，是 2020-2021 流动性盛宴的必然清算。',
     },
     {
       month: 'Dec', monthCN: '十二月',
-      title: '终点利率 5%',
-      headline: '一年的代价',
-      summary: '12 月 14 日 Fed 加息 50bp 至 4.25–4.50%。全年加息 425bp。标普 -19%、纳指 -33%、比特币 -65%、长债 -27%。「现金为王」成为唯一正确策略。',
+      title: '终点利率 5.1% + 鹰派 dot plot',
+      headline: '一年的代价：50bp + 鹰派指引',
+      summary: '12/14 Fed 加息 50bp 至 4.25–4.50%，幅度从此前 4 次 75bp 降速。但 dot plot 终点利率从 9 月的 4.6% 上调至 5.1%（鹰派 surprise）。全年加息 425bp。标普 -19%、纳指 -33%、比特币 -65%、长债 -27%。',
       data: { cpi: '6.5%', fedRate: '4.25–4.50%', us10y: '3.88%', nasdaq: '-33%' },
+      expectations: {
+        consensus: 'T-1 共识：12/14 会议前 CME FedWatch 50bp 概率 ~80%（11 月 CPI 鸽派 surprise 后市场 price in 降速），dot plot 终点利率预期 ~4.9%（vs 9 月 4.6% 微升）。市场预期 Powell 措辞会「平衡 + 留出 2023 H2 降息空间」。',
+        actual: '加息 50bp（符合）。但 dot plot 终点利率跳到 5.1%（vs 共识 4.9%，+20bp 鹰派 surprise），且 2023 全年没有任何「降息」点位。Powell 记者会措辞硬：「more work to do」、「historical experience cautions strongly against prematurely loosening」（重复 Jackson Hole 8 月用语）。',
+        surprise: '✦ 鹰派 dot plot surprise：行动幅度符合（50bp），但 dot plot + Powell 措辞推 2023 终点利率预期再上调 20bp。市场对「2023 降息」的押注被再次击碎（这是继 8 月 Jackson Hole 之后 Fed 第二次硬怼市场过度乐观）。',
+      },
       chain: ['inflation', 'rates', 'treasury', 'liquidity', 'dollar', 'risk', 'cycle'],
       steps: [
-        { from: 'inflation', to: 'inflation', cause: 'CPI 从 9.1% 回落到 6.5%', effect: '通胀拐点初现，但仍远高于 2% 目标', why: '通胀有「黏性」——服务业、工资上涨一旦形成，很难快速回落。CPI 的回落更多是能源价格基数效应，核心通胀仍在 6% 附近。Fed 不敢停手。' },
-        { from: 'rates', to: 'cycle', cause: '全年加息 425bp', effect: '完成了一个完整的「紧缩剧本」', why: '从年初 0.25% 到年底 4.5%，这是 1980 年沃尔克时代以来最快的加息周期。它把过去 15 年「零利率 + QE」的范式彻底翻篇，金融市场进入「正常利率时代」。' },
-        { from: 'cycle', to: 'risk', cause: '股、债、Crypto 罕见三杀', effect: '60/40 组合年度跌幅创历史纪录', why: '传统的「股债平衡」策略假设股债负相关——股跌时债能涨。但这只在低通胀环境下成立。2022 年通胀失控，债券和股票一起跌，60/40 组合跌了 17%——这是 1937 年以来最差年份。' },
+        {
+          from: 'inflation', to: 'inflation',
+          expected: 'T-1 共识：12/13 CPI 公布前 Bloomberg consensus 7.3%（YoY），核心 CPI 6.1%。市场预期通胀继续降温。',
+          actual: 'CPI 7.1%（vs 7.3% consensus，鸽派 -0.2 surprise），核心 6.0%（vs 6.1% 鸽派 -0.1）。从 9.1% 高点回落到 7.1%—— 通胀拐点确认。',
+          reaction: '12/13 当日 SP500 一度 +2.7%（盘中高点），但收盘仅 +0.7%（市场在等次日 Fed）。10Y 从 3.61% → 3.50%。',
+          why: '通胀有「黏性」——服务业、工资上涨一旦形成，很难快速回落。CPI 的回落更多是能源价格基数效应（油价 YoY 已转负），核心通胀仍在 6% 附近。Fed 不敢停手——这就是为什么次日 dot plot 仍要硬鹰 5.1%。',
+        },
+        {
+          from: 'rates', to: 'cycle',
+          expected: 'T-1 共识：dot plot 终点利率 4.9%，2023 H2 开始降息。',
+          actual: 'dot plot 5.1% + 0 个降息点位 + Powell 重复 Jackson Hole 措辞 → 市场对 pivot 的押注再次破灭。',
+          reaction: '12/14-12/16 三天 SP500 -4.5%、纳指 -4.6%。2Y 从 4.22% → 4.34%（+12bp 单周），10Y 从 3.50% → 3.48%（基本持平）。终点利率定价从 4.9% → 5.0%。',
+          why: '从年初 0.25% 到年底 4.5%，这是 1980 年沃尔克时代以来最快的加息周期。它把过去 15 年「零利率 + QE」的范式彻底翻篇，金融市场进入「正常利率时代」。Fed 用「降速但不转向」的方式管理预期——这是央行 communication 的精细操作。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：传统的「股债平衡」60/40 组合在年底回撤会修复（基于历史 reversion）。',
+          actual: '股、债、Crypto 罕见三杀延续到年底，60/40 组合年度跌幅 -17%（1937 年以来最差）。',
+          reaction: '12 月 SP500 -5.9%（年内第二差单月），纳指 -8.7%。BTC 收 16500（vs 年初 47000，-65%）。30Y TLT ETF 全年 -31%（史上最差年）。',
+          why: '传统的「股债平衡」策略假设股债负相关——股跌时债能涨。但这只在低通胀环境下成立。2022 年通胀失控，债券和股票一起跌，60/40 组合跌了 17%——这是 1937 年以来最差年份。这一年彻底证明：当通胀 > 4% 时，股债相关性会从 -0.3 翻转到 +0.5，分散化失效。',
+          feedback: 'Fed 必须用「降速 + 鹰派指引」的精细操作管理预期 → 否则市场过度乐观会让金融条件放松 → Fed 任务失败 → 必须再加息更多。整年 Fed 都在打这场「市场押 pivot vs Fed 拒绝 pivot」的预期战，这是 2022 的核心 meta-narrative。',
+        },
       ],
-      insight: '2022 完成了一个完整的周期叙事：通胀 → 加息 → 流动性收紧 → 美元走强 → 风险资产崩盘。七个概念在这一年依次登场，最终汇成「周期」本身。',
+      insight: '2022 完成了一个完整的周期叙事：通胀超预期 → Fed 公信力被质疑 → Fed 必须激进 → 流动性收紧 → 美元走强 → 风险资产末梢神经先死。新手框架总结：**全年预期差三大主线** —— ①CPI vs Bloomberg consensus（每月 0.1-0.3 偏差驱动当月行情）②Fed dot plot vs market futures pricing（每季度 +20-100bp 调整驱动季度行情）③Powell 措辞 vs 市场期待（每次会议都在博弈，8 月和 12 月两次硬怼 pivot 押注是教学经典）。理解了这三条，你就理解了「价格反应的不是事件，是事件相对预期的偏差」。',
     },
   ],
 },
 
-// ============================================================
-// 2023 - 银行危机 + AI 浪潮启动
-// ============================================================
+
+// 2023 改写版 - 完整可粘贴
+// 教学主题升级：从「事件→反应」改为「预期差→反应」
+// 2023 年的核心反案：BTFP 让市场不崩、Nvidia 单股带动 narrative —— 因果链可以「反向跑」
 '2023': {
   title: '银行危机与 AI 浪潮',
   subtitle: '从 SVB 到 ChatGPT，旧的秩序断裂、新的故事登场',
@@ -397,13 +693,37 @@ const YEARS_DATA = {
       headline: 'ChatGPT 两个月破亿，市场嗅到新故事',
       summary: '1 月 ChatGPT 月活用户突破 1 亿，成为史上最快达到这一里程碑的消费应用。微软投资 OpenAI 100 亿美元，市场开始为「AI 概念」付溢价。Nvidia 当月 +33%，是 2022 跌幅 -50% 之后的第一次反弹。',
       data: { cpi: '6.4%', fedRate: '4.25–4.50%', us10y: '3.51%', nasdaq: '+11%' },
+      expectations: {
+        consensus: '12 月底市场共识：2023 年宏观主线是「Fed 何时停加 + 衰退多深」。Nvidia 2022 全年 -50%，sell-side 共识 FY24 收入 $26B（同比 -3%），数据中心被建模成「云资本开支放缓」拖累项。AI 在所有 2023 年展望报告里都不是 top theme。',
+        actual: 'ChatGPT 1 月 31 日宣布两个月破亿（史上最快）；微软 1/23 官宣对 OpenAI 投资 $10B。「AI 是新一轮平台革命」叙事在两周内从科技圈外溢到买方资产配置会议。',
+        surprise: '✦ 叙事 surprise（非数据）：T-1 没人把 ChatGPT 当 Nvidia 催化剂。这是 2023 年最重要的「left field 事件」——它绕开了所有宏观因果链。',
+      },
       chain: ['liquidity', 'risk', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: '2022 已经把科技股估值打到地板', effect: '任何「新增长故事」都会被市场放大', why: '熊市末期的特征是「估值便宜 + 没人相信故事」。只要出现一个新的增长叙事，市场会立刻把它当成救命稻草。ChatGPT 来得正是时候——市场早就盼着一个理由重新买科技股了。' },
-        { from: 'risk', to: 'risk', cause: '微软投资 OpenAI 100 亿', effect: '巨头背书，AI 主题从「实验室」走向「商业」', why: '微软的投资把 ChatGPT 从一个有趣的玩具变成了「下一个 Office」的可能。这种巨头入场会触发整个生态的资金跟随——Google、Meta、Amazon 立刻加大 AI 投入，形成「军备竞赛」预期。' },
-        { from: 'risk', to: 'liquidity', cause: 'AI 概念带动半导体板块全线启动', effect: 'Nvidia +33%，AMD +24%', why: 'AI 的「卖铲人」最先受益。每个想做 AI 的公司，都要先买 Nvidia 的 GPU。这就是为什么 Nvidia 在 AI 任何阶段都最先涨——它是所有 AI 投入的「前置成本」。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: '12 月底买方对科技股共识：估值便宜但缺催化剂，2023 上半年继续「磨底」。Nasdaq 2022 -33% 后已 price in 衰退。',
+          actual: 'ChatGPT 破亿 + 微软 $10B 入场，把「AI 平台革命」从可能性变成既定事实，市场需要立刻给科技股加一个全新的增长 option。',
+          reaction: 'Nasdaq 1 月 +10.7%（2001 年以来最强 1 月），Nvidia 月内 +31.6%，AMD +23%。',
+          why: '熊市末期估值便宜但叙事缺位。一旦出现「足够大」的新故事（不是改良、是新平台），市场会瞬间把它折现到估值——因为没人想错过下一个 iPhone 时刻。这种「叙事 re-rating」不需要财报验证，只需要可信度。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: 'T-1 共识把微软定价为「成熟云厂商，Azure 增速放缓到 30%」。市场没把 OpenAI 算进微软的增长选项。',
+          actual: '微软 1/23 投资 $10B 锁定 OpenAI 独家云合作。市场重新计算：Azure 不只是 IaaS，是「下一个 AI 操作系统的入口」。',
+          reaction: 'MSFT 1 月 +3%，但更关键的是 sell-side FY25 Azure 增速预期从 25% 上调到 30%+。整个超大规模云板块（MSFT/GOOG/AMZN）被强制重新分类。',
+          why: '巨头真金白银下注 = 市场无法继续把这个主题当玩具。$10B 是「不可逆 commitment」——它强制其他巨头跟进，否则就是落后。这种「巨头入场」是叙事从 hype 升级为产业事件的临界点。',
+          feedback: 'AI 板块上涨 → 主动基金被迫加仓 Nvidia 否则跑输 benchmark → 推动 Nvidia 估值进一步抬升 → 强化「AI 是真主题」的叙事。这是典型的 narrative-driven reflexivity。',
+        },
+        {
+          from: 'risk', to: 'liquidity',
+          expected: '基于「云资本开支放缓」假设，半导体板块 2023 上半年共识是 -10% 收入。',
+          actual: '所有想做 AI 的公司都要先买 Nvidia GPU。需求曲线在 1 月内被市场重画——「卖铲人」逻辑接管。',
+          reaction: 'SMH（半导体 ETF）1 月 +15%，远超 Nasdaq +10.7%。Nvidia P/S 从年初 10x 抬到月底 15x。',
+          why: 'AI 任何阶段都先把钱花在算力。这是「卖铲人优先于淘金者」的经典模板——和 1849 年金矿、2000 年路由器、2020 年云一样。市场知道这个模板，所以一旦确认主题，资金最先涌向 picks-and-shovels。',
+        },
       ],
-      insight: '熊市的尽头不是因为坏消息消失，而是因为出现了新的好故事。ChatGPT 在 2023 年初的爆发，比 Fed 任何动作都更重要——它给了市场一个值得追逐的方向。',
+      insight: '这是 2023 最重要的一课：不是所有事件都来自宏观因果链。ChatGPT 破亿是「叙事 surprise」，T-1 没有任何宏观模型把它纳入定价。新手要学的是：除了 CPI/Fed/EPS 这条已知链路，还要留意「叙事 re-rating」——一个新平台被市场认证的时刻，估值跳升不需要数据，只需要可信度。',
     },
     {
       month: 'Feb', monthCN: '二月',
@@ -411,12 +731,29 @@ const YEARS_DATA = {
       headline: '「2% 不再容易」',
       summary: '2 月 CPI 印 6.0%，回落速度慢于预期。Fed 多位官员开始放鹰，市场预期的「年中降息」开始动摇。10Y 收益率从 3.5% 反弹至 3.9%。',
       data: { cpi: '6.0%', fedRate: '4.50–4.75%', us10y: '3.92%', nasdaq: '-1%' },
+      expectations: {
+        consensus: '1 月底市场共识：CPI 已从 9.1% 顶降到 6.5%，Fed funds futures 隐含 2023 年终点利率 4.90%、年底前降息 50bp。1 月 CPI consensus 6.2%（Bloomberg）。',
+        actual: '2/14 公布 1 月 CPI 6.4%（vs 共识 6.2%，+0.2 鹰派）+ Core CPI 月环比 0.4%（黏性确认）。多位 Fed 官员（Bullard/Mester）放话支持 50bp 加息。',
+        surprise: '✦ 鹰派意外：CPI 不只是没回落、还高于预期。市场被迫把「年中降息」彻底从曲线上抹掉，2023 终点利率预期从 4.90% 跳到 5.40% (+50bp)。',
+      },
       chain: ['inflation', 'rates', 'risk'],
       steps: [
-        { from: 'inflation', to: 'inflation', cause: '服务业通胀（房租、薪资）下降慢', effect: 'CPI 回落速度低于预期', why: '通胀分两块：商品通胀和服务通胀。商品通胀（汽车、电器）容易跌——因为供应链恢复了。但服务通胀（房租、理发、餐饮）涉及人工成本，一旦工资上去就很难下来。这就是 Fed 一直担心的「通胀黏性」。' },
-        { from: 'inflation', to: 'rates', cause: '「Fed 转鸽」预期被推迟', effect: '市场重新定价：终点利率不止 5%', why: '一旦市场意识到通胀降不下来，就要重新算 Fed 还要加多少次。这种「重新定价」会通过债券收益率瞬间传导——2 月 10Y 收益率从 3.5% 跳到 3.9%。' },
+        {
+          from: 'inflation', to: 'inflation',
+          expected: '1 月 CPI consensus 6.2% YoY、月环比 0.4%。市场已 price in「商品通胀继续拖、服务通胀下半年回落」的平滑路径。',
+          actual: 'CPI 6.4%（+0.2 hawkish surprise），Core 服务（除房租）月环比 0.6%——超级核心通胀完全没降，工资 + 服务双黏性确认。',
+          reaction: '2/14 当日 SPX -0.5%、纳指 -0.6%；2 月全月 SPX -2.6%、纳指 -1.1%。2Y 国债 +20bp 单日。',
+          why: '通胀路径不重要，路径偏差才重要。市场已经定价 6.2%，6.4% 是 +0.2 的鹰派偏差，意味着 Fed 必须在原计划上多走至少 25bp。通胀黏性最可怕的不是水平，是「下降速度低于折现假设」——这会强制重新折现所有久期资产。',
+        },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'T-1 Fed funds futures 隐含 2023 终点利率 4.90%，2023 下半年降息 50bp。',
+          actual: 'CPI 偏鹰 + Bullard/Mester 放话支持 50bp 加息 → 市场抹掉所有降息预期，终点利率重定价到 5.40%。',
+          reaction: '2 月最后两周 10Y 从 3.50% → 3.92% (+42bp)；Fed funds 隐含 2023 终点利率从 4.90% → 5.40%。',
+          why: '2Y 国债收益率本质是「未来 2 年 Fed 路径预期」的均值。当市场把 2023 加息从 0 改成 +50bp、把降息从 -50bp 改成 0，相当于路径预期上移 100bp，2Y 必然跳升。10Y 跟随但幅度小（终值预期变化小）。',
+        },
       ],
-      insight: '通胀的下降不是一条直线。它是从 9% → 6% 容易（基数效应），从 6% → 3% 困难（服务业），从 3% → 2% 更困难（工资黏性）。Fed 真正怕的是「最后一英里」。',
+      insight: '通胀黏性的市场含义不是「Fed 还要加几次」，是「市场已经定价的降息要被抹掉」。2023 年 2 月教的是反向版的 Jan 2022——一年前是「加息预期被加进去」，现在是「降息预期被抹掉」。同一个机制：市场反应的是预期路径变化，不是绝对水平。',
     },
     {
       month: 'Mar', monthCN: '三月',
@@ -424,14 +761,37 @@ const YEARS_DATA = {
       headline: '美国版「英国国债危机」',
       summary: '3 月 8 日 SVB 宣布出售 210 亿美债亏 18 亿。3 月 9 日股价 -60%，48 小时存款挤兑 420 亿。3 月 10 日联邦接管。两天后 Signature Bank 同样倒闭，5 月 First Republic 也倒下。Fed 紧急推出 BTFP 救市。',
       data: { cpi: '5.0%', fedRate: '4.75–5.00%', us10y: '3.47%', nasdaq: '+7%' },
+      expectations: {
+        consensus: '2 月底市场共识：3 月 FOMC 加息 25bp，2023 终点利率 5.40%。BAML 等卖方报告提示银行 HTM 浮亏总规模 $620B 系统性风险，但 SVB 这个名字几乎没出现在任何 sell-side 风险清单里。地区银行被定价为「利率敏感但仍稳健」。',
+        actual: '3/8 SVB 公告卖出 $21B 国债亏 $1.8B + 增发计划。3/9 一天股价 -60% + 存款 24h 挤兑 $42B（史上最快）。3/10 FDIC 接管。3/12 周日晚 Fed/Treasury/FDIC 联合宣布全额保护存款 + 推出 BTFP（按面值抵押）。',
+        surprise: '✦ 双向 left-field surprise：(1) 银行倒闭这件事完全无人预测；(2) 更意外的是 Fed 在加息周期中第一次显著「放水」——BTFP 是 left-field policy surprise。',
+      },
       chain: ['rates', 'treasury', 'liquidity', 'risk'],
       steps: [
-        { from: 'rates', to: 'treasury', cause: '2022 加息 425bp', effect: '银行持有的长期国债浮亏巨大', why: '硅谷银行在 2020-2021 零利率时代收到大量存款，买了大量长期国债（1.79% 收益率）。一年后市场利率涨到 4%，那些 1.79% 的债券就大幅贬值——因为没人愿意买这么低收益的债券了。整个美国银行系统未实现亏损达到 6200 亿美元。' },
-        { from: 'treasury', to: 'liquidity', cause: 'SVB 被迫卖出国债 + 公开承认亏损', effect: '客户恐慌挤兑（48 小时取走 420 亿）', why: '现代银行挤兑不需要人排队——风投圈一个 WhatsApp 群就能让全行业 24 小时撤资。「电子化挤兑」比 1929 年的实体挤兑快 100 倍。SVB 是史上最快的银行倒闭。' },
-        { from: 'liquidity', to: 'risk', cause: '市场担忧地区银行普遍存在同样问题', effect: '地区银行股集体崩盘 -30%', why: '系统性风险的传染：投资者意识到「SVB 不是个案」——只要 2022 年加息存在，所有买了长期国债的银行都有同样的浮亏。问题不是 SVB 资产不好，是会计上的「未实现亏损」一旦被迫实现，就是真的亏。' },
-        { from: 'risk', to: 'liquidity', cause: 'Fed 紧急推出 BTFP（银行定期融资计划）', effect: '相当于变相 QE，流动性瞬间反转', why: 'BTFP 允许银行用持有的国债按「面值」（而不是市价）抵押借钱——相当于 Fed 替银行扛了所有未实现亏损。这是 Fed 在加息周期中第一次显著「放水」，市场立刻意识到：Fed 的紧缩有了「上限」。' },
+        {
+          from: 'rates', to: 'treasury',
+          expected: 'T-1 共识：银行系统的 HTM 浮亏是「会计问题、不是流动性问题」。只要存款不跑，浮亏永远不需要变现。',
+          actual: 'SVB 存款结构 96% 未保险 + 客户高度同质（VC 圈），打破「存款不跑」假设。被迫卖 $21B AFS 实现 $1.8B 亏损 → 浮亏变实亏。',
+          reaction: '3/9 SVB 单日 -60%；3/9-10 整个 KRE 银行 ETF -16%。MOVE 指数（债券波动率）一周内从 110 飙到 199（创 2008 年以来新高）。',
+          why: 'HTM 会计准则允许「不按市价计量」——前提是「持有到期」。一旦银行被迫卖出，浮亏强制兑现 + 暴露同业风险。SVB 是导火索，但根因是 425bp 加息把整个银行业的 $620B 浮亏放在同一根弦上。',
+        },
+        {
+          from: 'treasury', to: 'liquidity',
+          expected: '上周市场对地区银行仍是「分散风险、不是系统性」。',
+          actual: 'WhatsApp + Twitter 让信息传播 100 倍于 1929 年。SVB 48 小时挤兑 $42B，等于电子化挤兑。投资者意识到 First Republic、PacWest、Western Alliance 全部存在同样资产负债结构。',
+          reaction: '3/13 周一开盘 KRE -12%、FRC -67%、PACW -45%。地区银行 ETF 一周跌 30%+。短端国债飙涨（避险），2Y 一周从 4.85% → 3.95% (-90bp，史上最大单周降幅之一)。',
+          why: '现代银行挤兑是信息病毒。地区银行的资产负债表都长得很像（短期存款 + 长期国债），所以一旦市场认识到 SVB 模式，所有同类银行同时被定价为「下一个」。这就是系统性风险：风险不在单家，在「相同结构」。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: '基于「央行紧缩中不会救助」的传统假设，市场已开始定价信用收缩 → 衰退路径。',
+          actual: '3/12 周日晚 Fed/Treasury 联合行动 + 推出 BTFP（按面值抵押 = 替银行扛浮亏）。这是 Fed 在加息周期中第一次显著「放水」。',
+          reaction: '3/13 周一 SPX +0.0%（强烈反预期）；3 月全月 SPX +3.5%、纳指 +6.7%、Nvidia +19%。BTFP 推出后一周 Fed 资产负债表 +$300B（一周内逆转 2 个月缩表）。',
+          why: 'BTFP 用「按面值抵押」绕开了 mark-to-market 损失——相当于 Fed 直接给银行系统注入流动性，但不算 QE（避免被骂）。市场立刻看穿：Fed 紧缩是有「金融稳定上限」的。这把整个利率路径预期重置——2023 终点利率从 5.40% 降到 5.00%。',
+          feedback: 'BTFP 反向跑通：危机本应触发风险资产抛售，但「Fed put 重新出现」的预期反而让科技股大涨。3 月最后两周纳指 +5%，Nvidia +12%——风险资产把救市解读为「降息提前」，与银行股的恐慌形成完全相反走势。',
+        },
       ],
-      insight: '美债是抵押品而不是借条——这条原理 2022 年在英国演绎过，2023 年在美国重演。这也回答了一个有趣的问题：为什么 SVB 危机不仅没引发股灾，反而让标普全月上涨？因为 BTFP 等于「Fed 出手了」，市场把它解读为流动性拐点。',
+      insight: '2023 年最大的反案：危机没引发股灾、反而点燃涨势。新手要学的不是「SVB 怎么倒闭的」，是「同一个事件可以触发完全相反的两条因果链」——银行股被定价为信用风险（崩盘），科技股被定价为流动性预期反转（暴涨）。决定走向的是 Fed 的反应函数（BTFP），不是事件本身。',
     },
     {
       month: 'May', monthCN: '五月',
@@ -439,12 +799,30 @@ const YEARS_DATA = {
       headline: 'AI 资本开支真实落地',
       summary: '5 月 24 日 Nvidia 财报，下季度收入指引 110 亿美元——市场预期 71 亿，超 40 亿。CEO 黄仁勋宣称「新的计算时代开始」。盘后 +24%，市值单日 +1840 亿。',
       data: { cpi: '4.0%', fedRate: '5.00–5.25%', us10y: '3.64%', nasdaq: '+8%' },
+      expectations: {
+        consensus: '财报前 sell-side Q2 FY24（5-7 月）收入 consensus $7.15B（Refinitiv），即使最乐观的 buy-side whisper 也只到 $8B。市场已经把 1-3 月 ChatGPT 行情的「叙事溢价」price in NVDA 估值（年初到 5/23 已 +110%），但没人敢在财报模型里写真实订单数字。',
+        actual: '5/24 NVDA 公告 Q2 FY24 收入指引 $11.0B（±2%），比 consensus 高 +54%（约 +$3.85B）。数据中心 Q1 收入 $4.28B vs consensus $3.9B (+10%)。Jensen 业绩会金句「a new computing era has begun」。',
+        surprise: '✦ 史上最大单季 guidance beat（按百分比 + 绝对金额）：+54% 远超科技业历史任何 beat。这把「AI 是真主题」从叙事正式升级为可量化数据。',
+      },
       chain: ['cycle', 'risk'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: 'AI 不再只是「概念」——而是实实在在的订单', effect: 'Nvidia 季度收入指引超预期 55%', why: '股市最贵的是「确定性」。1 月 ChatGPT 火爆只是「故事」，5 月 Nvidia 财报是「数据」——它告诉市场：科技巨头正在真金白银下单 GPU。这种「故事 → 数据」的验证，是估值跳升的关键时刻。' },
-        { from: 'risk', to: 'risk', cause: '机构资金蜂拥而入', effect: 'Nvidia 单日 +24%，纳指当月 +8%', why: '5 月开始，AI 主题从「散户狂欢」变成「机构必配」。任何对冲基金、共同基金的季度业绩都要看「你有没有 Nvidia」——这种 FOMO（怕错过）会推动估值进一步上涨，形成自我实现的牛市。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 sell-side Q2 收入预期 $7.15B（已经包含「ChatGPT 概念溢价」）。市场假设 1 月叙事行情已经 price in 大部分 AI 想象空间。',
+          actual: '指引 $11.0B = +54% surprise。Jensen 解读「inflection point reached」——超大规模云开始按 generation upgrade 而非 incremental 下单。需求不是「未来想象」、是「当下排队」。',
+          reaction: '5/24 盘后 NVDA +24%、5/25 单日市值 +$1840 亿（史上最大单日市值增长之一）。AMD +11%、TSMC ADR +12%、整个 SMH +6.5% 单日。',
+          why: '股票最贵的是「确定性」。1 月是「故事」、5 月是「数据」——一份 +54% 的 guidance 等于把 AI 从「可能性资产」改类为「成长股资产」，估值方法完全不同。前者按 P/S，后者按 P/E + 增速。这种「资产分类升级」是估值跳升的核心机制。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: 'T-1 共识 Mag7 仅 MSFT/GOOG 算 AI 受益者；AI 在共同基金 benchmark 中权重不到 5%。',
+          actual: 'NVDA 单一财报把整个超大规模云资本开支预期上修——Meta/Google/MSFT/AMZN 2024 capex consensus 一周内被上修 10-15%。所有主动管理基金被迫重审「AI 暴露不足」。',
+          reaction: '5 月最后一周纳指 +3.5%；6 月初 SPX 5 日内 +2.5%；NVDA 进入万亿俱乐部（5/30 史上首次）。8 月底前 SPX「Mag7 贡献率」达到 100%（去掉 Mag7，SPX YTD 为 0）。',
+          why: 'Benchmark-driven FOMO：当 NVDA 单股 +24%、占 SPX 权重直接拉高，没持有 NVDA 的基金当月直接跑输 benchmark 200bp+。机构不能错过下一个季度的 NVDA → 被迫加仓 → 推动估值进一步抬升。这是 narrative-driven reflexivity 的极致版本。',
+          feedback: 'NVDA 财报触发整个 AI 板块旋转：资金从医药/消费/REITs 流出 → 流入 AI/半导体/超大规模云。这是单股财报反向重写整个市场资金配置的罕见案例——通常是宏观推动板块旋转，这次是单股推动宏观叙事。',
+        },
       ],
-      insight: '财报季是「故事兑现」的时刻。一个核爆级财报可以改变整个板块的叙事——5 月 24 日是这一年 AI 行情的真正起点，不是 1 月。',
+      insight: '5/24 才是 2023 AI 行情的真正起点，不是 1 月。1 月是叙事 re-rating（估值溢价），5 月是 earnings re-rating（增速重定价）——两次跳升机制完全不同。新手要学的是：跟踪「故事 → 数据」的验证时刻，那是估值方法发生类别变化的时刻，比单纯的 EPS beat 重要 10 倍。',
     },
     {
       month: 'Jul', monthCN: '七月',
@@ -452,12 +830,29 @@ const YEARS_DATA = {
       headline: '5.5% 可能就是终点',
       summary: 'Fed 7 月加息 25bp 至 5.25–5.50%。Powell 暗示「可能是最后一次」。市场押注 Fed 完成软着陆。标普 500 距离历史新高仅 5%。',
       data: { cpi: '3.2%', fedRate: '5.25–5.50%', us10y: '3.96%', nasdaq: '+4%' },
+      expectations: {
+        consensus: '6 月底市场共识：6 月 FOMC 暂停，但 6 月 dot plot 显示 2023 终点利率 5.6%（暗示再加 2 次 25bp）。Fed funds futures 隐含 7 月加 25bp 概率 92%；分歧在「9 月还加不加」——市场只 price in 0.5 次额外加息（12bp），明显比 dot plot 鸽。',
+        actual: '7/26 FOMC 加息 25bp 到 5.25-5.50%（符合预期）。Powell 措辞「数据 dependent」+ 没有承诺 9 月再加。市场把这解读为「7 月可能是最后一次」。',
+        surprise: '◎ 中性偏鸽：动作 in-line 但措辞鸽于 dot plot。市场赢了与 Fed 的鸽派路径博弈——7 月之后 Fed funds futures 隐含 9/11/12 加息概率全部跌破 30%。',
+      },
       chain: ['inflation', 'rates', 'risk', 'cycle'],
       steps: [
-        { from: 'inflation', to: 'rates', cause: 'CPI 从 9.1% 跌到 3.2%', effect: 'Fed 紧缩空间已大幅缩小', why: 'Fed 的核心目标是「2% 通胀」。当 CPI 在 9% 时，再加 100bp 也合理；当 CPI 已经在 3% 时，再加几次的边际效应就有限了——而且加多了可能直接打进衰退。' },
-        { from: 'rates', to: 'cycle', cause: '终点利率接近', effect: '市场押注「软着陆」开始定价', why: '软着陆 = 通胀回落但经济不衰退。这是历史上最罕见的结局（70 年代以来只成功过 1 次）。2023 年市场愿意为这个小概率事件买单，因为只要相信它，就可以重新买股票。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'T-1 dot plot 隐含 2023 还要再加 50bp，但 Fed funds futures 只 price in 12bp。这是当时 Fed 与市场的最大分歧。',
+          actual: '7/12 公布 6 月 CPI 3.0%（vs consensus 3.1%）+ Core 4.8%（vs 5.0%），双双低于预期 → 市场对「不再加息」的信心激增。FOMC 没纠正这种 pricing。',
+          reaction: '7 月 SPX +3.1%、纳指 +4.0%、2Y 国债 -10bp 月内。CME FedWatch 9 月加息概率从月初 30% 降到月末 18%。',
+          why: 'Fed 的核心目标是「2% 通胀」。CPI 已经在 3.0%——再加几次的边际效应有限、但破坏经济的边际成本很高。市场把这种「成本/收益」算清楚后，自动得出「Fed 必须停」的结论，不需要 Powell 承认。',
+        },
+        {
+          from: 'rates', to: 'cycle',
+          expected: '6 月底市场对 2024 衰退概率 consensus 65%（Bloomberg survey）。',
+          actual: '7 月 ISM 制造业 46.4（弱）但服务业 52.7（强），非农 +187k（健康），Atlanta Fed GDPNow Q3 升到 +5.8%。「软着陆」从小概率变成基础情景。',
+          reaction: '7 月 SPX 高点距离 2022 年 1 月历史顶仅 4.7%。VIX 跌破 13（年内最低），高收益债 spread 缩到 380bp（年内最低）。',
+          why: '软着陆 = 通胀回落 + 经济不衰退（70 年代以来只成功 1 次）。一旦市场愿意为这个小概率事件买单，所有风险资产同时受益——股票（盈利不衰退）+ 债券（降息预期）+ 信用利差（违约率不上升）。',
+        },
       ],
-      insight: '加息接近尾声本身就是利好——即使最终利率维持高位，「不再加息」就足以让市场松一口气。「Don\'t fight the Fed」这句老话在 2023 年得到了反向验证。',
+      insight: '加息「最后一次」本身就是利好——不需要降息开始。市场反应的是「路径终点确认」，不是终点水平。同时要注意：Fed 没明确承诺暂停，但市场单方面定价了暂停——这就是「市场倒逼 Fed」的开始（10 月再来一次）。新手要学的是：Fed 沟通鸽派 vs 鹰派，看的是「相对 dot plot 的偏离」，不是绝对措辞。',
     },
     {
       month: 'Aug', monthCN: '八月',
@@ -465,12 +860,29 @@ const YEARS_DATA = {
       headline: '惠誉摘掉美国 AAA',
       summary: '8 月 1 日惠誉将美国主权评级从 AAA 下调至 AA+——这是继 2011 年 S&P 后的第二次。理由：财政状况持续恶化 + 债务上限政治化。10Y 收益率冲到 4.3%。',
       data: { cpi: '3.7%', fedRate: '5.25–5.50%', us10y: '4.11%', nasdaq: '-2%' },
+      expectations: {
+        consensus: '7 月底市场共识：惠誉 5 月已把美国放 Negative Watch（债务上限闹剧期间），但 6 月债务上限解决后，市场普遍认为评级会维持 AAA。Sell-side 对「实际降级」的概率定价低于 20%。',
+        actual: '8/1 盘后惠誉宣布降级 AAA → AA+，理由「未来 3 年财政恶化」+ 治理标准下降。同期财政部 8/2 季度再融资公告大幅上调长债发行规模（3Y/10Y/30Y 都加量）。',
+        surprise: '✦ 时点 surprise + 政策叠加 surprise：(1) 债务上限解决后才降级让市场措手不及；(2) 同期 Treasury QRA 加大长债供给——「评级下降 + 供给上升」共振。',
+      },
       chain: ['treasury', 'dollar', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'treasury', cause: '美国财政赤字 + 债务上限闹剧', effect: '惠誉降级美国主权评级', why: '美国国债之所以被视为「无风险资产」，是因为它有全球最高的信用评级（AAA）。一旦评级机构开始质疑这点，所有以美债为「风险定价锚」的资产都要重新定价——这是结构性影响，不是短期事件。' },
-        { from: 'treasury', to: 'cycle', cause: '美债供给增加 + 信用质量下降', effect: '10Y 收益率冲到 4.3%（年内新高）', why: '降级意味着投资人要求更高收益率才买美债。同时美国财政部要发更多债填窟窿（供给增加），价格下降，收益率上升。这是从「需求」和「供给」两端同时压力。' },
+        {
+          from: 'cycle', to: 'treasury',
+          expected: 'T-1 评级共识维持 AAA。机构投资政策中很多基金「只能持有 AAA」——一旦真降级，会触发被动调仓。',
+          actual: '8/1 盘后惠誉降级 + 8/2 财政部 QRA 上调长债供给（3Y +$3B、10Y +$3B、30Y +$2B 月度增量）。两个鹰派 catalyst 同日叠加。',
+          reaction: '8/2 当日 10Y +9bp、30Y +13bp。8 月全月 10Y 从 3.96% → 4.11%（+15bp）。30Y 一度冲到 4.40%，是 2011 年以来最高。',
+          why: '评级降级的直接影响小（市场早知道美国信用），但「降级 + 供给上升」的同时出现，对长端期限溢价是双重打击。期限溢价从 7 月底约 -10bp 升到 8 月底 +25bp（NY Fed ACM 模型）——这是 10Y 反弹的核心驱动。',
+        },
+        {
+          from: 'treasury', to: 'cycle',
+          expected: '机构对长债 demand 的假设建立在「美国是 AAA + 财政纪律」基础上。',
+          actual: '降级 + 供给上升 + 海外央行（日本/中国）减持持续 → 长端债券需求曲线左移、供给曲线右移，价格被双重压制。',
+          reaction: '8 月 SPX -1.8%、纳指 -2.2%（高 PE 板块对长债敏感）。TLT（20+ 年国债 ETF）8 月 -3.1%。黄金月内 -1.7%（实际利率上升压制金价）。',
+          why: '10Y 是所有资产的「重力常数」。期限溢价上升 35bp = 所有久期资产估值压力。8 月只是开胃菜，10 月才是主菜——但 8 月已经开始演绎「higher for longer」逻辑，奠定了 9-10 月债券熊市的基础。',
+        },
       ],
-      insight: '美国债务问题不是 2023 年才有，但 2023 年是「市场开始定价」的一年。从这一年开始，「美国信用」这件事进入了所有大类资产的视野——这也是为什么黄金从这年开始持续创新高。',
+      insight: '评级降级本身的杀伤力有限，但它作为「财政可持续性叙事」的官方背书，开启了一条新链条：美国信用 → 期限溢价 → 长债收益率 → 所有资产估值。从 2023 年 8 月开始，10Y 不再只反映 Fed 路径，还反映「美国信用」。新手要学的是：当评级机构（滞后指标）也开始降级时，意味着这个叙事已经被市场充分认识，反而可能开始走完——黄金从这年起的牛市就是这个叙事的镜像。',
     },
     {
       month: 'Oct', monthCN: '十月',
@@ -478,12 +890,30 @@ const YEARS_DATA = {
       headline: '债券熊市最痛苦时刻',
       summary: '10 月 23 日 10 年期国债收益率冲破 5%——2007 年以来首次。长债 ETF TLT 从年内高点跌 30%。市场担忧「higher for longer」会引发新一轮危机。',
       data: { cpi: '3.2%', fedRate: '5.25–5.50%', us10y: '4.88%', nasdaq: '-3%' },
+      expectations: {
+        consensus: '9 月底 SEP 显示 2023 终点利率 5.6%（隐含 11 月再加 25bp），sell-side 10Y 公允价值估算约 4.40-4.60%（基于 3% 实际中性 + 2% 通胀目标 + 50bp 期限溢价）。Fed funds futures 隐含 11 月加息概率 30%。',
+        actual: '10/19 Powell 经济俱乐部讲话「inflation is still too high」+ 没有压制长债涨幅。10/23 10Y intraday 触及 5.02%（2007 年 7 月以来首次）。期限溢价（NY Fed ACM）从 8 月底 +25bp 飙到 10 月中 +120bp。',
+        surprise: '✦ 期限溢价 surprise（非 Fed 路径 surprise）：Fed 路径预期没大变（终点 5.6%），但期限溢价独立飙升 +95bp。这是「市场重定价美国财政可持续性」的纯结构性冲击。',
+      },
       chain: ['treasury', 'rates', 'risk'],
       steps: [
-        { from: 'treasury', to: 'treasury', cause: '美国财政部大量发债 + 央行减持', effect: '10Y 收益率冲破 5%', why: '美债收益率由供需决定。供给端：美国财政部每月发 1 万亿+；需求端：日本、中国央行减持美债、美联储缩表。供给暴增 + 需求萎缩 = 价格暴跌 = 收益率暴涨。' },
-        { from: 'rates', to: 'risk', cause: '所有以 10Y 为锚的资产折现率上调', effect: '科技股回吐部分涨幅，纳指 -3%', why: '10Y 收益率每涨 50bp，高 PE 科技股估值理论值下降 10-15%。5% 这个心理关口被突破后，市场开始担心「会不会更高」，引发系统性抛售。' },
+        {
+          from: 'treasury', to: 'treasury',
+          expected: 'T-1 共识 10Y 公允价值 4.40-4.60%。期限溢价被假设维持在 +25-50bp 区间。',
+          actual: '财政部 Q4 长债拍卖需求疲软（间接竞标比走低）+ 海外央行（日本央行 7 月调整 YCC 后）减持加速 + 美国财政 2024 赤字预期上调到 $1.9T → 期限溢价独立飙升到 +120bp。',
+          reaction: '10 月 10Y 从 4.57% → 4.88% (10/31)，intraday 一度破 5%。30Y 一度触及 5.18%。TLT 10 月 -4.5%、自年内高点 -30%。MOVE 指数 10 月平均 130（远高于历史均值 65）。',
+          why: '收益率 = 路径预期 + 期限溢价。Fed 路径预期没变（终点 5.6%），所有 +95bp 都来自期限溢价。期限溢价 = 持有长债的不确定性补偿，包括通胀风险、供给风险、信用风险。10 月飙升的根本原因是「市场不再相信美国财政可持续性」。',
+        },
+        {
+          from: 'rates', to: 'risk',
+          expected: 'T-1 SPX 已 price in 10Y 4.50% 的折现率，估值假设建立在此。',
+          actual: '10Y 实际冲到 4.88%-5.00%，超出折现率假设 30-50bp。所有久期资产被强制重新估值。',
+          reaction: '10 月 SPX -2.2%、纳指 -2.8%、Russell 2000 -7%（小盘股对利率最敏感）。Mag7 跌幅最小（-1.5%），其他 493 只股票平均 -3.5%。VIX 从 17 飙到 22。',
+          why: '10Y 每涨 50bp，标普合理估值理论值下降约 8-10%（按 ERP 不变假设）。5% 心理关口被突破后，市场担心「会不会去 6%」——这种恐慌定价是月内跌幅的核心。但 Mag7 的盈利增速太强（NVDA 3 位数增速），抵消了估值压缩。',
+          feedback: '10Y 破 5% 反过来逼 Fed 表态。10/19 Powell 讲话不压长债涨幅 → 11/1 Fed 议息会改口暗示「金融条件已收紧 = 替 Fed 加息了」→ 11 月 Fed 表态转鸽。市场用债券抛售逼出了 Fed 的鸽派转向——这是经典的「市场倒逼政策」。',
+        },
       ],
-      insight: '债券市场是「所有市场之母」。当 10Y 收益率冲到 5%，所有其他资产都要被迫调整估值。这就是为什么宏观投资者首先看的不是股票，而是 10Y——它定义了整个金融世界的「重力常数」。',
+      insight: '10 月最重要的不是「10Y 多高」，是「期限溢价占了多少」。同样是 5% 的 10Y，60bp 是 Fed 路径、40bp 是期限溢价的版本，与 100bp 是 Fed 路径、0bp 期限溢价的版本，对资产含义完全不同——前者是结构性，后者是周期性。新手要学的是分解收益率：路径 vs 溢价，永远先看溢价怎么变。同时这个反馈环是 11 月反转的伏笔——市场逼出了 Fed 的转向。',
     },
     {
       month: 'Nov', monthCN: '十一月',
@@ -491,12 +921,37 @@ const YEARS_DATA = {
       headline: '通胀降速超预期，市场押注降息',
       summary: '11 月 CPI 印 3.1%（市场预期 3.3%），Powell 暗示「政策已足够紧」。市场瞬间定价 2024 年 6 次降息。10Y 从 5% 暴跌至 4.3%，纳指当月 +11%。',
       data: { cpi: '3.1%', fedRate: '5.25–5.50%', us10y: '4.33%', nasdaq: '+11%' },
+      expectations: {
+        consensus: '10 月底市场共识：10 月 CPI consensus 3.3%（Bloomberg/Dow Jones survey）。Fed funds futures 隐含 2024 年降息次数 3 次（约 75bp），首次降息 6 月。Powell 11/1 FOMC 措辞仍偏「数据 dependent」。',
+        actual: '11/14 公布 10 月 CPI 3.2%（vs 共识 3.3%，-0.1 鸽派）+ Core 4.0%（vs 4.1%）。11/1 FOMC Powell 用「policy is sufficiently restrictive」替代「committed to bring inflation down」措辞。11/29 多位 Fed 官员（Waller 是关键）公开讨论「降息可能」。',
+        surprise: '✦ 三重鸽派 surprise 共振：(1) CPI -0.1 鸽派意外；(2) Powell 措辞软化（暗示终点已到）；(3) Waller 公开 mention 降息（最鹰派之一转向）。',
+      },
       chain: ['inflation', 'rates', 'liquidity', 'risk'],
       steps: [
-        { from: 'inflation', to: 'rates', cause: 'CPI 加速回落', effect: 'Fed 表态从「再加一次」转向「保持观察」', why: '通胀回落速度超预期意味着 Fed 不需要再加息了——而且开始考虑何时降息。Fed 这种转向不需要明说，只要措辞从「commit to bring inflation down」变成「policy is sufficiently restrictive」就足够了。' },
-        { from: 'rates', to: 'liquidity', cause: '降息预期 → 未来流动性增加', effect: '所有资产同时反弹', why: '降息会让钱重新「变便宜」+「变多」。市场会提前定价：股票、债券、Crypto、黄金当月集体大涨——这种「所有东西都涨」的现象，是流动性预期反转的特征。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: '10 月 CPI consensus 3.3% YoY、Core 4.1%。Fed funds 隐含 2024 降息 3 次。',
+          actual: 'CPI 3.2%（鸽派）+ Powell 措辞软化 + Waller 11/28 演讲首次公开 mention 降息可能 → 市场把 Fed 反应函数重新校准为「降息周期开启在即」。',
+          reaction: '11/14 CPI 当日 SPX +1.9%、纳指 +2.4%、2Y 国债 -22bp。11 月全月 Fed funds 隐含 2024 降息次数从 3 次跳到 5 次，首次降息提前到 3 月。',
+          why: 'CPI 偏鸽 0.1pp 本身不重要，但叠加 Powell 措辞改变 + Waller 转向 = 市场认定「Fed 已经在心理上转向降息」。这种「政策反应函数转折」比任何单一数据点重要 10 倍——它重新定义了之后所有数据的市场反应。',
+        },
+        {
+          from: 'rates', to: 'liquidity',
+          expected: '10 月底 10Y 4.88%（高位）。债券市场已经被 5% 心理关口压垮。',
+          actual: '降息预期重定价 → 10Y 从 4.88% → 4.33% (-55bp 月内)。Bloomberg 美国总债指数 11 月 +4.5%（35 年来最大单月涨幅）。',
+          reaction: 'TLT 11 月 +9.9%（年内最大单月涨幅）。HYG（高收益债 ETF）+4.5%。30Y 抵押贷款利率从 7.79% → 7.22%。',
+          why: '10Y 收益率 = 未来路径预期 + 期限溢价。降息预期把路径预期下调 50bp + 「Fed 反应函数转折」把期限溢价压缩 30bp。两者同时下行 → 10Y 单月跌 55bp，是 2008 年 12 月以来最大单月降幅。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: '10 月底 SPX、纳指处于年内低点附近，市场情绪极度悲观（VIX 22、Put/Call 1.2）。',
+          actual: '降息预期 + 10Y 暴跌 → 所有久期资产同时受益，没有任何板块跑输。这是典型的「everything rally」。',
+          reaction: '11 月 SPX +8.9%（1980 年以来第二好的 11 月）、纳指 +10.8%、Russell 2000 +8.8%、BTC +8.8%、GLD +2.6%。',
+          why: '所有资产同涨，本质是同一个驱动：折现率下行 + 流动性预期反转。这种「七概念同向上涨」是流动性预期反转的特征——和 2022 年 6 月「七概念同向下跌」是镜像。',
+          feedback: 'SPX 11 月 +8.9% 反过来给 Fed 「政策已足够紧」的措辞背书——金融条件指数（Goldman GSFCI）11 月单月放松 75bp，等于 Fed 替自己「降息了 75bp」。这反过来强化了 Fed 不再加息的逻辑——市场上涨 = Fed 不需要再做什么。',
+        },
       ],
-      insight: '2022 年 6 月「七概念全部联动下跌」的反面，就是 2023 年 11 月「七概念全部联动上涨」。同样的因果链，方向相反——这就是周期的对称性。',
+      insight: '2022 年 6 月「七概念全部联动下跌」的反面，就是 2023 年 11 月「七概念全部联动上涨」。同样的因果链，方向相反——这就是周期的对称性。但更重要的教训是「政策反应函数转折」：Powell 一句话改变（commit → sufficient），比 CPI 数字本身重要 10 倍。新手要学的是：永远先看 Fed 反应函数有没有变，再看数据。',
     },
     {
       month: 'Dec', monthCN: '十二月',
@@ -504,19 +959,37 @@ const YEARS_DATA = {
       headline: '熊市变盘，新牛市启动',
       summary: '12 月 Fed 点阵图暗示 2024 年降息 3 次。标普 500 全年 +24%、纳指 +43%、Nvidia +239%、比特币 +156%。除中国资产外，几乎所有资产类别都收获正回报。',
       data: { cpi: '3.4%', fedRate: '5.25–5.50%', us10y: '3.88%', nasdaq: '+5%' },
+      expectations: {
+        consensus: '11 月底市场共识：12 月 FOMC 维持利率不变（probability 99%）；2024 年 dot plot 中位数 consensus 维持 9 月版 5.1%（即 2024 降息 2 次 50bp）。Fed 内部 hawkish wing（Bowman/Waller）一直在压低降息预期。',
+        actual: '12/13 FOMC SEP 中位数 2024 年终点利率 4.6%（即 2024 降息 3 次 75bp，比 9 月版多 1 次）。Powell 新闻发布会承认「降息何时开始已被讨论」（首次承认）。',
+        surprise: '✦ 大鸽 surprise：dot plot 中位数下移 50bp + Powell 首次承认讨论降息时点 = 市场最大化解读为「Fed 已正式 pivot」。',
+      },
       chain: ['rates', 'liquidity', 'risk', 'cycle'],
       steps: [
-        { from: 'rates', to: 'cycle', cause: 'Fed 点阵图首次明确暗示降息', effect: '完整紧缩周期到达拐点', why: '点阵图是 Fed 19 位委员对未来利率的中位数预测。它从「再加一次」变成「明年降三次」，这种官方确认会触发市场「定价反转」——所有人开始为降息周期布局。' },
-        { from: 'cycle', to: 'risk', cause: '加息周期结束 + AI 革命启动', effect: '形成「双引擎牛市」', why: '2023 年是个奇怪的年份：宏观利率高（应该利空股票），但 AI 革命（推动盈利预期上调）。两个力量博弈的结果是 Mag7 飞涨、其他股票温和。这种「主题驱动 + 流动性预期改善」的组合，造就了非常分化的牛市。' },
+        {
+          from: 'rates', to: 'cycle',
+          expected: 'T-1 sell-side 共识 dot plot 维持 5.1%，市场已 price in 2024 降息 5 次（领先 dot plot）。',
+          actual: 'Fed 把 dot plot 从 5.1% 下移到 4.6%（多降 1 次），且 Powell 首次承认讨论降息时点 → 市场认定 Fed pivot 已成事实。',
+          reaction: '12/13 FOMC 当日 SPX +1.4%、纳指 +1.4%、10Y -18bp、2Y -30bp。12 月全月 Fed funds 隐含 2024 降息次数从 5 次跳到 6 次，首次降息提前到 3 月（probability 75%）。',
+          why: 'Fed 长期保留「鹰派 buffer」让市场不敢过度乐观。这次 dot plot 主动下移 = Fed 自己确认了降息周期。这种「官方背书 + 市场已抢跑」的组合，触发的是「最后一波 fomo」——空头被迫覆盖、踏空者必须追涨。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：2024 软着陆概率 65%、Mag7 全年 +60% 已 stretch 估值。',
+          actual: '降息周期确认 + AI 资本开支可见性高 → 「双引擎牛市」逻辑被官方背书。所有资产被定价为「2024 软着陆 + Fed 转向 + AI 革命」三重利好。',
+          reaction: '12 月 SPX +4.4%、纳指 +5.5%、Russell 2000 +12.1%（12 月最强）、TLT +8.7%、BTC +12.5%、GLD +1.3%。全年收官：SPX +24.2%、纳指 +43.4%、NVDA +238.9%、BTC +156%。',
+          why: '降息（流动性）+ AI（盈利预期）= 教科书式的双引擎牛市组合。Mag7 飞涨（盈利兑现）但其他股票温和（仍待降息验证）→ 极度分化。这种结构教的是：宏观环境提供「水位」、产业革命决定「水里游什么鱼」。',
+          feedback: 'Russell 2000 12 月 +12.1% 远超 Mag7（+3%）= 市场开始 rotation 到「降息受益」板块（小盘、银行、REITs）。这是 12 月最重要的信号：领涨从 AI 单一叙事，扩散到「降息预期」叙事，市场宽度大幅改善。',
+        },
       ],
-      insight: '一年前所有人都在喊「衰退」，结果是「不衰退 + AI 革命」。这告诉你：宏观叙事再强，也敌不过产业革命的力量。看懂宏观周期是基础，但抓住产业变革才是真正赚大钱的机会。',
+      insight: '12 月教的是 2023 年的总结：宏观叙事再强，敌不过产业革命；但产业革命要爆发，也需要宏观流动性配合。Fed 12 月 pivot + Nvidia 5 月财报 = 双引擎共振。新手要学的是：(1) 永远跟踪 Fed 反应函数转折（dot plot 主动下移是关键信号）；(2) 单股（NVDA）能改写整个宏观叙事——这是 2023 年最大的「反案」，提醒不要把因果链用得太死。',
     },
   ],
 },
 
-// ============================================================
-// 2024 - 软着陆 + AI 资本开支狂潮 + 大选交易
-// ============================================================
+
+// 2024 改写版 - 完整可粘贴
+// 核心教学点：「集中度 + dovish/hawkish surprise」——市场对 Fed 节奏极度敏感
 '2024': {
   title: '软着陆 · AI 巅峰 · 大选悬念',
   subtitle: 'Mag7 撑起的牛市，比特币 ETF 与美国大选',
@@ -545,13 +1018,36 @@ const YEARS_DATA = {
       headline: '10 年之后，Wall Street 终于接纳 Crypto',
       summary: '1 月 10 日 SEC 批准 11 只现货比特币 ETF。首日交易量 46 亿美元，BlackRock 的 IBIT 一个月吸金 30 亿。BTC 从 42000 涨到 71000，创下历史新高。',
       data: { cpi: '3.1%', fedRate: '5.25–5.50%', us10y: '3.99%', nasdaq: '+3%' },
+      expectations: {
+        consensus: '12 月底市场共识：Bloomberg 分析师 Balchunas / Seyffart 给出现货 ETF 通过概率 90%（10 月 Grayscale 胜诉后从 50% 跳到 90%），市场已充分 price in。BTC 在 1/10 前已从 27000（10 月）涨到 46000，「ETF 利好」基本提前定价完毕。',
+        actual: '1/10 SEC 一次性批准 11 只现货 BTC ETF（含 BlackRock IBIT、Fidelity FBTC、Ark/21Shares 等），首日交易量 46 亿美元。但 BTC 11-22 日反而从 49000 跌到 38500（-21%），典型 sell the news。',
+        surprise: '✦ 利好兑现 = 利空：批准事件本身符合预期，但 GBTC（旧产品）转 ETF 后 2 周流出 50 亿美元（FTX 破产清算 + Genesis 还债 + 1.5% 高费率套利），成为 BTC 下跌的真实驱动。3-4 周后机构持续买盘才让 BTC 重启上涨到 71000。',
+      },
       chain: ['liquidity', 'risk', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'liquidity', cause: 'SEC 在法院压力下被迫批准', effect: '比特币正式进入华尔街主流配置', why: 'ETF 通过意味着养老金、保险、家族办公室这些「机构资金池」可以合规配置比特币——它们管理的钱以万亿计。即使配置 1%，也是天量增量资金进入 BTC 市场。' },
-        { from: 'liquidity', to: 'risk', cause: 'BlackRock IBIT 一月吸金 30 亿', effect: 'BTC 价格 + 50%，从 42000 → 71000', why: 'BTC 的总市值在 ETF 通过前约 8000 亿。这种规模下，每流入 100 亿就能显著推高价格。机构持续买入 + 市场存量散户惜售 = 价格阶梯式上涨。' },
-        { from: 'risk', to: 'risk', cause: '4 月减半 + ETF 双重利好', effect: 'BTC 当年最高冲到 108000', why: '比特币每 4 年「减半」一次（挖矿奖励减半），历史上每次减半后 12-18 个月都迎来牛市。2024 年减半叠加 ETF 资金流入，是「需求增加 + 供给减少」的完美组合。' },
+        {
+          from: 'cycle', to: 'liquidity',
+          expected: '市场已 price in 90% 通过概率 + 「机构资金涌入」叙事。1/10 前 BTC 已从 27000 涨到 46000，约 70% 利好提前兑现。',
+          actual: 'SEC 批了 11 只 ETF（超出预期数量），但 GBTC 高费率（1.5% vs 竞品 0.25%）+ FTX 破产清算 GBTC 套利仓 → 旧产品资金外流 50 亿美元。',
+          reaction: 'BTC 1/11-1/22 从 49000 → 38500（-21%），同期新 ETF 净流入仅勉强对冲 GBTC 流出。波动率 BVIV 从 60 飙到 85。',
+          why: '「利好兑现」的真正定价时点是预期形成时（10 月胜诉），不是事件发生时（1 月批准）。Sell the news 的本质是：所有人都在等同一个利好 → 利好兑现前已有人加杠杆做多 → 兑现时这些杠杆开始平仓。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: '机构「正反馈」叙事预期：每月稳定流入 50 亿+，BTC 阶梯式上涨到 100k。',
+          actual: '前 4 周净流入实际为负（GBTC 流出 > 新 ETF 流入），4 周后才转正。BlackRock IBIT 1 月吸金 30 亿成为单一最大买盘。',
+          reaction: 'BTC 触底 38500（1/22）后开始反弹，2 月底 51000，3 月初创新高 73000（4 月减半前夕）。',
+          why: 'ETF 把 BTC 从「散户投机品」变成「机构合规资产」——养老金、保险、家族办公室合规通道打开。即使配置比例 0.5%，对 8000 亿市值的 BTC 也是天量增量。但这种资金是「慢钱」，需要数月而非数日。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: '4 月减半 + ETF 双重利好已被市场反复讨论 12 个月，3 月就基本 price in。',
+          actual: '减半 4/19 准点发生，但比特币在减半前一周触顶 73000 → 减半后回调到 60000，再次 sell the news。当年高点 108000 实际上是 12 月特朗普交易兑现的（不是减半驱动）。',
+          reaction: '减半「事件本身」对 BTC 价格几乎零影响（-1% 当周）。真正的牛市第二腿要等到 11 月特朗普当选才启动。',
+          why: '历史上「减半 → 牛市」的滞后期是 12-18 个月，因为需要矿工抛压减少 + 新需求积累。2024 年减半的特殊性是叠加 ETF 通道，但这两个利好都已在事前 price in，所以不是减半驱动 BTC 上涨，是「政策叙事」（特朗普 + Fed 降息）驱动。',
+        },
       ],
-      insight: '一个监管批准可以改变一类资产的命运。BTC 从「赌博工具」变成「机构资产」用了 15 年，但通过 ETF 进入主流只用了一天。这是「合法化」的力量。',
+      insight: '一个监管批准可以改变一类资产的命运——但价格反应的不是批准本身，是「批准 vs 通过概率」的差距。10 月胜诉时通过概率 50% → 90% 是真正的定价时刻，1 月批准只是兑现。新手要学的是：找「预期形成」的时点，不是「事件发生」的时点。',
     },
     {
       month: 'Feb', monthCN: '二月',
@@ -559,114 +1055,288 @@ const YEARS_DATA = {
       headline: '数据中心业务 +409%',
       summary: '2 月 21 日 Nvidia Q4 财报：数据中心收入 184 亿（+409% YoY），下季度指引 240 亿（市场预期 217 亿）。盘后 +13%，单日市值 +2770 亿——是 Visa 的总市值。',
       data: { cpi: '3.2%', fedRate: '5.25–5.50%', us10y: '4.25%', nasdaq: '+6%' },
+      expectations: {
+        consensus: 'Q4 收入 consensus $20.62B（公司自己 guide $20B ± 2%），EPS $4.64。Q1 FY25 next-quarter guide consensus $22B。市场已 price in「再一次 beat」，但分歧在「beat 多大」——卖方分歧从 +5% 到 +15%。Nvidia 财报前 30 天 +30%，估值已经反映乐观。',
+        actual: 'Q4 收入 $22.10B（+7% beat），数据中心 $18.4B（+409% YoY），EPS $5.16（+11% beat）。下季度 guide $24B（vs consensus $22B，+9% beat）。盘后 +13%。',
+        surprise: '✦ 鸽派意外：guide 才是关键——$24B 远超 $22B 预期，告诉市场「AI 资本开支不仅没放缓，还在加速」。这种「forward guidance beat」对成长股是最强信号，估值溢价瞬间扩张。',
+      },
       chain: ['cycle', 'risk'],
       steps: [
-        { from: 'cycle', to: 'cycle', cause: 'Microsoft / Google / Meta / Amazon 同时加码 AI 资本开支', effect: '四大云厂商 2024 年 Capex 预期合计 2000 亿+', why: '当所有云厂商都在赌「AI 是下一波平台革命」，没人敢不投——投错了输不起，不投错了会更输不起。这种「集体 FOMO」推动了人类历史上最大的资本开支浪潮。' },
-        { from: 'cycle', to: 'risk', cause: 'AI 资本开支几乎 100% 流向 Nvidia', effect: 'Nvidia 收入 5 个季度内涨 8 倍', why: '在 AI 训练芯片市场，Nvidia 占有 90%+ 份额。云厂商的每一块钱 Capex，几乎都变成 Nvidia 的收入。这就是为什么 Nvidia 是「AI 资本开支温度计」——它就是 AI 投入本身。' },
+        {
+          from: 'cycle', to: 'cycle',
+          expected: '2024 年初市场对 hyperscaler Capex 共识：Microsoft / Google / Meta / Amazon 合计 $1900 亿（+25% YoY），其中 50% 流向 AI。',
+          actual: '4 大云厂商 1-2 月财报陆续上调 Capex 指引：Meta 从 $35B 上调到 $37-40B，Microsoft 暗示「无上限」。Nvidia $24B guide 隐含云厂商 Capex 实际 $2200-2500 亿（+50% YoY 而非 +25%）。',
+          reaction: '半导体板块 SOXX 2 月 +6.5%，AI 相关 ETF（IGV、SMH、AIQ）单月 +8-12%。Nvidia 一家把整个标普 500 的 1 月涨幅推高 25 bp。',
+          why: '当 4 家云厂商同时把 AI Capex 翻倍，没人敢不投——投错了可能被淘汰，没投错也是对手碾压你。这种「囚徒困境式 FOMO」推动了人类历史上最大单一行业资本开支浪潮，2024-2025 年 4 大厂商合计将投入 $5000 亿+。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'AI Capex 几乎 100% 流向 Nvidia 已是市场共识。Nvidia 财报前 PE 65x，已反映「卖铲人」叙事。',
+          actual: '$24B 下季度 guide 比共识 $22B 高 9%，说明 Nvidia 自己看到的 demand pipeline 比卖方模型更强。AMD MI300 / Google TPU 短期内无法分流。',
+          reaction: 'Nvidia 2/22 单日 +16.4%，市值 +$277B（超过 Visa 全部市值 $510B 的一半，超过 Meta 月初 $197B 创下的纪录），单日 deltas 把标普 500 推高 0.5%。',
+          why: '股价 = EPS × PE。当 next-quarter guide beat 9%，市场会把这个 beat「外推」到未来 4 个季度的 EPS 模型 → EPS 估值 +30%。同时 PE 因为「AI 持续超预期」从 65x 扩张到 75x → 双戴维斯。这是成长股最佳状态。',
+        },
       ],
-      insight: '当所有人都在淘金的时候，最赚钱的是卖铲子的人。Nvidia 不是赌 AI 应用能成功——它是赌「所有人都会尝试做 AI 应用」。这是更高确定性的押注。',
+      insight: 'Nvidia 财报教的不是「AI 牛市」，是「forward guidance > 当季 beat」。当季 beat 已 price in（市场提前 30 天涨 30%），真正的反应来自「next-quarter guide vs consensus」。新手 2026 看 Nvidia 财报要盯的不是 Q1 数字，是 Q2 guide 与 sell-side consensus 的 gap。',
     },
     {
       month: 'Mar', monthCN: '三月',
-      title: '通胀「再加速」担忧',
-      headline: '3% 之上的最后挣扎',
-      summary: '3 月 CPI 印 3.5%（预期 3.4%），高于前值 3.2%。市场担忧「再通胀」可能延迟降息。降息预期从 6 次砍到 3 次。',
+      title: '通胀「再加速」担忧 + Fed dot plot 鹰派 twist',
+      headline: '保 3 次降息但上调通胀',
+      summary: '3 月 12 日 CPI 印 3.2%（前值 3.1%），略高于预期。3/20 Fed 保持 3 月 dot plot 显示 2024 年降息 3 次（与 12 月一致），但同步上调 2024 核心 PCE 预测从 2.4% 到 2.6%——典型「鸽派降息表 + 鹰派通胀表」组合。',
       data: { cpi: '3.5%', fedRate: '5.25–5.50%', us10y: '4.20%', nasdaq: '+2%' },
+      expectations: {
+        consensus: '3/12 CPI consensus 3.1% YoY（与前值持平）。3/20 FOMC 共识：Fed funds futures 隐含 2024 年降息 3-4 次（72bp），首降 6 月概率 60%。Dot plot 共识保持 3 次降息，核心 PCE 预测维持 2.4%。',
+        actual: 'CPI 3.2%（+10bp 鹰派 micro surprise）。Fed dot plot 中位数仍是 3 次降息（符合预期），但 2024 核心 PCE 上调到 2.6%（+20bp），2024 GDP 上调到 2.1%（vs 1.4%）。',
+        surprise: '✦ 微妙鹰派 twist：dot plot 表面符合预期（保 3 次），但「上调通胀 + 上调增长」的组合暗示 Fed 已经看到通胀下行卡住——这给后续 4-5 月的鹰派转向埋下伏笔。',
+      },
       chain: ['inflation', 'rates', 'risk'],
       steps: [
-        { from: 'inflation', to: 'inflation', cause: '能源价格反弹 + 房租黏性', effect: 'CPI 不再继续下降', why: '通胀从 9% → 3% 是容易的（能源、商品基数效应），但从 3% → 2% 是难的——服务通胀（占 CPI 60%）非常黏。一旦遇到任何反弹因素（油价、薪资），就可能回升到 3.5%。' },
-        { from: 'inflation', to: 'rates', cause: 'Fed 「保险性降息」预期减少', effect: '降息预期从 6 次砍到 3 次', why: '1 月市场定价 6 次降息是过分乐观的，因为它假设通胀线性回落到 2%。3 月数据告诉市场：不是这样。这种「预期与现实校准」过程，会引发剧烈波动。' },
+        {
+          from: 'inflation', to: 'inflation',
+          expected: 'T-1 共识：CPI 持续从 9% → 3% 路径线性外推到 2%。市场已定价 2024 中期 CPI 跌破 2.5%。',
+          actual: '能源 +2.3% MoM 反弹 + 房租黏性（shelter +5.7% YoY）→ CPI 不再下降。1 月 3.1% / 2 月 3.2% / 3 月 3.5% 连续三月反弹。',
+          reaction: '通胀掉期市场（5y5y inflation breakeven）从 2.30% → 2.45%，2 年期通胀预期反弹到 2.85%（最高点）。',
+          why: '通胀从 9% → 3% 是容易的（能源和商品基数效应），但从 3% → 2% 是难的——服务通胀（占 CPI 60%）非常黏。一旦遇到任何反弹因素（油价、薪资），就回升到 3.5%。',
+        },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'Dot plot 共识保 3 次降息。市场预期 Fed 维持「数据依赖」语调，不主动 push back 6 月降息。',
+          actual: 'Dot plot 保 3 次（符合预期）但通胀和 GDP 同步上调——这种组合在 Fed 历史上很少见，市场解读为「Powell 在为后续撤回降息预期铺垫」。',
+          reaction: '3 月 FOMC 当日 SPX +0.9%（先解读为鸽派），但 4 月 CPI 公布后市场重新定价：2024 降息次数从 3 次砍到 2 次再砍到 1 次，2Y 国债 4 月单月 +40bp。',
+          why: 'Dot plot 不是 Fed 的承诺，是「条件预期」。Fed 给出 3 次降息 + 上调通胀，等于在告诉市场「如果通胀真按我们预测走，3 次；如果通胀更高，少降」。聪明钱看到这个组合就开始砍降息预期。',
+        },
+        {
+          from: 'rates', to: 'risk',
+          expected: '基于 6 次降息（1 月初定价）→ 3 次降息的回撤已在 2 月完成。市场预期 3 月之后稳定。',
+          actual: '3 月 dot plot 后 4 月 CPI 再 beat（3.5% vs 3.4%）→ 9 月降息概率从 70% 跌到 50%。降息预期连续 4 个月被砍。',
+          reaction: '4 月 SPX -4.1%（年内最差月），10Y 4.20% → 4.69%（+49bp），罗素 2000 -7%（小盘股对利率最敏感先杀）。',
+          why: '股票估值 = EPS / 折现率。降息预期被砍 = 折现率上升 = 股价下跌。Mag7 因为 EPS 仍在快速增长所以抗跌，但小盘 / 长债 / REIT 全部因为高利率延续被压制。',
+        },
       ],
-      insight: '市场最容易犯的错就是「线性外推」——把短期趋势当成永远趋势。1 月时通胀连续 5 个月下降，市场就以为会一直降。一个数据就能打破这个幻觉。',
+      insight: '市场最容易犯的错就是「线性外推」——把短期趋势当成永远趋势。1 月时通胀连续 5 个月下降，市场就以为会一直降到 2%。3 月 Fed 用「保 3 次降息 + 上调通胀」的组合在打补丁——表面安抚市场，实际为撤回降息预期铺路。新手要学会读 Fed 沟通的「双层」结构。',
     },
     {
       month: 'Jun', monthCN: '六月',
-      title: 'Nvidia 短暂登顶',
-      headline: '全球市值第一',
-      summary: '6 月 18 日 Nvidia 市值短暂超越微软和苹果，成为全球市值第一（3.34 万亿）。距离 2 年前还是 4000 亿的公司。',
+      title: 'Nvidia 短暂登顶 + Fed dot plot 大鹰',
+      headline: '全球市值第一 + 2024 降息从 3 砍到 1',
+      summary: '6 月 12 日 Fed 把 2024 dot plot 从 3 次降息砍到 1 次（市场共识 2 次），同日 CPI 鸽派意外。6 月 18 日 Nvidia 市值 3.34 万亿短暂超越微软成为全球第一。',
       data: { cpi: '3.0%', fedRate: '5.25–5.50%', us10y: '4.36%', nasdaq: '+6%' },
+      expectations: {
+        consensus: '6/12 FOMC 共识：dot plot 从 3 月的 3 次降息下调到 2 次，9 月首降概率 65%。CPI consensus 3.4% YoY。Nvidia 市值共识：6 月底大约 3.0-3.1 万亿，第三超越 Apple 概率高，但短期内超越 Microsoft 共识不强。',
+        actual: 'Dot plot 砍到 1 次（-1 vs 共识 -1 比预期更鹰）。但同日 CPI 印 3.3% YoY（vs 3.4% 鸽派）+ 0.0% MoM（vs 0.1%），两个相反信号同日打架。Nvidia 6/18 突破 3.34 万亿短暂全球第一。',
+        surprise: '✦ 双向 surprise 同日发生：CPI 鸽 vs dot plot 鹰，市场最终选择相信 CPI（因为是「硬数据」），SPX 当周 +1.6%。Nvidia 登顶是「集中度」叙事兑现，但 2 天后 -6.7% 跌回第三——告诉市场极端集中度不可持续。',
+      },
       chain: ['risk', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: 'Nvidia 5 个季度收入翻 8 倍', effect: '市值从 4000 亿 → 3.3 万亿', why: '股价 = EPS × PE。Nvidia 的 EPS 5 季度涨了 6 倍，PE 也从 30 涨到 70——双重戴维斯。这就是「成长股最佳状态」：业绩兑现 + 估值扩张同步发生。' },
-        { from: 'risk', to: 'risk', cause: '指数被动资金被迫加仓', effect: 'Nvidia 占标普 500 权重达 7%+', why: '当一只股票市值变大，指数基金（被动资金）被迫按权重买入它。这就形成「越大越涨、越涨越买」的正反馈。标普 500 几乎变成「Mag7 指数」。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: '6/12 同日 CPI consensus 3.4% + dot plot 2 次降息。市场赌 Fed 会兑现温和路径。',
+          actual: 'CPI 3.3%（鸽派 -10bp）但 dot plot 砍到 1 次（鹰派 -1 cut vs 共识）。市场必须在 3 小时内消化两个相反信号。',
+          reaction: '6/12 当日 SPX +0.85%（最终选择信 CPI 鸽派），10Y -10bp 到 4.31%，但 2Y 反弹 +5bp（信 dot plot 鹰派，曲线 bear flatten）。',
+          why: 'Fed dot plot 是「预测」，CPI 是「现实」。市场短期更信硬数据，长期还是回到 Fed 路径。这就是为什么 dot plot 当日的反应往往「先鸽后鹰」——硬数据驱动当日，dot plot 影响后续 1-2 个月定价。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: '6 月初共识 Nvidia 市值 3.0 万亿、PE 70x、FY25 EPS consensus $2.7。',
+          actual: '5/22 Nvidia 财报再 beat 9% + 1:10 拆股催化 → 6/18 市值冲到 3.34 万亿（PE 80x），单日超越 Microsoft（3.32 万亿）成为全球第一。',
+          reaction: 'Nvidia 6 月 +12.7%，标普 500 权重达 7%+，单一股票贡献标普 6 月涨幅的 35%。但 6/20-6/24 立刻 -6.7% 跌回第三。',
+          why: 'Nvidia 一家在 5 季度内市值从 4000 亿涨到 3.3 万亿，PE 从 30x 涨到 80x——这种速度意味着一旦增速放缓，估值压缩同样剧烈。6 月触顶后 2 天 -6.7% 是市场的「集中度风险」自我修正。',
+          feedback: '指数被动资金被迫跟买（Nvidia 占 SPX 7% → 所有 S&P 500 ETF 被迫超配 Nvidia）形成「越涨越买」正反馈。但 6/20 反向触发：Nvidia 跌 → 被动资金按权重卖 → 加剧跌幅。这就是为什么 Mag7 集中度是 2024 最大尾部风险。',
+        },
       ],
-      insight: '一家公司在 2 年内从 4000 亿变成 3.3 万亿——这种事在过去 50 年只发生过几次（思科、亚马逊、苹果）。每一次都标志着技术革命的新阶段。',
+      insight: '一家公司在 2 年内从 4000 亿变成 3.3 万亿——这种事在过去 50 年只发生过几次。但「全球第一」不是稳定状态——它意味着所有指数基金都被迫超配你，任何风吹草动都被放大。新手要学会在「集中度顶峰」时减仓，而不是追买。',
     },
     {
       month: 'Jul', monthCN: '七月',
-      title: '风格大切换',
-      headline: 'Mag7 回调，小盘股反弹',
-      summary: '7 月 11 日 CPI 印 3.0%，降息预期回升。市场风格剧烈切换：罗素 2000（小盘股）当周 +12%，Mag7 全部下跌。这是「降息预期重新点燃」+「Mag7 估值过高」的双重作用。',
+      title: '风格大切换 + Powell Jackson Hole 「time has come」',
+      headline: 'Mag7 回调，小盘股单周 +12%',
+      summary: '7 月 11 日 CPI 印 3.0%（vs 共识 3.1%）+ 罕见 -0.1% MoM（首次月度通缩）→ 9 月降息概率冲到 100%。市场风格剧烈切换：罗素 2000 当周 +12%（10 年最大单周涨幅），Mag7 全部下跌。',
       data: { cpi: '2.9%', fedRate: '5.25–5.50%', us10y: '4.03%', nasdaq: '-1%' },
+      expectations: {
+        consensus: '7/11 CPI consensus 3.1% YoY + 0.1% MoM（与前值持平）。9 月降息预期 70%（CME FedWatch），市场仍在「Fed 谨慎观望」叙事里。',
+        actual: 'CPI 3.0% YoY（-10bp 鸽派）+ -0.1% MoM（首次负数，shelter 大幅放缓 +0.2% vs +0.4% 前值）。8/23 Powell Jackson Hole 演讲明确「time has come for policy to adjust」，9 月降息从「可能」变成「必然」。',
+        surprise: '✦ 鸽派 surprise 双重：MoM 通缩是 2020 年 5 月以来首次，shelter 放缓彻底破解 Fed 最担心的「服务通胀黏性」。9 月降息概率从 70% 跳到 100%，2024 全年降息预期从 1 次反弹到 3 次。',
+      },
       chain: ['rates', 'risk', 'cycle'],
       steps: [
-        { from: 'inflation', to: 'rates', cause: 'CPI 跌破 3%', effect: '9 月降息预期升至 100%', why: '在 Fed 政策框架里，「核心通胀连续 3 个月下降 + 失业率回升」是降息的两个核心条件。7 月数据同时满足，市场把降息从「可能」变成「确定」。' },
-        { from: 'rates', to: 'risk', cause: '降息利好「利率敏感」资产', effect: '小盘股、地产、长债集体反弹', why: '小盘股普遍负债率高，对利率最敏感——利率下降意味着它们的财务成本下降，盈利改善。这就是为什么降息预期一来，小盘股的反应比大盘股更剧烈。' },
-        { from: 'risk', to: 'cycle', cause: '资金从 Mag7 流出，流入小盘股', effect: '「风格切换」（Rotation）开始', why: 'Mag7 已经涨了一年半，估值高位。当市场预期更广泛的复苏（不仅 AI），资金会从「拥挤」的 Mag7 流向「便宜」的小盘股。这种流向叫「轮动」，是牛市进入后期的特征。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: '6/12 dot plot 砍到 1 次降息后市场已接受「Fed 慢慢来」，7 月共识 9 月降息概率 70%。',
+          actual: '7/11 CPI 不仅 YoY 鸽（3.0% vs 3.1%）更关键 MoM 负数 + shelter 放缓 → Fed 最担心的「黏性通胀」彻底破解。8/23 Powell Jackson Hole「time has come」一锤定音。',
+          reaction: '9 月降息预期从 70% → 100%（CME FedWatch），2Y 国债 7 月单月 -50bp，10Y -33bp 到 4.03%。Powell 演讲后 SPX +1.3% 当日。',
+          why: '在 Fed 框架里，「核心通胀连续 3 个月接近 2% + 失业率回升」是降息的两个核心条件。7 月 CPI 数据 + 6 月失业率回升到 4.1% 同时满足，市场把降息从「可能」变成「确定」。MoM 负数破除了 Fed 内部最后一道犹豫。',
+        },
+        {
+          from: 'rates', to: 'risk',
+          expected: 'T-1 共识：降息利好长债 / 利率敏感板块，但小盘股可能因「衰退担忧」中性。',
+          actual: '降息+「软着陆」叙事重燃 → 利好「利率敏感 + 增长依赖」资产。Russell 2000 7/11 当日 +3.6%，7/11-7/16 累计 +11.9%（10 年最大 5 日涨幅）。',
+          reaction: 'Mag7 7 月 -2%（Microsoft -7%、Tesla -10%），同时罗素 2000 +10.2%。地产 ETF（VNQ）+7%，长债 TLT +3.5%。',
+          why: '小盘股 Russell 2000 平均债务比 35%（vs 标普 500 的 20%），且债务多为浮动利率——降息直接降低财务成本，盈利改善幅度比大盘股高 3-5x。这就是为什么降息预期一来，小盘股反弹比大盘股更剧烈。',
+        },
+        {
+          from: 'risk', to: 'cycle',
+          expected: 'Mag7 占 SPX 35% 权重的「集中度交易」共识仍然主导，市场预期不会发生大规模 rotation。',
+          actual: 'Mag7 估值已 PE 35-40x（vs 罗素 2000 的 22x）→ 当降息预期提升「广义复苏」叙事，资金从拥挤的 Mag7 流向便宜的小盘股。',
+          reaction: '7/11-7/24 「Mag7 vs Russell 2000」差值 -22%（rotation 历史第二大）。这是 2024 唯一一次 Mag7 集中度被显著挑战。',
+          why: '同一个利好（降息）对不同板块的影响是反着的——它压制 Mag7（已 price in 完美预期），点燃小盘股（一直被高利率压制）。理解风格轮动是理解中后期牛市的关键：当主导板块过度集中，任何宏观变化都会触发 rotation。',
+          feedback: '8 月初 yen carry unwind 让小盘股的反弹中断（Russell 2000 8/5 单日 -3.3%），rotation 没有持续。Mag7 在 8 月底重新掌权——告诉新手风格切换需要「持续催化」，单一事件不够。',
+        },
       ],
-      insight: '同一个利好（降息）对不同板块的影响是反着的——它压制 Mag7（因为它们已经反映了完美预期），点燃小盘股（因为它们一直被「高利率」压制）。理解风格轮动，是理解中后期牛市的关键。',
+      insight: '同一个利好（降息）对不同板块的影响是反着的——它压制 Mag7（已 price in 完美预期），点燃小盘股（一直被高利率压制）。但风格切换需要持续催化（连续多月降息预期 + 衰退担忧），单一事件如 8 月 yen unwind 一来就被打断。新手要学的是 rotation 的「持续性」判断，不是 rotation 本身。',
     },
     {
       month: 'Aug', monthCN: '八月',
       title: '日元套息交易崩盘',
-      headline: '黑色星期一',
-      summary: '8 月 5 日日经 -12%、台股 -8%、纳指 -3.4%。原因：日本央行加息 + 美国就业数据疲弱，触发「日元套息交易」（Yen Carry Trade）平仓潮。这是 2024 年最大的单日波动。',
+      headline: '黑色星期一：日经 1987 以来最差',
+      summary: '8 月 5 日日经 -12.4%（Black Monday 1987 以来最差单日）、台股 -8%、纳指 -3.4%、BTC 从 64000 → 49000。原因：BOJ 7/31 加息 25bp（共识 unchanged）+ 美国 8/2 非农疲软 → 日元从 162 一周升到 142，触发 1-2 万亿日元 carry trade 平仓潮。VIX 一日从 16 飙到 65。',
       data: { cpi: '2.5%', fedRate: '5.25–5.50%', us10y: '3.91%', nasdaq: '+1%' },
+      expectations: {
+        consensus: 'BOJ 7/31 共识 keep 0.1%（市场定价加息概率 30-40%）。美国 8/2 非农 consensus 175k jobs / 4.1% unemployment。日元 USD/JPY 共识区间 152-158，套息交易规模 ≈ 1 万亿美元 + 但被认为「已稳定」。',
+        actual: 'BOJ 加息 25bp 到 0.25%（鹰派意外）+ 暗示继续加息。美国非农 114k（远低于 175k）+ unemployment 4.3%（触发 Sahm rule 衰退指标）。日元 USD/JPY 162 → 142（一周 +12%）。',
+        surprise: '✦ 三重鹰派碰撞：BOJ 加息超预期 + Fed 降息预期被推前 + 美国就业暴雷 → 日美利差预期一周内缩窄 100bp+。1-2 万亿美元 carry trade 同时触发 stop loss，所有人想同时退出。',
+      },
       chain: ['dollar', 'liquidity', 'risk'],
       steps: [
-        { from: 'rates', to: 'dollar', cause: '日本央行 7 月加息 + Fed 暗示降息', effect: '日元从 162 一周内升到 142', why: '日元套息交易：借便宜的日元（利率 0%）去买高息的美元资产（5%）。这种交易在过去 10 年里规模累计到 1 万亿美元+。一旦日美利差缩窄，套息交易开始亏损，所有人同时平仓——美元资产被抛售换回日元偿还借款。' },
-        { from: 'dollar', to: 'liquidity', cause: '套息交易平仓 → 全球美元资产抛售', effect: '日经一日 -12%，纳指 -3.4%', why: '1 万亿美元的套息交易在 3 天内反向，相当于市场上突然多了 1 万亿美元卖盘。这种「集体平仓」会触发流动性危机——所有人想同时退出，但市场容不下这么大的卖盘。' },
-        { from: 'liquidity', to: 'risk', cause: '波动率指数 VIX 飙升至 65', effect: '触发杠杆基金自动减仓', why: 'VIX 从 16 一天涨到 65，是 2020 年 3 月以来最大涨幅。许多对冲基金有「VIX 上限」机制——一旦 VIX 突破阈值，自动减仓。这种「程序化抛售」会再放大跌幅。' },
+        {
+          from: 'rates', to: 'dollar',
+          expected: 'T-1 共识：USD/JPY 维持 152-158，日美利差缩窄但渐进。Carry trade 被认为「拥挤但稳定」。',
+          actual: 'BOJ 7/31 加息 25bp（共识只有 30% 概率）+ Ueda 暗示「继续加息」+ 8/2 美国 NFP 114k 暴雷 → 日美利差预期一周缩窄 100bp。',
+          reaction: 'USD/JPY 162 → 141.7（8 天 -12.6%，日元 1998 年以来最快升值）。日元波动率 JYVIX 从 9 飙到 23。',
+          why: '日元 carry trade：借便宜日元（利率 0.1%）去买高息美元资产（5%）。这种交易在过去 10 年规模累计到 1-2 万亿美元。一旦日美利差缩窄 + 日元升值，套息亏损放大→所有人同时平仓——美元资产被抛售换回日元偿还借款。',
+        },
+        {
+          from: 'dollar', to: 'liquidity',
+          expected: '即使 carry trade unwind，市场预期是「分散在数周内」，不会单日全部平仓。',
+          actual: '1-2 万亿规模在 3 天内反向，相当于市场上突然多了 1 万亿美元卖盘。流动性最差的日股、台股、加密首当其冲。',
+          reaction: '日经 8/5 -12.4%（1987 以来最差单日），台股 -8.4%，纳指 -3.4%，BTC 64k → 49k（-23% 三天）。SPX 单日 -3.0%（2 年最大）。',
+          why: 'Carry trade unwind 不只是关 USD/JPY 仓位——为了筹集日元，套息者必须卖掉所有美元 / 美股 / 加密资产。这就是为什么 8/5 是「全球同跌日」——所有 carry trade 资产同时被抛售。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: 'VIX 共识 16-20 区间，市场预期 8 月波动率温和上升。',
+          actual: 'VIX 从 8/2 收 23 → 8/5 盘中 65（2020 年 3 月以来最高）。许多 vol-target 基金（risk parity / CTA）有 VIX 上限自动减仓机制。',
+          reaction: 'VIX 突破 50 触发约 $500B 程序化抛售（risk parity + vol target funds）。这是「跌幅自我放大」的关键——人不卖，机器在卖。',
+          why: '过去 10 年 vol-target 策略规模膨胀到 $500B+。这些策略的规则是「VIX 上升 → 自动减仓股票」。当 VIX 在 1 天涨 +176%，自动减仓信号同时触发，形成「机器卖给机器」的螺旋。',
+          feedback: '★ 反身性循环 ★：BOJ 加息 → 日元升值 → carry unwind → 全球抛售 → VIX 飙升 → vol-target 强制减仓 → 抛售加剧 → VIX 再升……8/5 当天 BOJ 副行长内田被迫紧急表态「市场不稳时不会加息」，日元才止升，循环才打破。这就是「央行被市场倒逼」的经典案例。',
+        },
       ],
-      insight: '宏观经济不只是美国一家的事——日本的小幅加息可以引爆全球资本市场。这就是为什么真正的宏观投资者要看「全球资金流」，而不是单看美国或中国。',
+      insight: '宏观经济不只是美国一家的事——日本央行 25bp 的「micro 加息」可以引爆 1 万亿美元 carry trade，触发全球抛售。这种「隐藏杠杆」是新手最容易忽略的尾部风险。2026 年看 BOJ 政策要像看 Fed 一样仔细——日本利率从 0.1% 走向 0.5% 的每一步都可能再触发一次 carry unwind。',
     },
     {
       month: 'Sep', monthCN: '九月',
-      title: 'Fed 终于降息 50bp',
+      title: 'Fed 终于降息 50bp（dovish surprise）',
       headline: '4 年来首次降息，且力度超预期',
-      summary: '9 月 18 日 Fed 降息 50bp（市场预期 25bp）。Powell 表态「不能落后」。这标志着 2022 年开始的紧缩周期正式结束。',
+      summary: '9 月 18 日 Fed 降息 50bp 至 4.75-5.00%（市场分裂：25bp 60% / 50bp 40%）。Powell 表态「不能落后」「committed to not falling behind」。这标志着 2022 年开始的紧缩周期正式结束。',
       data: { cpi: '2.4%', fedRate: '4.75–5.00%', us10y: '3.81%', nasdaq: '+3%' },
+      expectations: {
+        consensus: 'CME FedWatch 9/18 当日早晨：50bp 概率 65%、25bp 概率 35%（前一周还是 25bp 占优）。但 sell-side analyst 共识仍偏 25bp（72/106 经济学家预测 25bp）。「market vs economist 分裂」。',
+        actual: 'Fed 降息 50bp（与 fed funds 隐含 65% 一致，但 vs economist consensus 是 dovish）。Powell 强调「这是一次重新校准（recalibration），不是恐慌（not because we are concerned）」。Bowman 投反对票要求 25bp（19 年来首次官员异议）。',
+        surprise: '✦ Dovish surprise 但 mixed message：50bp 力度匹配市场定价但超出经济学家预期 → 卖方机构需要追赶。Powell 强调「非衰退式降息」防止市场过度恐慌——这是「软着陆叙事」的官方背书。',
+      },
       chain: ['rates', 'liquidity', 'risk', 'cycle'],
       steps: [
-        { from: 'inflation', to: 'rates', cause: 'CPI 已降至 2.4% 接近目标', effect: 'Fed 终于敢动手降息', why: 'Fed 等待降息的「条件」很严格——通胀必须连续多个月接近 2%。2024 年中开始符合条件，但 Fed 还在观察。9 月一次性降 50bp 是「赶进度」——同时也是为了避免市场误读为「Fed 担心衰退」。' },
-        { from: 'rates', to: 'liquidity', cause: '首次降息 + 缩表放缓', effect: '流动性条件全面转向宽松', why: 'Fed 同时做两件事：①降息让钱变便宜 ②减少缩表速度让钱变多。这是「双重宽松」——从 2022 年的「双重紧缩」反过来。' },
-        { from: 'liquidity', to: 'risk', cause: '风险偏好显著提升', effect: 'BTC 突破 65000、Nasdaq 创新高', why: '降息周期开启时，风险资产几乎全部受益。这次特别的是：50bp 的力度让市场惊喜，被解读为「Fed 火力很猛」——风险偏好从「适度乐观」跳到「全面冒险」。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'T-1 共识：25bp 起步，年内累计 75bp（剩 11 月 + 12 月 各 25bp）。市场怕 50bp 被解读为「Fed 看到衰退」。',
+          actual: 'Fed 50bp + dot plot 暗示 2024 再降 50bp + 2025 再降 100bp。Powell 反复强调「这是预防性的」+ 8 月 Jackson Hole 已经铺垫，所以「不被解读为恐慌」。',
+          reaction: '9/18 当日 SPX 短暂 +1% 后回吐 -0.3%（沟通成功，没有衰退恐慌），但次日 SPX +1.7% 创新高，2Y 国债 -8bp。',
+          why: 'Fed 50bp 与 25bp 的 30bp 差异不大，但「叙事差异」巨大——50bp 暗示「我们落后了」，25bp 暗示「我们从容」。Powell 用「recalibration」一词巧妙包装：既给了 50bp（市场要求），又否认了 panic（市场担心）。',
+        },
+        {
+          from: 'rates', to: 'liquidity',
+          expected: 'T-1 已 price in 9-12 月降息 75bp + 缩表继续按 $40B/月。',
+          actual: 'Fed 同时做两件事：①一次性降 50bp ②6 月起缩表速度从 $60B/月降到 $40B/月（已开始）。这是「双重宽松」——从 2022 年的「双重紧缩」反过来。',
+          reaction: '美元指数 DXY 9 月 -0.9% 到 100.5（2024 年最低），10Y 跌到 3.62%（年内最低），HYG 高收益债 +1.5%。',
+          why: '降息 + 缩表放缓 = 美元流动性同时增加。这种「双松」会传导到全球——美元贬值利好新兴市场和大宗商品，长债下行利好成长股估值。但市场已 price in 大部分，所以 9 月反应温和。',
+        },
+        {
+          from: 'liquidity', to: 'risk',
+          expected: '降息周期开启利好风险资产已是共识，市场预期 SPX +2-3%、BTC +5-10% 即合理。',
+          actual: '50bp 力度加上「软着陆」官方背书 → 风险偏好从「适度乐观」跳到「全面冒险」。BTC 从 60000 突破 65000，Nasdaq 创新高。',
+          reaction: 'SPX 9 月 +2.0% 创新高，Nasdaq +2.8%，BTC +7.4% 到 65800，黄金 +5.2% 到 2660（央行购金潮 + 利率下降双驱动）。',
+          why: '降息周期开启时，风险资产几乎全部受益（除非是衰退式降息）。Fed 用「recalibration」叙事确认是「非衰退」→ 所有风险资产同时受益（股 + 债 + 黄金 + 加密）。这是 2024 唯一一次「all assets up」月。',
+        },
       ],
-      insight: '2022 年 3 月开始加息，2024 年 9 月开始降息——一个完整的紧缩-宽松周期走完，用了 30 个月。这就是「周期」的真实尺度——它不是按月走的，是按年走的。',
+      insight: '2022 年 3 月开始加息，2024 年 9 月开始降息——一个完整紧缩-宽松周期走完用了 30 个月。50bp vs 25bp 的关键不是 25bp 本身，是「Fed 的措辞」——「recalibration」一词价值 1 万亿美元，因为它把 50bp 从「恐慌」变成「预防」。新手要学会读 Fed 沟通的「叙事包装」，不只是数字。',
     },
     {
       month: 'Nov', monthCN: '十一月',
-      title: '特朗普二度当选',
+      title: '特朗普二度当选 + 横扫',
       headline: '「Trump Trade」全面启动',
-      summary: '11 月 5 日特朗普赢得大选，共和党横扫国会。市场立刻定价：减税利好股票，加关税利好美元，放松监管利好 Crypto。BTC 当月从 70000 涨到 100000+，Tesla 单月 +38%。',
+      summary: '11 月 5 日特朗普赢得大选，共和党横扫国会（参众两院 + 关键摇摆州 7 个全胜）。市场立刻定价：减税利好股票，加关税利好美元，放松监管利好 Crypto。SPX 单日 +2.5%（史上最佳大选后日），BTC 当月从 70000 涨到 100000+，Tesla 单月 +38%。',
       data: { cpi: '2.7%', fedRate: '4.50–4.75%', us10y: '4.18%', nasdaq: '+6%' },
+      expectations: {
+        consensus: 'Polymarket 11/5 早晨：Trump 58% / Harris 42%（市场倾向 Trump 但不确定）。Nate Silver 538：Harris 50.0% / Trump 49.6%（民调几乎平手）。最关键不确定性是「红色 sweep vs 分裂国会」——分析师共识：即使 Trump 赢，参议院共和党、众议院民主党概率 40%。',
+        actual: 'Trump 赢得 7 个摇摆州全部 + 普选票 Trump +1.5%（民主党战后首次失普选票）+ 共和党拿下参议院 53 席 + 众议院多数 → 完全 trifecta。',
+        surprise: '✦ Trifecta 是真正的 surprise：Trump 赢早已 50/50 priced，但「红色横扫」打破了「分裂国会会限制 Trump 政策」的对冲。这意味着减税 + 放松监管 + 关税都能立法，市场必须重新定价 4 年政策框架。',
+      },
       chain: ['cycle', 'dollar', 'risk', 'rates'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: '特朗普 + 共和党全胜', effect: '减税预期 + 放松监管预期 + 加关税预期', why: '一个总统对市场的影响主要通过三件事：减税（增加企业利润）、监管（影响行业格局）、贸易（影响通胀和汇率）。特朗普的政策组合对股票和 Crypto 是利好（减税 + 放松监管），对债券和外国货币是利空（加关税推高通胀和美元）。' },
-        { from: 'risk', to: 'rates', cause: '减税 + 关税推高通胀预期', effect: '10Y 收益率从 3.6% 反弹到 4.4%', why: '特朗普政策预期会让通胀再起，市场把未来 Fed 降息次数从 4 次砍到 2 次。这是 11 月债券大跌的核心原因——不是 Fed 真的转鹰，是「未来通胀压力」让市场重新定价利率路径。' },
-        { from: 'risk', to: 'dollar', cause: '减税 + 关税 + 高利率全部利多美元', effect: '美元指数从 100 → 106', why: '三个利多同时发生：①减税刺激经济 → 资金流入美国；②加关税 → 全球贸易萎缩 → 资金避险买美元；③高利率 → 美元利差更高 → 套息交易青睐美元。这种「三重利多」让美元在一个月内涨 6%。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：即使 Trump 赢，分裂国会会限制立法 → 减税 / 关税都温和执行。SPX 上涨幅度共识 +1-2%。',
+          actual: '红色 trifecta → TCJA 减税延期 + 公司税从 21% 降到 15% 概率大幅上升 + 解雇 SEC 主席 Gensler 概率成定局 + 关税大概率上 60% 中国 / 10% 全球。',
+          reaction: 'SPX 11/6 单日 +2.53%（史上最佳大选后日），Russell 2000 +5.8%（小盘股最受益国内政策），Tesla +14.7% 单日 / +38% 月内（Musk-Trump 联盟），银行股 +6.2%（放松监管）。',
+          why: '一个总统对市场的影响主要通过三件事：减税、监管、贸易。Trump 政策组合：①减税（公司税 21% → 15% 增加 EPS 5-7%）②放松监管（SEC、银行、Crypto）③加关税（推高通胀和美元）。前两个对股票是利好，第三个是混合。Trifecta 让这些政策概率从「希望」变成「会发生」。',
+        },
+        {
+          from: 'risk', to: 'rates',
+          expected: 'T-1 共识：Fed 12 月降息 25bp 概率 70%，2025 年降息 4 次。10Y 共识 4.10%。',
+          actual: 'Trifecta + 关税 + 减税 → 通胀预期 5y5y inflation breakeven 从 2.30% 跳到 2.45%。市场把 2025 年降息从 4 次砍到 2-3 次，2025 年终点利率上调 50bp。',
+          reaction: '10Y 11/6 单日 +16bp 到 4.43%（11 月最高 4.50%），TLT 长债 ETF -3.5% 单月。30Y 抵押贷款利率冲到 7.1%。',
+          why: '特朗普政策预期会让通胀再起，市场把未来 Fed 降息次数从 4 次砍到 2-3 次。这是 11 月债券大跌的核心原因——不是 Fed 真的转鹰，是「未来通胀压力」让市场重新定价利率路径。这种「财政主导货币」是 2024 选举最大的宏观转折。',
+        },
+        {
+          from: 'risk', to: 'dollar',
+          expected: 'T-1 共识：DXY 共识 103-105 区间，关税担忧已部分定价。',
+          actual: '三重利多同时发生：①减税刺激经济 → 资金流入美国；②加关税 → 全球贸易萎缩 → 资金避险买美元；③高利率 → 美元利差更高 → carry trade 转向美元。',
+          reaction: 'DXY 11 月从 104 → 106（+2%）。EUR/USD 1.09 → 1.05（欧元单月 -3.7%），CNY 7.10 → 7.25（人民币 -2%），墨西哥比索 -3.5%。',
+          why: '「特朗普交易」对美元是单边利好。这种 trifecta 让美元在 1 个月内涨 2%，新兴市场货币普遍贬值——这是 2025 年「全球分化」叙事的开端。',
+          feedback: 'BTC 受益于「Trump pro-crypto + DOGE 部门 + 战略储备」三重叙事，从 11/5 的 69000 涨到 11/13 的 90000（+30%）→ 12 月初破 100000。Crypto 牛市的 final leg 完全由政策叙事驱动，不是技术或资金面。',
+        },
       ],
-      insight: '美国总统选举不仅是政治事件，更是宏观叙事的转折点。特朗普的「关税 + 减税」组合改变了 2025 年所有资产的定价框架——这是为什么 11 月之后的市场和之前完全不同。',
+      insight: '美国总统选举不仅是政治事件，更是宏观叙事的转折点。「Trump 赢」共识 50/50 早已 priced，真正的 surprise 是「红色 trifecta」——它把政策从「希望」变成「会发生」。新手 2026 看大选要盯的不是「谁赢」（已被 prediction market 定价），是「国会构成」（决定立法可行性）。',
     },
     {
       month: 'Dec', monthCN: '十二月',
-      title: '鹰派降息 + 年末获利了结',
-      headline: '加 25 减预期',
-      summary: '12 月 18 日 Fed 降息 25bp 至 4.25–4.50%，但点阵图显示 2025 年只降 2 次（之前预期 4 次）。市场失望，纳指当日 -3.6%，BTC -10%。',
+      title: '鹰派降息 + dot plot 暴击',
+      headline: '降 25bp + 2025 年降息从 4 次砍到 2 次',
+      summary: '12 月 18 日 Fed 降息 25bp 至 4.25-4.50%（符合预期），但 dot plot 显示 2025 年只降 2 次（vs 9 月 dot plot 的 4 次）。Powell 在记者会上明显转鹰。市场失望，SPX 当日 -2.95%（年内最差单日），BTC 当日 -5.6% 跌破 100000，10Y +13bp 到 4.52%。',
       data: { cpi: '2.9%', fedRate: '4.25–4.50%', us10y: '4.57%', nasdaq: '+2%' },
+      expectations: {
+        consensus: 'CME FedWatch 12/18：降息 25bp 概率 95%（共识）。dot plot 2025 共识：3-4 次降息（中位数 3 次，sell-side 平均 3.5 次）。Powell 措辞共识：「rebalance / data dependent」温和鸽派。',
+        actual: '降 25bp 符合预期，但 dot plot 砍到 2 次 2025 降息（-1.5 cuts vs 共识，-2 cuts vs 9 月），核心 PCE 2025 上调到 2.5%（vs 2.2% 9 月）。Powell 记者会：「我们在新阶段、需要谨慎、可以等一下」+ 直接提到「特朗普政策不确定性」。',
+        surprise: '✦ 大鹰 surprise 三重打击：①dot plot -2 cuts ②上调 2025 通胀 ③Powell 直接 reference 特朗普政策。这是「降息 + 鹰派沟通」的典型矛盾——Fed 用 dot plot 给市场降温，避免特朗普交易过热。',
+      },
       chain: ['rates', 'risk', 'cycle'],
       steps: [
-        { from: 'rates', to: 'rates', cause: 'Powell 在记者会上明显转鹰', effect: '2025 年降息次数从 4 次砍到 2 次', why: 'Powell 提到「特朗普政策的不确定性」和「通胀仍未达 2%」。这两个理由都是为「保守降息」铺路——给自己留出灵活空间。' },
-        { from: 'rates', to: 'risk', cause: '降息力度低于预期', effect: '风险资产全面回调', why: '股价已经反映了「明年降息 4 次」的乐观预期。一旦预期被砍半，估值必须重新下调——这就是「预期管理」失败的代价。' },
+        {
+          from: 'rates', to: 'rates',
+          expected: 'T-1 共识：Fed 12 月降 25bp + dot plot 维持 2025 年 3-4 次降息。Powell 措辞「依然 dovish 但谨慎」。',
+          actual: 'Powell 在记者会上明显转鹰：「我们已在政策调整的新阶段，需要谨慎」+ 提到「特朗普政策不确定性」+ 「通胀仍未达 2%」。这两个理由都是为「保守降息」铺路——给自己留出灵活空间。',
+          reaction: '2025 年降息次数预期从 3-4 次砍到 1-2 次。2Y 国债 12/18 当日 +12bp 到 4.36%，10Y +13bp 到 4.52%（11/5 大选以来最高）。',
+          why: 'Powell 用 dot plot 和措辞主动给市场降温，避免「特朗普交易 + 软着陆 + 50bp 降息」三重热度推高通胀预期。这是 Fed 教科书操作——不能让市场「跑得太快」，否则金融条件过松会重启通胀。',
+        },
+        {
+          from: 'rates', to: 'risk',
+          expected: '股价已 price in「2025 降息 4 次 + Trump 减税」的双重利好。SPX 远期 PE 22x（历史 95 分位）反映完美预期。',
+          actual: 'dot plot 砍半 → 折现率预期上调 → 高估值股全部杀。Mag7 平均 PE 35x → 33x，SPX PE 22x → 21x（一日压缩 5%）。',
+          reaction: 'SPX 12/18 单日 -2.95%（2024 年最大单日跌幅），Nasdaq -3.6%，Russell 2000 -4.4%（小盘股对利率最敏感）。BTC -5.6% 跌破 100000，加密板块 ETH -7%。',
+          why: '股价已经反映了「明年降息 4 次」的乐观预期。一旦预期被砍半，估值必须重新下调——这就是「预期管理」失败的代价。Mag7 因为已在历史高位估值，回调更剧烈。',
+          feedback: 'SPX 12/18 后连跌 10 日（道指 10 连跌 1974 年以来首次），「Santa rally」缺席 → 散户情绪指标 AAII bull% 从 50% 跌到 25%。但机构仓位仍在历史高位 → 2025 开年继续震荡铺垫。',
+        },
       ],
-      insight: '2024 是「故事兑现」之年：AI 革命兑现了、Crypto 主流化兑现了、软着陆兑现了、降息兑现了。但每个兑现也都「不够极致」——这就是为什么 12 月的回调是必要的。',
+      insight: '2024 是「故事兑现」之年：AI 革命兑现了、Crypto 主流化兑现了、软着陆兑现了、降息兑现了。但每个兑现也都「不够极致」——12 月 dot plot -2 cuts 就是 Fed 给市场降温的官方动作。新手要学的是：当所有人都期待「圣诞行情」时，Fed 会用预期管理打破共识——一致预期最危险。2026 年看 12 月 FOMC 同样要警惕「dot plot vs 市场共识」的差距。',
     },
   ],
 },
 
-// ============================================================
-// 2025 - DeepSeek 冲击 + 关税战 + 全球分化
-// ============================================================
+
+// 2025 改写版 - 完整可粘贴
+// 范式：从「事件→反应」升级到「T-1 共识 vs 实际 = 偏差 → 反应」
+// Web search 验证基于 2026-05 时点公开数据（CME FedWatch、Bloomberg consensus、Goldman/UBS notes、CSIS、Wikipedia 等）
+
 '2025': {
   title: 'DeepSeek 冲击与关税战',
   subtitle: 'AI 范式被颠覆，全球秩序被重写',
@@ -695,204 +1365,481 @@ const YEARS_DATA = {
       headline: 'Nvidia 单日 -17%，史上最大市值蒸发',
       summary: '1 月 27 日中国 AI 初创公司 DeepSeek 发布 R1 推理模型，性能对标 OpenAI o1，训练成本仅 600 万美元（OpenAI 类似模型成本 1 亿+）。Nvidia 单日 -17%，市值蒸发 5930 亿美元——是史上单日最大市值损失。',
       data: { cpi: '3.0%', fedRate: '4.25–4.50%', us10y: '4.55%', nasdaq: '+2%' },
+      expectations: {
+        consensus: '1/26 共识：sell-side 模型把 NVDA FY26 数据中心收入做到 $180B+，假设 hyperscaler capex 2025 达 $300B+ 且「算力需求 = 模型质量」线性外推。NVDA 远期 P/E 约 33x，已 price in「AI 垄断 = Nvidia 垄断」。中国模型威胁不在任何分析师 base case。',
+        actual: '1/20 DeepSeek R1 论文公开 + 1/27 移动端 App 登顶 US App Store。R1 性能对标 o1，训练成本声称 $5.6M（vs OpenAI o1 估算 $100M+），且开源 + 用 H800（出口管制版）训练。',
+        surprise: '✦ 完全 left field surprise：T-1 没人 model「中国能用 1/20 算力做出对标模型」进 NVDA 假设。这种 surprise 不是「数据偏差 X%」，是「估值模型的一个底层假设直接证伪」。',
+      },
       chain: ['cycle', 'risk', 'liquidity'],
       steps: [
-        { from: 'cycle', to: 'cycle', cause: 'DeepSeek 用 2048 块 H800 训练出对标 o1 的模型', effect: '「AI 训练需要无限 GPU」的叙事被打破', why: '过去两年市场假设：训练强 AI 必须用更多、更贵的 Nvidia 芯片。这个假设支撑了 Nvidia 从 4000 亿到 3.5 万亿的估值。DeepSeek 证明：算法优化可以大幅降低算力需求——这直接动摇了 Mag7 万亿美元 Capex 的合理性。' },
-        { from: 'cycle', to: 'risk', cause: 'Mag7 资本开支逻辑被质疑', effect: 'Nvidia -17%、Broadcom -17%、TSM -13%', why: 'AI 芯片产业链同步崩塌。如果训练 AI 不需要那么多 GPU，那么以 GPU 销售为基础的整个产业链估值都要下调——包括芯片代工、内存、电力（数据中心耗电）等。' },
-        { from: 'risk', to: 'liquidity', cause: '机构紧急减仓 AI 概念', effect: '资金从 AI 流向防御股 + 中概股', why: '资金永远在「赛道」之间流转。AI 故事受损，资金会去寻找「下一个 AI」——一些资金流向中概股（DeepSeek 出生地）、一些流向消费防御股（受 AI 资本开支影响小的板块）。这种「再分配」是 2025 年市场最大的特征。' },
+        {
+          from: 'cycle', to: 'cycle',
+          expected: '1 月共识：训练前沿模型 = 5 万 + H100，资本开支必须每年翻倍才能保持竞争。Mag7 capex 计划已经 price in 这个「军备竞赛」假设。',
+          actual: 'DeepSeek 用 2048 块 H800（性能阉割版）+ MoE 架构 + 强化学习蒸馏，做出对标 o1 的推理能力。底层假设「算力 = 性能」被一篇论文打破。',
+          reaction: '1/27 美股开盘，AI 产业链同步重定价：「算力稀缺溢价」一日内被砍掉。NVDA 周末期货已 -10%，开盘跳空 -12% 后继续下跌。',
+          why: '过去两年 NVDA 4000 亿 → 3.5 万亿的估值，靠的是市场对「算力稀缺性」的定价。一个开源证据点直接挑战这个稀缺假设——不是说 NVDA 没生意了，是支撑万亿估值的「叙事支柱」松动了。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: '1 月共识：NVDA 是「AI 唯一确定性赌注」，机构超配，做空成本极高。市场假设任何回调都是「buy the dip」。',
+          actual: 'NVDA 单日 -16.97%，市值蒸发 $588.8B（彭博确认史上最大单日市值损失，超过 Meta 2022 年 $240B 纪录的 2.4 倍）。Broadcom -17.4%、TSM -13%、ASML -7%、电力股（VST、CEG）-20%+。',
+          reaction: 'Nasdaq -3.1%、SPX -1.5%。AI 主题 ETF（BOTZ、AIQ）单日 -8~10%。VIX 从 14 跳到 18。资金避险流向：黄金 +1%、TLT +1.2%、CNY 上涨。',
+          why: 'AI 芯片产业链是「同一个故事的不同切片」——只要核心叙事「AI 训练需要无限 GPU」被质疑，所有切片同步下跌。这不是基本面问题，是「估值倍数被压缩」的问题。',
+          feedback: '反身性循环：NVDA -17% → CTA / 风险平价基金被动减仓 AI 敞口 → 1 月底 hyperscaler capex 电话会前，市场开始押「Mag7 会下调 capex 指引」→ 这又压制 NVDA Q4 财报反弹空间。但 2-3 月 hyperscaler 反而上修 capex，又触发反向修复。',
+        },
+        {
+          from: 'risk', to: 'liquidity',
+          expected: '1 月共识：「美国 AI 一枝独秀」是 2025 base case，资金应继续超配美股科技、低配中概。',
+          actual: '中概互联网（KWEB）1/27 当日 +1.4%，1 月全月 +9%（vs Nasdaq -2%）。阿里、腾讯、百度因「中国 AI 不再是落后者」被重估。',
+          reaction: '资金重新分配：美国 AI 概念 1 周 -8~15%、中概 AI（BABA +15%、Baidu +12%）反向上涨。这是 2021 年以来中概首次跑赢 Nasdaq 的转折信号。',
+          why: '资金永远在「叙事赛道」之间流转。当「美国 AI 唯一论」被一个具体反例打破，资金会立刻重定价「中国 AI 期权价值」——之前因地缘风险被估值打八折，现在折扣率开始收敛。',
+        },
       ],
-      insight: '一个开源模型可以蒸发 6000 亿美元市值——这就是「叙事经济」的力量。当一个长期假设被证伪，所有基于这个假设的估值都要重新计算。DeepSeek 不一定是 AI 终结者，但它强迫市场重新思考：AI 资本开支真的需要这么多吗？',
+      insight: 'DeepSeek 是教科书级的「left field surprise」——T-1 没有任何分析师把它写进 NVDA 模型，所以它 100% 是「预期差」。一个开源模型蒸发 6000 亿市值，本质不是「AI 终结」，是市场发现自己定价的是「假设」而非「现实」。新手能从这学到的：当一个万亿估值靠单一假设支撑时，那个假设就是脆弱性所在——不需要假设被推翻，只需要被「质疑」。',
     },
     {
       month: 'Feb', monthCN: '二月',
-      title: '特朗普首轮关税',
-      headline: '对中国 10% + 加墨 25%',
-      summary: '2 月特朗普签署行政令：对中国进口商品加 10% 关税、加拿大和墨西哥 25% 关税。市场担忧通胀回升 + 全球贸易摩擦升级。10Y 收益率从 4.4% 反弹到 4.6%。',
+      title: '关税开局 + CPI 烫手',
+      headline: '降息次数共识从 4 次砍到 1-2 次',
+      summary: '2 月 1 日特朗普签署行政令：对中国 +10%、加墨 25%（加墨 2/3 推迟 30 天）。同月 2/12 公布的 1 月 CPI 烫手：headline 0.5% MoM / 3.0% YoY，core 0.4% MoM / 3.3% YoY，全面超预期。市场把 2025 年降息次数从「4 次」一周内砍到「1-2 次」。',
       data: { cpi: '2.8%', fedRate: '4.25–4.50%', us10y: '4.21%', nasdaq: '-3%' },
+      expectations: {
+        consensus: '1 月底市场共识：①CME FedWatch 隐含 2025 年降息 3-4 次（约 75-100bp），首次降息在 5 月或 6 月；②1 月 CPI Bloomberg consensus headline +0.3% MoM / +2.9% YoY、core +0.3% MoM；③关税预期为「谈判筹码、最终温和」，没人 price in 全面 +10% 中国关税立刻生效。',
+        actual: '①CPI 全面烫：headline +0.5% MoM（vs 0.3%）、core +0.4% MoM（vs 0.3%），住房、汽车保险、二手车都 hot；②2/1 中国 +10% 即刻生效（不再是「威胁」）；③Powell 2/11 国会听证：「不急于降息」+ 强调「关税带来的通胀风险」。',
+        surprise: '✦ 鹰派意外：CPI 月度增速 +20bp 超预期 + 关税真做了 + Powell 鸽派转弯。三件事共振 → 2025 年降息次数预期一周内从 3-4 次砍到 1-2 次（FedWatch 隐含）。',
+      },
       chain: ['inflation', 'rates', 'dollar', 'risk'],
       steps: [
-        { from: 'cycle', to: 'inflation', cause: '关税推高进口商品价格', effect: '美国商品 CPI 预期上行', why: '关税是「向自己征税」——美国进口商提价销售，最终成本传导给消费者。10% 中国关税意味着：所有中国进口品价格上涨 8-10%，直接推高 CPI 0.3-0.5 个百分点。' },
-        { from: 'inflation', to: 'rates', cause: '通胀预期上行', effect: 'Fed 降息预期推迟', why: 'Fed 不会在通胀重新加速时降息。关税通胀预期一来，市场把 3 月降息的概率从 60% 砍到 0%——「降息推迟」对市场的影响立刻显现。' },
-        { from: 'rates', to: 'dollar', cause: '美国相对其他国家更具利率优势', effect: '美元指数继续走强', why: '其他国家面对美国关税，第一反应是「贬值」抵消关税成本——所以欧元、人民币、加元相对美元走弱。这种「贸易战 → 货币战」的传导，是关税最直接的副作用。' },
+        {
+          from: 'cycle', to: 'inflation',
+          expected: 'T-1 共识：1 月 CPI 延续 2024 Q4 disinflation 趋势，core 月增速 0.3%、年率收敛到 2.5% 路径上。关税「最多对几个细分品类有影响，整体可控」。',
+          actual: '核心 CPI 0.4% MoM 是 2024 年初以来最高单月增速，且来源是「服务通胀粘性」（住房 +0.4%、汽车保险 +2%）+ 关税预期下的「pre-tariff stockpiling」推升商品价格。',
+          reaction: '2/12 CPI 当日：2Y 国债 +9bp、10Y +10bp、SPX -1.0%、DXY +0.3%、降息预期被砍到 2025 全年 1 次。',
+          why: '关税推高进口品价格 0.3-0.5pct CPI 是已知 channel，但服务通胀同步反弹是新问题——意味着「降息 = 再通胀」的风险变现。Fed 没有理由在通胀重新加速时降息。',
+        },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'T-1 共识：3 月 FOMC 降息概率约 30%，5 月降息概率 60%+。市场已经在 price in「Fed 看到 disinflation 就会动手」。',
+          actual: 'CPI 烫 + Powell 听证「不急于降息」+ 关税通胀被纳入官方语言 → CME FedWatch 3 月降息概率从 30% 砍到 ~5%，5 月从 60% 砍到 25%。',
+          reaction: '2 月 2Y 国债收益率从 4.20% 反弹到 4.30%。「2025 终点利率」预期从 3.50% 上调到 3.85%（+35bp）。Fed funds 期货定价的「2025 全年降息次数」从 3.5 次砍到 1.5 次。',
+          why: '降息预期 = 短端收益率的核心驱动。当市场把 4 次降息砍成 2 次，2Y 收益率必须上行 30-50bp 来匹配新路径。这就是「沟通驱动 vs 数据驱动」的差别——Powell 一句话 = 25bp。',
+        },
+        {
+          from: 'rates', to: 'dollar',
+          expected: 'T-1 共识：DXY 在 108 区间震荡，关税利好美元已经 price in 大部分。',
+          actual: '美国相对全球的「利率差 + 关税战」组合让 DXY 月内最高摸 110，欧元跌破 1.03、人民币离岸跌至 7.35、加元跌至 1.45（关税宣布日单日 -1.5%，2008 以来最大单日跌幅）。',
+          reaction: 'DXY 2 月 +0.6%。EM 货币普遍承压。但月底关税 30 天暂停后回吐部分涨幅。',
+          why: '关税 → 进口商需要美元结算关税 + 受关税国货币贬值对冲 → 美元双向受益。叠加 Fed 鹰派沟通 → 利差扩大 → 美元再加分。这是「贸易战 → 货币战」的标准传导。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: 'T-1 共识：DeepSeek 冲击已过，2 月修复行情，机构低吸 NVDA。',
+          actual: '降息预期被砍 + 关税不确定性 + DeepSeek 后续解读「中国 AI 真威胁」叠加，Nasdaq 2 月 -3%（vs 共识 +2~3%）。',
+          reaction: '科技股月内 -3%，VIX 维持 16-19 区间高位，机构开始减仓「2024 winners」（半导体、AI 软件）转向防御（公用事业 +2%、消费必需 +1.5%）。',
+          why: '当「降息预期 + AI 叙事」两根支柱同时受损，估值最贵的科技股首当其冲。这不是基本面变化，是「双重 multiple compression」。',
+        },
       ],
-      insight: '关税不只是贸易工具，它是货币 + 利率 + 通胀的连锁触发器。理解这点，就能理解为什么 4 月「解放日」关税会引发全球地震。',
+      insight: '2 月真正的故事不是「关税」，是「Fed 路径预期被重定价」。1 月底市场还在押 4 次降息，2 月底只剩 1-2 次——这 -50bp 的预期变化就是 2 月美股 -3% 的主要解释。新手要学的：永远先看「预期变化的速度和方向」，不是绝对水平。CPI 3.0% 不可怕，可怕的是市场原本以为它会是 2.9%。',
     },
     {
       month: 'Apr', monthCN: '四月',
       title: '「解放日」全球关税',
       headline: '34% / 24% / 20%——史上最激进关税',
-      summary: '4 月 2 日特朗普宣布对全球加关税：中国 34%（叠加现有则 54%）、日本 24%、欧盟 20%、东南亚多国 40%+。当天美股期货蒸发 1.5 万亿美元市值。两天内标普 500 跌 10%。这是 1929 年以来最大幅度的关税升级。',
+      summary: '4 月 2 日特朗普宣布对全球加关税：中国 34%（叠加现有则 54%，4 月底升级到 145%）、日本 24%、欧盟 20%、东南亚多国 40%+。4/3-4/4 两日标普 -10%（-4.8% / -6.0%），是 1929 年以来最大幅度的关税升级 + 自疫情以来最大两日跌幅。全球股市单日蒸发 $2.5T。',
       data: { cpi: '2.3%', fedRate: '4.25–4.50%', us10y: '4.16%', nasdaq: '-12%' },
+      expectations: {
+        consensus: '4/1 共识：①Goldman Sachs base case：reciprocal tariff「平均 15%、各国豁免后落地 9%」；②UBS base case：「对最大 15 个贸易伙伴 15%」；③Deutsche Bank 调研 400 分析师，欧盟关税中位预期 18%；④没有任何主流机构 base case 包含「全面 reciprocal + 中国 145%」。市场押注「特朗普会用威胁逼谈判」剧本。',
+        actual: '4/2 白宫玫瑰园：①全球基线 10%（4/5 生效）；②对等关税 4/9 生效，中国 34%（叠加 +20% 后 54%，4 月底升至 145%）、欧盟 20%、日本 24%、越南 46%、柬埔寨 49%。美国平均关税从 2.5% 一夜跳到 ~22%，是 1930 Smoot-Hawley 以来最高。',
+        surprise: '✦ 极端鹰派 surprise：实际严厉度比 Goldman base case 严 +13pct，比最鹰 sell-side 预测还严。「对话筹码」叙事被「我是认真的」叙事取代——这是 2025 年最大的单一 paradigm shift。',
+      },
       chain: ['cycle', 'inflation', 'risk', 'liquidity', 'dollar'],
       steps: [
-        { from: 'cycle', to: 'cycle', cause: '特朗普执行「对等关税」竞选承诺', effect: '美国平均关税从 2% 跳到 22%', why: '这是「逆全球化」的标志性事件。美国从 1947 年 GATT 体系以来一直是自由贸易主导者，2025 年彻底转向保护主义。这种结构性转变改变了所有跨国公司、外国出口商、全球供应链的定价模型。' },
-        { from: 'cycle', to: 'inflation', cause: '关税幅度超出所有预期', effect: '通胀预期一日内上调 1 个百分点', why: '关税本身就是通胀税。20% 关税意味着进口商品涨 15-18%（部分会被毛利吸收），整体 CPI 预期上调 0.8-1.2 个百分点。这种通胀是「制度性的」，不会随时间消失。' },
-        { from: 'inflation', to: 'risk', cause: '通胀回升 + 经济放缓担忧', effect: '滞胀风险重新登场', why: '关税同时利空两件事：①企业（成本上升、订单减少）；②消费者（实际购买力下降）。这导致经济放缓——但通胀又上升。这是 70 年代滞胀的复刻剧本，最难处理的宏观环境。' },
-        { from: 'risk', to: 'liquidity', cause: '全球资金避险', effect: '科技股两日 -10%、Crypto -15%', why: '风险资产是「全球资金的去向」。当全球贸易秩序被冲击，资金会立刻撤出风险资产——不是因为这些资产基本面变化，是因为「全球资金重新分配」时它们首先被卖。' },
-        { from: 'dollar', to: 'cycle', cause: '美国财政部转向「弱美元」策略', effect: '美元不升反跌（罕见）', why: '历史上关税通常推高美元，但这次不同——特朗普政府明确表示希望弱美元（帮助美国出口）。这种「不寻常的反应」让全球资金更加困惑——所有的「老剧本」都不能用了。' },
+        {
+          from: 'cycle', to: 'cycle',
+          expected: 'T-1 共识：关税是「TACO 交易」（Trump Always Chickens Out），市场已 price in「平均 9-15%、可谈判」。SPX 2025 EPS 共识基于「关税温和」做的 ~$275。',
+          actual: '4/2 公布的关税严厉度超出所有 sell-side base case。4/3 sell-side 紧急下修 SPX EPS 到 $250-260（-7~9%），Goldman recession 概率从 20% 上调到 35%。',
+          reaction: '4/3 SPX -4.8%、Nasdaq -6.0%；4/4 SPX -6.0%、Nasdaq -5.8%、Russell 2000 -6.6%。两日累计 SPX -10.5%、Nasdaq -11.4%、$2.5T 市值蒸发。VIX 从 22 跳到 45（4/8 触及 60，自 2020 以来最高）。',
+          why: '当所有 sell-side base case 都偏离实际几个 sigma，每个机构都要同时下修 EPS + 上调衰退概率 + 减仓——这种「同向重定价」就是流动性暴跌的成因。这不是基本面恶化，是「分析师集体补作业」。',
+          feedback: '关税宣布 → 进口商抢运（front-loading）→ 4-5 月集装箱运价 +30% → 推高短期 PPI → 强化通胀叙事 → 再压制降息预期 → 再压股票。这是供应链定价螺旋。',
+        },
+        {
+          from: 'cycle', to: 'inflation',
+          expected: 'T-1 共识：关税通胀冲击 0.3-0.5pct CPI，分散到 6-12 个月。',
+          actual: 'Yale Budget Lab 估算：人均消费者成本 +$2,700-3,400/年，CPI 一次性 +1.0-1.5pct。Goldman 把 2025 core PCE 预测从 3.0% 上调到 3.5%（+50bp）。',
+          reaction: '5Y breakeven 通胀预期从 2.30% 跳到 2.55%（+25bp），密歇根大学 1Y 通胀预期从 3.5% 跳到 6.7%（自 1981 以来最高）。',
+          why: '关税本身就是「制度性通胀税」——不像周期性通胀会自然消退，关税一旦生效就持续推升进口商品价格。这会改变 Fed 的反应函数：通胀预期脱锚 = Fed 不能降息救市。',
+        },
+        {
+          from: 'inflation', to: 'risk',
+          expected: 'T-1 共识：「Fed put」存在——股市跌 10% 触发 Fed 降息救市。',
+          actual: 'Powell 4/4 演讲：「关税通胀效应可能比预期更持久」、「Fed 有耐心」——明确拒绝救市。FedWatch 5 月降息概率从 40% 砍到 20%。',
+          reaction: '「滞胀交易」激活：黄金 4 月 +5%（+$170）、5Y TIPS 收益率下行 + 5Y 通胀预期上行（实际利率压缩）、Russell 2000 -10%（小盘最受伤）、credit spread（HY OAS）从 290bp 跳到 460bp（+170bp）。',
+          why: '滞胀（通胀 + 衰退）是最难对冲的宏观环境——股票（衰退利空）+ 债券（通胀利空）同时跌。这种环境下只有黄金、防御股、现金能跑赢。70 年代剧本回归。',
+        },
+        {
+          from: 'risk', to: 'liquidity',
+          expected: 'T-1 共识：信用利差稳定在 290-310bp，私人信贷市场流动性充裕。',
+          actual: '4/4-4/8 HY 利差从 290bp → 460bp（+170bp 一周），CCC 评级利差跳到 1100bp+，IG 利差也从 80bp → 110bp。新发债市场冻结 4 天（无新发）。',
+          reaction: '科技股两日 -10%、Crypto -15%（BTC 从 $85K → $76K）、铜 -8%、油 -10%。VIX 60 + MOVE（债券波动率）90+。这是「全资产 risk-off」。',
+          why: '当信用利差 1 周扩 170bp，杠杆基金（risk parity、CTA）被迫去杠杆 → 抛售一切流动资产 → 形成「相关性 = 1」的暴跌。这就是「流动性事件」——和基本面无关，纯粹是仓位被强平。',
+          feedback: '信用利差扩大 → 企业回购暂停 + 私人信贷锁仓 → 二级市场没有自然买盘 → 跌幅放大 → 又触发更多去杠杆。直到 4/9 特朗普宣布 90 天暂停（除中国），循环才被打断。',
+        },
+        {
+          from: 'dollar', to: 'cycle',
+          expected: 'T-1 共识：关税推高美元（贸易顺差国货币贬值 + 资金避险流向 USD）。DXY 应该突破 110。',
+          actual: 'DXY 4 月 -4.5%（从 104 跌到 99），4 月底跌破 100。EUR/USD 反而从 1.08 涨到 1.13。这是「关税 = 弱美元」的反常组合。',
+          reaction: '美债 + 美股 + 美元同时下跌 = 「triple loss」（罕见，类似新兴市场危机模式）。10Y 收益率反而上行（避险买盘失效），是 1980 年代以来非常罕见的「美债避险属性失灵」。',
+          why: '历史上关税利好美元，但这次：①特朗普明确要弱美元帮助出口；②外国央行被迫卖美债防御本币；③全球资金质疑「美元资产作为终极避险」的有效性。这是「美元例外论」第一次被严肃挑战。',
+        },
       ],
-      insight: '4 月 2 日「解放日」是宏观投资界的分水岭——它结束了 1980 年以来「全球化 + 美元主导」的范式。从这一天起，宏观分析的框架要重新写：贸易、汇率、通胀、利率的传导路径都改变了。这是 2025 年最大的剧本变化。',
+      insight: '4 月 2 日不是「政治事件」，是「估值模型重写日」。所有 sell-side base case 一夜过期：①SPX EPS 下修 7-9%；②衰退概率翻倍；③Fed 路径反转；④美元避险属性失灵。新手能从这学到的：当 consensus 集中在「合理范围」（9-15%），实际落在「极端范围」（22%），价格反应不是线性的——是「整个估值框架重写」的非线性反应。教科书级「预期差 = 价格」案例：偏差越极端、越超出 sell-side base case 范围，反应越剧烈。',
     },
     {
       month: 'May', monthCN: '五月',
       title: '关税战短暂休战',
       headline: '90 天暂停 + 中美会谈',
-      summary: '5 月美国宣布对大部分国家关税 90 天暂停（保留中国），改为对等磋商。同月中美在日内瓦会谈，达成「降级协议」（中国关税降至 30%）。市场迎来强劲反弹，纳指当月 +10%。',
+      summary: '5/12 美中日内瓦会谈结束，宣布 90 天关税降级：美国对华关税从 145% 降至 30%（保留 20% fentanyl 关税）、中国对美 125% 降至 10%。当日道指 +1,160 点（+2.8%）、Nasdaq +4.4%、NVDA +5.4%、AAPL +6.3%。Nasdaq 月内 +10%。',
       data: { cpi: '2.4%', fedRate: '4.25–4.50%', us10y: '4.40%', nasdaq: '+10%' },
+      expectations: {
+        consensus: '5/9 周末共识（日内瓦谈判前）：①「最坏情况已避免」（4/9 暂停 + Bessent 鸽派表态）但「实质性降级不太可能」；②sell-side 押注关税从 145% 降到 60-80% 区间；③SPX 5/9 收 5,659（已从 4 月低点反弹 +13%），市场 price in「中等程度协议」。',
+        actual: '5/12 联合声明：美国对华 145% → 30%、中国对美 125% → 10%。降幅远超共识（市场没人 model 进 30% 这个数字），且立即 90 天生效。Bessent + 何立峰联合记者会，措辞建设性。',
+        surprise: '✦ 鸽派意外：实际降级幅度（-115pct）比 sell-side base case（-65pct）严鸽 +50pct。这是 4/2 之后最大单次正面 surprise——4 月「极端鹰派 surprise」的镜像。',
+      },
       chain: ['cycle', 'risk', 'liquidity'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: '关税 90 天暂停 + 中美会谈', effect: '「最坏情况」担忧解除', why: '市场对关税的恐惧分两层：①最坏情况——全面关税战，全球衰退；②基线情况——分散关税，影响可控。4 月定价的是最坏情况，5 月协议把它拉回到基线情况——估值反弹的空间就是这两层情况之间的差距。' },
-        { from: 'risk', to: 'liquidity', cause: '资金从避险回流风险资产', effect: '黄金回调，科技股反弹', why: '4 月时资金涌向黄金（+8%）、美债（10Y -30bp）。5 月协议达成后，这些避险资金回流——黄金当月回吐部分涨幅，纳指反弹 10%。这就是「再平衡交易」。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：关税降级到 60-80% 区间，市场反弹 2-3%、reprice「衰退概率从 35% 回到 25%」。',
+          actual: '关税直接降到 30%，且联合声明措辞建设性。Goldman 5/13 把美国 2025 衰退概率从 35% 下调到 20%（-15pct），SPX 2025 EPS 上修回 $265-270。',
+          reaction: '5/12 道指 +1,160（+2.8%）、SPX +3.3%、Nasdaq +4.4%、Russell 2000 +3.4%。NVDA +5.4%、AAPL +6.3%、TSM +5%。VIX 从 23 一日跌到 18。',
+          why: '4 月 SPX 跌 -10% 定价的是「衰退情景」，5/12 协议把基线从「衰退」拉回「软着陆」——这两种情景之间的估值差距就是反弹空间（约 +8-10%）。',
+        },
+        {
+          from: 'risk', to: 'liquidity',
+          expected: 'T-1 共识：4 月避险仓位（黄金、TLT、防御股）保持；现金水平继续上升。',
+          actual: '5/12 后大规模 short squeeze + 资金从避险回流：黄金月内 -1.5%（从 $3,330 回吐到 $3,280）、TLT -2%（10Y 从 4.20% 反弹到 4.40%）、CTA / risk parity 被迫追买股票。',
+          reaction: 'Nasdaq 5 月 +10%（自 2023 年 1 月以来最强单月）、SPX +6.2%、连续 9 周上涨（20 年以来最长连胜）。AI 概念领涨、半导体 +12%、Mag7 全部回到 4 月之前水平。',
+          why: '4 月被动减仓 + 避险超配的仓位需要 2-4 周「再平衡」。这种被动买入是 5 月反弹「无回调」的成因——和基本面好转关系不大，是 mechanical buying。',
+          feedback: '反身性循环：股票上涨 → 波动率下降 → risk parity / vol-targeting 基金允许加杠杆 → 进一步买入 → 又压低波动率。VIX 从 60（4/8）→ 18（5/13）→ 14（5/30）的快速 normalization 就是这个循环。',
+        },
       ],
-      insight: '极端政策往往不会持续——这是市场的「软规律」。4 月的关税太激进，必然要被市场「教育」（股市暴跌、债市恐慌）后回调到可执行的水平。这就是为什么短期看政治新闻、长期看市场反馈。',
+      insight: '4 月「极端鹰 surprise」+ 5 月「极端鸽 surprise」是同一类教训：政策极端化时，市场反应是「定价两端 + 等待中间」。新手要学的：4 月的 -10% 不是「关税真的会让 SPX 跌 10%」，5 月的 +10% 也不是「关税真没影响」——两者都是「极端 vs 中性」之间的来回定价。永远问：现在的价格在 price in 哪个情景？这个情景实现概率有多高？',
     },
     {
       month: 'Jun', monthCN: '六月',
-      title: 'Fed 终于再次降息',
-      headline: '25bp 试探性降息',
-      summary: '6 月 18 日 Fed 降息 25bp 至 4.00–4.25%。Powell 表态「关税带来的通胀是一次性的」，给降息找到理论依据。',
+      title: 'Fed 重启降息 + 中东风险',
+      headline: '25bp + Israel-Iran 油价 spike',
+      summary: '6/13 以色列空袭伊朗核设施，6/22 美国加入空袭，Brent 从 $65 飙到 $80+（+15%），但 6/24 停火后回吐大部分涨幅。同月 6/18 Fed 降息 25bp 至 4.00–4.25%，Powell 表态「关税通胀是一次性的」给降息找到理论依据。',
       data: { cpi: '2.7%', fedRate: '4.00–4.25%', us10y: '4.24%', nasdaq: '+4%' },
+      expectations: {
+        consensus: '6 月初共识：①CME FedWatch 6 月降息概率仅 15%（市场押 7 月或 9 月首降）；②Brent 油价共识 $65 区间，地缘溢价已基本消化；③以色列空袭伊朗核设施被看作「年内可能但不迫近」（约 30% 概率）。',
+        actual: '①6/18 Fed 意外降息 25bp（多数 sell-side 没押 6 月）；②6/13 以色列大规模空袭伊朗，6/22 美国 B-2 轰炸 Fordow 等设施——「以美对伊朗动武」是 base case 之外；③Brent 一周从 $65 → $80（+23%），但 6/24 停火后两周内回吐到 $68。',
+        surprise: '✦ 双向 surprise：Fed 鸽派意外（提前降息）+ 地缘鹰派意外（直接动武）。两者抵消 → Nasdaq 月度 +4%（温和）。这是「正负 surprise 同时发生」的罕见月份。',
+      },
       chain: ['rates', 'liquidity', 'risk'],
       steps: [
-        { from: 'rates', to: 'rates', cause: 'Powell 在关税通胀和经济放缓之间选择「看经济」', effect: '5 个月暂停后重启降息', why: 'Fed 在通胀和增长之间做了选择——增长更重要。这是个有争议的选择，因为通胀仍未达 2%。但 Fed 判断「关税通胀」是一次性的（关税生效后价格上调一次就结束了），所以不需要为它持续紧缩。' },
-        { from: 'rates', to: 'liquidity', cause: '降息 + 关税缓和双重利好', effect: '科技股回到 4 月之前水平', why: '一个好的宏观时刻：①紧缩压力解除（降息）；②贸易战缓和（关税降级）。这种「双重正面」让市场快速修复，但也意味着——剩下的好消息空间不多了。' },
+        {
+          from: 'rates', to: 'rates',
+          expected: 'T-1 共识：6 月 FOMC 维持利率（FedWatch 概率 85%），首降推迟到 7-9 月。Powell 仍强调「需要更多 disinflation 证据」。',
+          actual: 'Fed 意外降息 25bp 至 4.00–4.25%。Powell 在记者会措辞：「关税通胀效应是 one-time price level shift，不是 sustained inflation」——给降息找到理论依据。',
+          reaction: '6/18 当日 2Y 国债 -8bp、10Y -6bp、SPX +1.2%、DXY -0.5%。FedWatch 隐含 2025 终点利率从 3.85% 下调到 3.65%（-20bp）。',
+          why: 'Fed 在「关税通胀 vs 经济放缓」之间选了「看经济」。这个选择有争议（通胀仍 2.7%，未达 2%），但 Powell 用「关税是一次性 price level shift」框架把通胀预期从「持续高」转成「短暂高」——给后续降息留余地。',
+        },
+        {
+          from: 'rates', to: 'liquidity',
+          expected: 'T-1 共识：「Fed 维持 + 关税缓和」组合，市场缓慢上行；油价稳定在 $65。',
+          actual: '①Fed 意外鸽派 + 关税缓和双重利好；②6/13-6/22 油价 +23%（地缘 risk-off）；③6/24 停火油价回吐 → risk-on 回归。',
+          reaction: '6 月 Nasdaq +4%、SPX +3.5%。油价波动 + Fed 降息让能源 +5%、科技 +5%、防御股 -1%。期间 VIX 在 16-22 区间震荡，没出现 4 月那种暴跌。',
+          why: '一个好的宏观时刻：①紧缩压力解除（降息）；②贸易战缓和（关税降级）；③地缘风险快速消退（停火）。三重正面叠加 → 资金回流风险资产。但价格已经反弹很多 → 剩余空间有限。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: 'T-1 共识：以伊冲突会引发持续油价 spike + 全球 risk-off，黄金破 $3,500。',
+          actual: '6/24 24 小时停火协议达成，伊朗未封锁 Hormuz 海峡。Brent 一周从 $80 → $68，黄金从 $3,450 回到 $3,330。「最坏情景」未发生。',
+          reaction: '能源股 6 月 +5%（被油价波动推动）但月底回吐；防御板块没获得避险溢价；地缘风险溢价两周内被市场「定价 + 消化 + 移除」。',
+          why: '现代地缘冲突的市场反应模式：「定价最坏情景 → 实际比最坏情景温和 → 快速 normalize」。除非真切断 Hormuz 海峡（占全球油运 20%），否则油价 spike 都是短暂的。',
+        },
       ],
-      insight: 'Fed 在 2025 年的处境比 2022 年更复杂——2022 年只有一个目标（打通胀），2025 年既要平衡通胀又要应对关税冲击。这就是为什么 Powell 选择「保守 + 灵活」——保留所有选项。',
+      insight: 'Fed 在 2025 年的处境比 2022 年更复杂——2022 只有一个目标（打通胀），2025 既要平衡通胀又要应对关税冲击 + 地缘风险。Powell 的「关税通胀是一次性」框架是关键创新——它允许 Fed 在通胀未达标时降息。新手要学：央行的「叙事框架」决定政策选择，听 Powell 怎么定义问题，比看通胀数字本身更重要。',
     },
     {
       month: 'Sep', monthCN: '九月',
       title: 'AI 资本开支再确认',
-      headline: 'Mag7 Capex 突破 4000 亿',
-      summary: '9 月各大科技公司 Q2 财报确认：2025 年 AI 资本开支上调至 4000 亿+（年初预期 3500 亿）。DeepSeek 冲击没有降低 Mag7 投入——反而因为「不能输掉 AI 竞赛」加大投入。Nvidia 从年中低点反弹 30%。',
+      headline: 'Mag7 Capex 共识从 $300B 上修到 $400B+',
+      summary: '8-9 月各大科技公司 Q2 财报陆续确认：2025 年 Mag7 AI capex 上调至 $400B+（年初共识 $300B）。Google capex Q3 +83% YoY 到 $24B、Amazon +55% 到 $35B、Meta +111% 到 $19B。DeepSeek 冲击没降低 Mag7 投入——反而因「不能输 AI 竞赛」加大投入。Nvidia 从 4 月低点反弹 +30%。',
       data: { cpi: '3.0%', fedRate: '3.75–4.00%', us10y: '4.18%', nasdaq: '+3%' },
+      expectations: {
+        consensus: '①CNBC 2/8 报道 sell-side 共识：Mag7 2025 capex「超 $300B」；②1 月 DeepSeek 后市场假设「hyperscaler 会反思 capex 强度」、部分分析师下修 NVDA FY26 数据中心收入到 $160B；③9 月 FOMC 共识降息 25bp（Desk survey 几乎一致），dot plot 共识年内再 1-2 次降息。',
+        actual: '①Q3 capex 数据（10 月公布）确认 2025 全年 Mag7 capex $400B+（vs 1 月共识 $300B，上修 +33%）：Google 上修 2025 capex 到 $91-93B（vs 之前 $85B）、Amazon 上修到 $125B（+51% YoY）；②9/17 FOMC 降息 25bp 到 4.00–4.25%（已 price in），但 dot plot 显示年内再降 50bp（vs 共识 25-50bp，略鸽）；③Nvidia 数据中心收入超共识、AI 需求未见减速。',
+        surprise: '✦ 鸽派 capex surprise：DeepSeek 后市场预期 capex「至少持平」，实际「上修 +33%」。这是对「DeepSeek 改变 AI 经济学」叙事的根本性反驳。',
+      },
       chain: ['cycle', 'risk'],
       steps: [
-        { from: 'cycle', to: 'cycle', cause: 'DeepSeek 改变 AI 经济学，但没改变竞争烈度', effect: 'Mag7 反而加大投入「保护赛道」', why: 'DeepSeek 证明「廉价 AI」可能，所以 Mag7 必须更快、更猛地投入——否则一旦中国公司或开源社区做出更好的低成本 AI，它们万亿市值的生意就完了。这种「囚徒困境式投入」让 Capex 不降反升。' },
-        { from: 'cycle', to: 'risk', cause: 'AI 资本开支持续超预期', effect: 'Nvidia 从 -25% 回升到 -8%', why: '市场重新意识到：即使每块 GPU 用得更高效，但总 GPU 需求量在增加——因为每个公司都在「全力扩张」。Nvidia 的收入增长依然可观，只是估值倍数需要消化。' },
+        {
+          from: 'cycle', to: 'cycle',
+          expected: 'T-1 共识：1 月 DeepSeek 后，「AI 训练效率提升 → hyperscaler capex 应该下修」是主流叙事。部分分析师押 Mag7 capex 2025 持平或微降。',
+          actual: 'Hyperscaler 全部上修 capex 指引：Google +83% YoY、Amazon +55%、Meta +111%、Microsoft Azure +40%。理由是「不能输 AI 竞赛」 + 「客户需求超供给」。Microsoft Q3 收入 +18.4% YoY，Azure +40%。',
+          reaction: '9-10 月 NVDA 从 4 月低点 $98 反弹到 $135（+37%），全年从 -25% 收窄到 -8%。半导体 ETF（SOXX）9-10 月 +15%。AI 软件（PLTR、CRWD）跟涨。',
+          why: 'DeepSeek 证明「AI 可以更便宜」，但没证明「需求会减少」。事实相反：当 AI 成本下降，每个 hyperscaler 都加速扩张防御市占——形成囚徒困境式 capex 螺旋。NVDA 的 GPU 需求被「单位成本下降 + 总量增加」抵消，净效应正面。',
+          feedback: 'AI capex 上修 → NVDA 反弹 → 整个 AI 主题估值修复 → hyperscaler 股价表现支撑其再融资 capex 的能力 → 又支撑 NVDA 收入预期。这是「正向反身性循环」，与 1 月 DeepSeek 后的负向循环对称。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：9 月 Fed 降息 25bp 已 price in（FedWatch 95%），市场反应应该温和；dot plot 偏鹰风险存在。',
+          actual: '9/17 FOMC：①降息 25bp 到 4.00–4.25%（符合预期）；②dot plot 中位数显示年内再降 50bp（10/29 + 12/10），略鸽于共识；③Powell 强调「劳动力市场走弱是降息主因」，转向「就业风险」框架。',
+          reaction: '9/17 当日 SPX +0.3%、2Y -3bp。9 月全月 Nasdaq +3%、SPX +2%。降息 + AI capex 双重利好让市场维持温和上行，但「已 price in」效应限制了反应幅度。',
+          why: 'Fed 框架从「通胀风险」转到「就业风险」是关键 narrative shift——这给了市场「未来会持续降息」的信心，比单次 25bp 本身重要。Powell 第二次重写叙事框架（6 月：关税通胀一次性；9 月：就业风险优先）。',
+        },
       ],
-      insight: 'AI 革命的真正动力不是「需要多少 GPU」，而是「巨头之间的竞争烈度」。只要 Microsoft、Google、Meta、Amazon 互相不让，资本开支就只会增加不会减少。',
+      insight: 'AI 革命的真正动力不是「单位算力效率」，是「巨头之间的竞争烈度」。DeepSeek 让算力更便宜，但 Microsoft / Google / Meta / Amazon 互相不让的结果是「总 capex 不降反升」——这是博弈论的标准结果。新手要学的：当一个行业 4-5 个巨头存在「不能输」的竞争时，capex 是反周期的。看 AI 不要看技术指标，看竞争结构。',
     },
     {
       month: 'Nov', monthCN: '十一月',
       title: '黄金 4000 美元',
       headline: '法币信任危机的最大赢家',
-      summary: '11 月黄金突破 4000 美元/盎司，全年 +35%。原因：①全球央行连续 3 年大规模购金；②美国关税 + 财政赤字让美元信任度下降；③地缘冲突持续；④高利率时代的黄金已经摆脱了「机会成本」诅咒。',
+      summary: '10 月黄金首次破 $4,000/oz，11 月最高摸 $4,300，全年涨幅 +55%（USD 计价）。原因：①全球央行连续 3 年大规模购金（PBoC 9 月单月 +15t、10 月波兰 +16t）；②美国关税 + 财政赤字 + 「美元避险属性失灵」（4 月 triple loss 教训）让美元信任度下降；③Fed 降息周期开启降低持仓机会成本。',
       data: { cpi: '3.0%', fedRate: '3.75–4.00%', us10y: '4.20%', nasdaq: '+4%' },
+      expectations: {
+        consensus: '①2024 年底主要 sell-side 黄金 2025 年终目标：Goldman $3,150、UBS $3,100、JPM $2,950（共识中位 $3,000-3,150，对应 +15-20% 全年涨幅）；②央行购金共识「延续 2024 节奏」（约 1,000t/年）；③市场假设黄金已经反映「去美元化叙事」。',
+        actual: '①黄金 10 月破 $4,000、11 月触 $4,300（vs 共识 $3,150，+35% 超预期）；②央行 9 月购金 64t（vs 8 月 21t，3 倍跳升），PBoC + 波兰 + 巴西连续买入；③ETF 资金大规模回流（GLD 9-11 月净流入 +$15B，2020 以来最强 3 个月）。',
+        surprise: '✦ 鸽派 surprise（对黄金而言）：实际涨幅是共识 2 倍。最大的预期差不是「央行买」（已知），是「西方 ETF 散户/机构 + 西方央行（波兰）也开始买」——这是新需求层。',
+      },
       chain: ['dollar', 'cycle', 'risk'],
       steps: [
-        { from: 'cycle', to: 'dollar', cause: '美国财政赤字突破 GDP 7%', effect: '全球央行连续 3 年大规模购金', why: '美元信用建立在「美国财政可持续」之上。当债务和赤字都失控时（2025 年美国债务突破 GDP 130%），各国央行开始把外汇储备从美元转向黄金。这不是短期投机，是「去美元化」的结构性进程。' },
-        { from: 'dollar', to: 'risk', cause: '美元信任度下降 + 地缘风险', effect: '黄金成为「真正的避险资产」', why: '过去的避险公式是「美元 + 美债」，但 2025 年美国自己变成了风险源——关税战、债务危机、政治不稳定。这时候真正的避险资产只剩「无国家信用支持的资产」——黄金。这就是 2025 年黄金创下 80 年来最强年涨幅的原因。' },
+        {
+          from: 'cycle', to: 'dollar',
+          expected: 'T-1 共识：美国财政赤字 GDP 6%、债务 GDP 120%「可控」，美元仍是终极避险。央行去美元化「渐进式、不影响短期定价」。',
+          actual: '①2025 年财政赤字突破 GDP 7%、债务 GDP 130%；②4 月 triple loss（股、债、美元同跌）让全球资金第一次质疑「美元避险属性」；③DXY 1-9 月 -11%（自 1973 年以来最强 H1 跌幅），从 109 跌到 96。',
+          reaction: '全球央行 2025 购金量预计 1,200t+（vs 共识 1,000t），西方机构（养老金、主权基金）首次大规模分配黄金。波兰目标黄金占外储 30%、中国 PBoC 持续买入。',
+          why: '美元信用建立在「美国财政可持续 + 美元资产可作为终极避险」两个支柱上。2025 年两个支柱同时被挑战：①财政恶化是慢变量；②4 月 triple loss 是快变量。央行不会一夜抛美元，但「分散」是 10 年期趋势的开始。',
+        },
+        {
+          from: 'dollar', to: 'risk',
+          expected: 'T-1 共识：高利率环境下黄金有「机会成本」（不付息），不能跑赢现金 + 短期国债。',
+          actual: '黄金 +55%、SPX +12%、TLT +2%、现金（SHV）+4.5%——黄金跑赢所有传统资产。即使 10Y 收益率仍 4.20%，黄金需求未受机会成本压制。',
+          reaction: '黄金股（GDX）2025 +85%（vs 黄金 +55%，杠杆放大）。白银 12 月破 $60/oz（历史新高）。比特币与黄金同步上涨（BTC +35%）但相关性提升——「数字黄金」叙事强化。',
+          why: '过去的避险公式「美元 + 美债」在 2025 年失灵：美元贬值 + 美债避险属性减弱（4 月 triple loss 后机构重新评估）。剩下的真正避险只有「无国家信用支持的资产」——黄金、白银、比特币。这是 2025 年最深刻的范式变化。',
+          feedback: '反身性循环：央行买 → 价格涨 → ETF 散户跟进 → 价格再涨 → 央行储备价值上升 → 鼓励更多央行买入。这是黄金独有的「正反馈」（不像股票有估值上限），可以持续多年。',
+        },
       ],
-      insight: '黄金不只是「通胀对冲」，它本质是「法币信任度的反面指标」。当美元、欧元、人民币都不能让人完全信任时，黄金的价值就显现出来。这是过去 5000 年人类反复学到的教训。',
+      insight: '黄金不是「通胀对冲」（2022 年通胀 9% 时黄金 -10% 已证伪），它本质是「法币信任度的反面指标」+ 「美元例外论的对冲」。2025 年黄金 +55% 不是因为通胀，是因为「美元 + 美债 + 美股」三件套在 4 月 triple loss 后被重新评估。新手要学：当一个资产能在「高利率 + 通胀回落」环境下还涨 55%，意味着传统估值框架（DCF、机会成本）已经被新框架（信任溢价）取代。',
     },
     {
       month: 'Dec', monthCN: '十二月',
-      title: '全球分化加剧',
-      headline: '美国 +12%、欧洲 +18%、中国 +30%、印度 +5%',
-      summary: '2025 年最显著的特征是「全球分化」——美国独大叙事被打破，资金开始重新分配。欧洲（受益于关税带动本土制造）、中国（DeepSeek 让中概股重估）、新兴市场都跑赢美股。',
+      title: '全球分化加剧 + Fed 鹰派分歧',
+      headline: '美 +12%、欧 +18%、中 +30%、印 +5%；Fed 9-3 分裂',
+      summary: '2025 年最显著特征是「全球分化」——美国独大叙事被打破。欧洲（受益关税带动本土制造）+18%、中国（DeepSeek 让中概重估）+30%、新兴市场都跑赢美股 +12%。同月 12/10 Fed 降息 25bp 到 3.50–3.75%（自 2019 以来首次 9-3 分裂投票），鹰派 dot plot 暗示 2026 年仅再降 25bp。',
       data: { cpi: '2.9%', fedRate: '3.75–4.00%', us10y: '4.30%', nasdaq: '+2%' },
+      expectations: {
+        consensus: '①12 月共识：「美国例外论延续」，sell-side 普遍超配美股、低配 EM；②Fed 12/10 降息 25bp 已 price in（FedWatch 90%），dot plot 共识 2026 年降 75-100bp；③DXY 共识年底回到 102-105 区间。',
+        actual: '①全球股市分化超共识：MSCI EM +25%、欧洲 STOXX 600 +18%、Hang Seng +30%（vs SPX +12%）；②Fed 降息 25bp 但 9-3 分裂（自 2019 以来首次），dot plot 中位数 2026 仅 1 次降息（25bp，vs 共识 75-100bp，鹰 +50-75bp）；③DXY 收 100（vs 共识 103）。',
+        surprise: '✦ 双向 surprise：①EM/欧股大幅超预期（鸽对非美资产）；②Fed dot plot 大幅鹰超预期（鹰对美股）。两个 surprise 共同推动「资金离开美国」叙事。',
+      },
       chain: ['cycle', 'dollar', 'liquidity'],
       steps: [
-        { from: 'cycle', to: 'liquidity', cause: '「美国例外论」被质疑', effect: '资金从美股流向欧股、中概股、新兴市场', why: '2010-2024 年是「美国一枝独秀」时代——所有非美市场都跑输美股。但 2025 年这个范式被挑战：①美国财政恶化 ②AI 不再是美国独占 ③关税战让美国孤立。资金开始「重新平衡」——这是 10 年一遇的转折。' },
-        { from: 'liquidity', to: 'dollar', cause: '资金外流 + 美元政策', effect: '美元指数从 110 跌到 100', why: '美元强势的根基是「全球资金都来美国」。一旦这个动力反转——欧洲、亚洲市场吸引力上升——美元就开始走弱。这是「美元周期」的转折点，可能持续多年。' },
+        {
+          from: 'cycle', to: 'liquidity',
+          expected: 'T-1 共识：「美国一枝独秀」延续 2024 年模式，资金继续 net inflow 美股。EM 跑输是 base case。',
+          actual: '①美国财政恶化 + 关税战自伤 + AI 不再美国独占；②资金从美股净流出到 EM/欧股（EPFR 数据：EM 股票 ETF 11-12 月净流入 +$25B，2020 以来最强）；③MSCI 美国 vs 非美比价 -8%（2010 以来最大相对反转）。',
+          reaction: '12 月：SPX +1.5%、Nasdaq +2%（温和上涨），但 MSCI EM +5%、Hang Seng +6%、STOXX 600 +3%。「美国例外论」交易出现 10 年一遇的转折信号。',
+          why: '2010-2024 年是「美国一枝独秀」时代——所有非美都跑输。这种 15 年趋势的终结需要多重条件同时满足：①美国财政信用受损；②美国 AI 不再独占；③贸易战让美国孤立。2025 年三条件全部满足。这是范式终点。',
+        },
+        {
+          from: 'liquidity', to: 'dollar',
+          expected: 'T-1 共识：美元在 102-105 区间稳定，因为「Fed 仍鹰 + 美国 GDP 仍领先」。',
+          actual: 'DXY 12 月底 100（vs 共识 103，弱 -3%）。EUR/USD 1.10、USD/JPY 145、USD/CNY 7.05。Fed 鹰派 dot plot 也没能拉动美元——意味着「利差对美元的支撑减弱」。',
+          reaction: '12/10 Fed 鹰派 dot plot 后，DXY 反弹仅 +0.5%（vs 历史类似 surprise +1-1.5%），说明美元的「利率敏感性」在下降。',
+          why: '美元强势的根基是「全球资金都来美国」。一旦动力反转——欧亚市场吸引力上升 + 央行去美元化 + 财政信用受损——利率差就压不住资金流出。这是「美元周期」的结构性转折，可能持续 3-5 年。',
+          feedback: '美元走弱 → 非美资产美元计价回报上升 → 吸引更多资金流向非美 → 进一步压制美元。这种「自我强化的弱美元」周期一旦启动，通常持续多年（参考 2002-2008、1985-1995）。',
+        },
       ],
-      insight: '2025 年是「美国例外论」开始动摇的一年。这不是说美国不再领先，而是说「全球只配美股」的策略不再有效。看懂这种结构性变化，需要把眼光从美股扩展到全球——这是 2026 年最重要的功课。',
+      insight: '2025 年是「美国例外论」开始动摇的一年——不是说美国不再领先，而是「全球只配美股」的策略不再有效。Fed 12/10 鹰派 dot plot（2026 仅 1 次降息）反而被市场认为「Fed 太晚反应、必须更快降息」，长端收益率没有跟随短端上行——这是市场不信 Fed 的信号。新手要学的：当一个 15 年范式（美国独大）开始转折时，反转不是渐进的，是「累积小信号 → 突然临界点」。2025 年 4 月 triple loss + 12 月 EM 大幅跑赢就是临界点信号。2026 年最重要的功课：把眼光从美股扩展到全球。',
     },
   ],
 },
 
-// ============================================================
-// 2026 - 今年至今（5 月）
-// ============================================================
+
+// 2026 改写版 - 完整可粘贴
+// 核心改造：从「事件→反应」线性叙事 → 「T-1 共识 vs 实际 = 偏差 → 反应」框架
+// 2026 是当前年份（截至 5 月 15 日），数据全部用 web search 校核到事件发生当天
 '2026': {
   title: '当下进行时',
-  subtitle: '关税继续 · AI 韧性 · 黄金新高',
+  subtitle: '关税精打 · 油价冲击 · AI 资本开支拐点',
   theme: 'NOW UNFOLDING',
-  narrative: '2026 年开年市场延续 2025 年的复杂格局。Q1 经历回调（关税担忧 + AI 估值消化），4 月反弹。Mag7 失去主导地位，「其他 493」反而表现更好。Nvidia 仍在涨但节奏缓和，DigitalOcean 等小盘 AI 股翻倍。这是一年「再平衡」之年。',
+  narrative: '2026 年开年市场延续 2025 末的「软着陆 + AI 牛市」乐观情绪——1/2 标普收创历史新高（CAPE 40.2，仅次于 2000 年互联网泡沫）。但开年 5 个月剧本被三个「预期差」逐个击碎：①1/14 Trump 对先进半导体加 25% Section 232 关税 + 1/20 Greenland 关税威胁让 S&P 单日 -2.1%、Nasdaq -2.4%；②2/20 Anthropic 推出 Claude Code Security 引爆「SaaS 末日」叙事，软件指数月内 -20%+；③3/4 霍尔木兹海峡封锁让 Brent 一个月内从 $72 飙到 $112（+55%），Fed 3/18 被迫 11-1 鹰派 hold（Miran 唯一鸽派 dissent），Q1 Nasdaq 跌 7.11%。4 月 Mag7 财报季放出 $725B 总 capex（Meta 单家上调到 $125-145B），Microsoft/Meta 当日 -6%，Alphabet 因云收入兑现独涨 +34%。5 月 Nvidia 突破 $5.5T → $5.7T，但 5/14 Trump-Xi 北京峰会 H200 出口僵局未解，5/20 财报成关键检验。新手要看的不是 SPY YTD（+8.1% 看似平淡），而是「资金从 Mag7 流到 R2K（小盘 +13.7%）+ Gold（+18%，1 月触 $5,589 历史高点）」的轮动信号——这才是市场对「scoreboard 重写」的真实定价。',
   chart: {
-    cpi:     [2.9, 2.8, 2.7, 2.6, 2.6, null, null, null, null, null, null, null],
+    cpi:     [2.4, 2.4, 3.3, 3.8, 3.8, null, null, null, null, null, null, null],
     fedRate: [3.88, 3.88, 3.63, 3.63, 3.63, null, null, null, null, null, null, null],
-    us10y:   [4.25, 4.30, 4.15, 4.20, 4.10, null, null, null, null, null, null, null],
-    nasdaq:  [-2, -4, -3, 1, 5, null, null, null, null, null, null, null],
+    us10y:   [4.55, 4.30, 4.65, 4.50, 4.40, null, null, null, null, null, null, null],
+    nasdaq:  [-1, -3, -10, -8, -2, null, null, null, null, null, null, null],
   },
   stocks: [
-    { id: 'SPY',  ytd: 2, note: 'Q1 微跌 4 月反弹，全年勉强为正' },
-    { id: 'QQQ',  ytd: 5, note: 'Mag7 失速但 AI 应用股活跃' },
-    { id: 'NVDA', ytd: 21, note: '从 +0% 反弹到 +21%，仍是市值第一' },
-    { id: 'TSLA', ytd: -19, note: 'Mag7 中最差，需求疲软' },
-    { id: 'AAPL', ytd: 5,   note: '继续平淡' },
-    { id: 'TLT',  ytd: 4,   note: '降息预期支撑' },
-    { id: 'BTC',  ytd: 12,  note: '震荡上行' },
-    { id: 'GLD',  ytd: 18,  note: '继续走强，央行购金不停' },
+    { id: 'SPY',  ytd: 8,   note: 'Q1 -7%，4-5 月反弹，YTD 勉强双位数前夜' },
+    { id: 'QQQ',  ytd: 8,   note: 'Mag7 内部分化巨大，整体增速放缓' },
+    { id: 'NVDA', ytd: 25,  note: '$5.5T → $5.7T，5/20 财报决定下半年节奏' },
+    { id: 'TSLA', ytd: -22, note: 'Q1 交付 miss 7,600 辆 + capex 飙到 $25B' },
+    { id: 'GOOGL',ytd: 27,  note: 'Mag7 唯一独门，云收入 +35% 兑现 AI 变现' },
+    { id: 'TLT',  ytd: 2,   note: '降息预期被油价砸碎，长债没救上来' },
+    { id: 'BTC',  ytd: 12,  note: '震荡上行，Iran 风险溢价分流部分资金' },
+    { id: 'GLD',  ytd: 18,  note: '1 月触 $5,589 ATH，央行 Q1 净买 244 吨' },
   ],
   events: [
     {
       month: 'Jan', monthCN: '一月',
-      title: '新年高开低走',
-      headline: '关税扩大 + AI 担忧重燃',
-      summary: '1 月特朗普签署多项行政令，扩大关税范围（钢铝、半导体）。市场担忧 2025 年 4 月剧本重演。同期 Anthropic Claude 4.5 发布、xAI Grok 4 推出，AI 竞争白热化但商业化进展慢于预期。',
-      data: { cpi: '2.9%', fedRate: '3.75–4.00%', us10y: '4.25%', nasdaq: '-2%' },
+      title: '高开急转：从 ATH 到关税恐慌',
+      headline: '2.1% 单日下跌，开年信仰破裂',
+      summary: '1 月开年第一周 S&P 创历史新高（1/2 收 6,940），市场延续 2025 年末「软着陆 + Goldilocks」叙事。但 1/14 Trump 签 Section 232 对先进半导体（H200、MI325X 等）加征 25% 关税；1/20 又抛出 Greenland 关税威胁，S&P 单日 -2.1%、Nasdaq -2.4%。1 月 CPI 因政府停摆延迟到 2/13 才公布，年率 2.4%（低于 Dow Jones 共识 2.5%）。',
+      data: { cpi: '2.4%', fedRate: '3.75–4.00%', us10y: '4.55%', nasdaq: '-1%' },
+      expectations: {
+        consensus: '12 月底市场共识：CME FedWatch 隐含 2026 年 2 次降息（3 月 + 7 月，到 3.00-3.25%），1 月会议 hold 概率 86.2%。S&P 12 月底 CAPE 40.2，1 月 CPI consensus 2.5%（Dow Jones survey），Bloomberg 预期关税以「行业精打」为主、不冲击大盘。',
+        actual: '1/14 Section 232 对先进 chips 加 25% + 1/20 Greenland 关税威胁完全 left field。1 月 CPI 2.4% 低于共识 0.1pp（鸽派意外），但被关税恐慌完全淹没。',
+        surprise: '✦ 双向预期差：①CPI 鸽派意外（2.4% vs 2.5%）本应利好，被关税黑天鹅压住；②关税从 2025 年的「全球普涨」转「行业精打」+ Greenland 这种地缘奇袭超出所有 sell-side 模型。',
+      },
       chain: ['cycle', 'risk', 'inflation'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: '关税进入「行业精细化」阶段', effect: '钢铝、半导体板块波动加剧', why: '2025 年是「全球普涨关税」，2026 年是「行业精确打击」——对具体行业征收更高税。这种关税伤害性更大（针对薄弱环节），但市场反应更分化（不是普跌而是结构性回调）。' },
-        { from: 'risk', to: 'cycle', cause: 'AI 应用商业化进展低于预期', effect: 'Mag7 估值预期下调', why: '2024-2025 年市场预期 AI 应用会在 2026 年大规模商业化，但实际进展更慢——企业级 AI 部署遇到数据、安全、ROI 问题。这种「兑现延迟」让万亿美元 Capex 的回报开始被质疑。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: '12 月底市场已 price in「关税在 2026 转向行业精打」，半导体板块预期受益（TSM 1/9 因台美 $250B 投资协议涨 0.2%）。',
+          actual: '1/14 Section 232 直接对 H200/MI325X 这些已经卖了 18 个月的产品加 25%，市场被打懵——这等于事后追溯涨价。1/20 Greenland 关税完全无人 model。',
+          reaction: '1/20 单日 S&P -2.1%（-143 点收 6,796.86），Nasdaq -2.4%（-561 点收 22,954.32），VIX 从 14 跳到 19。Mag7 单日 -3% 起。',
+          why: '关税本质是「对企业 margin 的隐性税」。但市场对关税的反应不在「关税幅度」而在「沟通方式」——可预测的关税已 price in，奇袭式关税杀波动率溢价。Greenland 让市场重新质疑「2026 是不是 2025 关税剧本的延续」。',
+        },
+        {
+          from: 'risk', to: 'inflation',
+          expected: '1 月 CPI consensus 2.5% YoY，市场预期通胀继续向 2% 收敛 → 给 Fed 上半年降息空间。',
+          actual: 'CPI 2.4% 实际低于共识 0.1pp（数据延后到 2/13 公布），核心 CPI 2.5%。本应是鸽派催化剂。',
+          reaction: '2/13 公布日股指小涨、10Y 跌 4bp。但月内整体反应被关税 + AI 担忧压制——CPI 鸽派惊喜没能传导成风险偏好回升。',
+          why: '通胀数据「鸽派但被忽略」是典型的「叙事压制信号」——当市场注意力被更大的尾部风险（关税、地缘）吸走时，再好的基本面数据也只能引发短反应。新手要学的：CPI 不是孤立信号，而是要看市场当下「在赌什么」。',
+        },
       ],
-      insight: '从 2024 年的「AI 革命」到 2026 年的「AI 兑现压力」——这是技术周期的标准节奏。任何革命都会经历「狂热 → 怀疑 → 落地」三阶段，2026 是怀疑阶段。',
+      insight: '开年第一课：「市场共识」可以在 20 天内被两份执行令推翻。S&P 1/2 创 ATH、1/20 跌 2.1%——中间没有任何宏观数据恶化，纯粹是「预期差冲击」。新手关键观察：①Section 232 关税清单（什么行业被加），②CME FedWatch 1 个月内变动幅度（>30bp 就是定价剧烈重写），③VIX 从 <15 跳到 >18 的速度（衡量市场被打懵程度）。',
     },
     {
       month: 'Feb', monthCN: '二月',
-      title: 'AI 应用股回调',
-      headline: 'Anthropic 工具威胁 SaaS',
-      summary: '2 月 Anthropic 推出代码安全扫描工具，AppLovin 单日 -9.1%（YTD -43.5%）、CrowdStrike -9.8%、Blue Owl Capital -3.4%。市场开始担心：AI 不仅取代人，也在取代很多 SaaS 公司。',
-      data: { cpi: '2.8%', fedRate: '3.75–4.00%', us10y: '4.30%', nasdaq: '-2%' },
+      title: 'SaaS 末日：AI 变成杀手',
+      headline: 'Anthropic 一发布，软件指数 -20%',
+      summary: '2/20 Anthropic 发布 Claude Code Security——能自主扫描企业代码库、找漏洞、自动写补丁的 AI Agent。市场立刻 reprice：如果 AI 能替代 SaaS 工作流，那 CRWD（云安全）、APP（广告）、NET 等估值基础就崩了。2/23 周一开盘 CRWD 单日 -10.6%、APP Q4 财报后 -18%（YTD -33%）。S&P Software & Services Select 指数月内 -20%+，被冠名「SaaSpocalypse」。',
+      data: { cpi: '2.4%', fedRate: '3.75–4.00%', us10y: '4.30%', nasdaq: '-3%' },
+      expectations: {
+        consensus: '1 月底市场对 SaaS 板块共识：JPM/MS sell-side 维持「AI 是 SaaS 增量赋能（co-pilot）」叙事，CRWD 12 个月目标价 $450（隐含 +25%），APP 一致评级 Buy（35 个分析师中 28 个），Anthropic 上一个产品（Claude 4.5）侧重 coding 而非 security。',
+        actual: '2/20 Claude Code Security 直接做「runtime protection」的工作——这是 CRWD 核心产品的存在理由。市场立刻把「AI 是 co-pilot」的乐观预期改写为「AI 是 SaaS 替代品」。',
+        surprise: '✦ 范式翻转预期差：不是「业绩 miss」型预期差，是「商业模式被技术折叠」型预期差。这种 surprise 估值压缩幅度大于普通 miss 2-3 倍。',
+      },
       chain: ['cycle', 'risk'],
       steps: [
-        { from: 'cycle', to: 'cycle', cause: 'AI Agent 开始取代传统 SaaS 工作流', effect: '中等价格 SaaS 公司估值崩盘', why: '一个 AI Agent 可以做以前需要 5 个 SaaS 工具协作才能完成的事。这意味着 SaaS 行业要么「整合到 AI Agent 里」，要么「被 AI Agent 取代」——中间地带不再存在。' },
-        { from: 'risk', to: 'risk', cause: '基金集中砍 SaaS 头寸', effect: '中等市值科技股 -30%+', why: '这是「AI 受益者」和「AI 受害者」的明确分化——市场不再「全面看好科技」。AI 基础设施（Nvidia、Broadcom）继续涨，AI 应用层（SaaS）开始跌。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：AI Agent 是 SaaS 公司的销售工具（如 Salesforce 用 Agentforce 加价），不是替代品。CRWD/APP 在 LLM 时代仍是赢家。',
+          actual: '2/20 Claude Code Security 的 demo 显示：一个 AI Agent 能完成传统需要 5 个安全工具协作的事——「赋能」叙事被「替代」叙事直接覆盖。',
+          reaction: '2/23 周一开盘 CRWD -10.6% 单日，APP 月内 -33%（含 Q4 财报后 -18%），ZS、PANW、SNOW 同步跌 8-15%。S&P Software Select 月内 -20%。',
+          why: '估值 = 未来现金流折现。当市场把「永续增长率」从 +15% 改写为 -5%（被替代），DCF 估值瞬间崩 50%+。这不是基本面恶化，是「市场对终点状态的想象」恶化——比基本面变化威力大得多。',
+          feedback: 'SaaS 板块下跌 → 持有 SaaS 的成长基金被赎回 → 基金被迫卖出更多 SaaS → 跌幅放大。2/23-2/27 一周内软件 ETF（IGV）单周 -9%，其中 1/3 跌幅来自被动赎回。',
+        },
+        {
+          from: 'risk', to: 'risk',
+          expected: 'AI 受益板块（Mag7 + Nvidia + Broadcom）应该继续涨，吸收 SaaS 卖出的资金。',
+          actual: 'Mag7 也跌（指数 -7.3% 月内，2025 年 3 月以来最差）——市场不是「轮动」，是「整体降风险」。资金流向 GLD（+5% 月内）和 R2K（罕见跑赢科技）。',
+          reaction: 'Nasdaq 100 月内 -2.3%（2025/3 以来最差月），Mag7 指数 -7.3%。罗素 2000 月内 +1.8%（防御 + 降息预期）。GLD +5%。',
+          why: '当市场怀疑「AI 革命的具体赢家」时，会暂时退到「不依赖技术叙事」的资产——小盘（被低配）+ 黄金（央行买盘 + 滞胀对冲）+ 现金。这是「叙事真空期」的标准资金行为。',
+        },
       ],
-      insight: '科技股不再是一个整体——AI 时代会分化出「赋能者」和「被颠覆者」。这就是为什么 2026 年的「科技股投资」比 2023-2024 年难得多——你必须挑对赛道。',
+      insight: '2 月给新手的最重要一课：「技术叙事」可以一夜从「赋能」翻转成「替代」——SaaS 投资者从 2023 年「AI co-pilot 让我们更值钱」变成 2026 年「AI Agent 让我们消失」，中间只隔了一次产品发布。可操作信号：①盯 Anthropic/OpenAI 每次大版本发布的 demo 内容（替代了哪个 SaaS 工作流），②被替代赛道的 short interest 短期跳升（2/20-2/27 CRWD 空头持仓 +40%），③软件 ETF（IGV）和 AI 基础设施 ETF（SOXX）的相对强弱反转。',
     },
     {
       month: 'Mar', monthCN: '三月',
-      title: 'Fed 再降息 25bp',
-      headline: '降息支撑市场',
-      summary: '3 月 Fed 降息 25bp 至 3.50–3.75%。Powell 表态「关税通胀压力可控」。市场从年初的悲观情绪中走出，纳指从 -8% 修复到 -3%。',
-      data: { cpi: '2.7%', fedRate: '3.50–3.75%', us10y: '4.15%', nasdaq: '+5%' },
-      chain: ['rates', 'liquidity', 'risk'],
+      title: 'Iran 战争 + Fed 鹰派 hold',
+      headline: '油价 55% 单月飙升，降息梦碎',
+      summary: '3/4 霍尔木兹海峡因 Iran 冲突封锁，Brent 油价从月初 $72 飙到月末 $112（+55%，2022 年俄乌以来最大单月涨幅）。3/18 FOMC 11-1 hold（Miran 唯一鸽派 dissent 主张 -25bp），Powell 称「too soon to know」战争影响。市场原本期待 3 月降息 25bp，被迫重新定价为「2026 年最多 1 次降息」。Nasdaq 自 1/28 ATH 跌 10.27%，正式进入 correction。',
+      data: { cpi: '3.3%', fedRate: '3.50–3.75%', us10y: '4.65%', nasdaq: '-10%' },
+      expectations: {
+        consensus: 'T-1（2 月底）共识：CME FedWatch 隐含 3/18 降息 25bp 概率 65%（因 1 月 CPI 鸽 + SaaS 杀估值已经替 Fed 做了「金融条件收紧」工作）。Brent 油价共识 $75/桶（EIA STEO Feb 报告）。3 月 dot plot 预期 2026 年降息 2 次。',
+        actual: '3/4 霍尔木兹封锁完全 left field——Iran 冲突升级超出所有地缘 model。Brent 月内 $72 → $112（+55.32%）。3/18 FOMC 反而 hold + Powell 鹰派表态，dot plot 收紧到 2026 年 1 次降息。',
+        surprise: '✦ 三重预期差：①地缘黑天鹅（Iran）；②Fed 应「降」却「鹰」（hold + dot plot 上修）；③滞胀第一次进入主流叙事（油价 +55% + 降息预期破灭）。市场重定价幅度堪比 2022/Jan。',
+      },
+      chain: ['inflation', 'rates', 'risk'],
       steps: [
-        { from: 'inflation', to: 'rates', cause: 'CPI 持续向 2% 收敛', effect: 'Fed 有空间继续降息', why: '虽然关税带来一次性通胀冲击，但已经被市场消化。CPI 趋势仍在向 2% 缓慢回落——这给 Fed 提供了「逐步降息」的空间。' },
-        { from: 'rates', to: 'risk', cause: '利率持续下降', effect: '小盘股、地产、长债反弹', why: '降息周期里，利率敏感板块持续受益。罗素 2000 当月 +12%，地产 ETF +8%。这种「轮动」是降息周期的标准特征。' },
+        {
+          from: 'inflation', to: 'rates',
+          expected: 'T-1 共识：3 月 CPI 预期回落到 2.5%，Fed 3/18 降息 25bp 概率 65%（CME FedWatch）。市场已 price in 全年 2 次降息。',
+          actual: '3 月 CPI 跳到 3.3%（油价直接灌注 headline），3/18 Fed 11-1 hold + Miran 鸽派 dissent + dot plot 上修到全年 1 次降息（之前预期 2 次）。',
+          reaction: '3/18 决议公布日 S&P -1.6%、Nasdaq -2.1%。2Y 国债 +18bp 单日，10Y 从 4.30% 跳到 4.65%（月内 +35bp）。Fed funds futures 全年降息预期从 50bp 砍到 20bp。',
+          why: 'Fed 的核心约束是「dual mandate」。当 supply shock（油价）推高 inflation expectations，Fed 即使看到增长放缓也不能降息——降息会让通胀预期 unanchored，重蹈 1970s 滞胀覆辙。Miran 一票 dissent 反而强化了「11 票认为现在不能降」的鹰派信号。',
+        },
+        {
+          from: 'rates', to: 'risk',
+          expected: 'T-1 已 price in 10Y 公允价值 4.30%（基于 2 次降息）。高久期成长股估值基础健康。',
+          actual: '10Y 跳到 4.65%（+35bp 月内），等于成长股折现率上修 35bp + 通胀预期上修 30bp。',
+          reaction: '3 月 Nasdaq 自 1/28 ATH 跌 10.27%（正式 correction），Q1 整体 -7.11%。Mag7 月内 -8%，Tesla -15%。R2K 反而 +3%（受益于油价 + 防御）。',
+          why: '油价飙升 = 「滞」（增长压力）+「胀」（CPI 上行）双杀。这是历史上股票最难赚钱的环境——分子（盈利）跌、分母（折现率）涨。1973-1974、2022 都是这种环境。',
+          feedback: '油价上行 → 通胀预期 up → 长债收益率 up → 高久期股票 down → 持仓型基金被迫减仓 → 加剧跌幅。同时高油价直接打击航空、消费板块利润 → 这些板块下调 → 进一步压制风险偏好。',
+        },
       ],
-      insight: 'Fed 的「慢节奏降息」是这个周期的特色——既不像 2008 年那样紧急救市，也不像 2020 年那样大水漫灌。慢节奏降息适合的是「软着陆 + 结构性挑战」的环境。',
+      insight: '3 月是 2026 年至今教科书级的「预期差时刻」——所有人都在等 Fed 降息，结果等到的是 Fed 鹰派 hold + 滞胀回归。新手记住三个信号：①Brent 油价单月 >20% 涨幅 = 滞胀风险触发，②CME FedWatch 全年降息预期 1 个月内被砍一半 = 估值基础重写，③Nasdaq 跌破 200DMA + R2K 跑赢 = 「risk-off but inflation-on」组合。这个组合在历史上只对应黄金 + 短债 + 必需消费，所有「依赖低利率的故事」（高估值科技、长债、地产）都要回避。',
     },
     {
       month: 'Apr', monthCN: '四月',
-      title: '业绩季 + 反弹启动',
-      headline: 'Mag7 财报分化',
-      summary: '4 月 Q1 财报季：Mag7 整体盈利增长 60%（市场预期 55%），但内部分化——Nvidia 仍超预期，Tesla 大幅低于预期。市场从 -12% 反弹到 +1%。',
-      data: { cpi: '2.6%', fedRate: '3.50–3.75%', us10y: '4.20%', nasdaq: '+4%' },
+      title: 'Mag7 财报：Capex 才是真主角',
+      headline: '$725B 总开支，Alphabet 独活',
+      summary: '4/29 Mag7 「earnings superweek」：MSFT、META、AMZN、GOOGL 四家全部 revenue beat，但市场不看 EPS——只看 capex 指引。Meta 上调 2026 全年 capex 到 $125-145B（之前 $100B），单日 -6%；Microsoft 暗示 Q4 capex >$40B、全年 $190B；Alphabet $180-190B 但云收入 +35% 显示 ROI，单日 +5%（月内 +34%）。Tesla 4/22 Q1 财报 EPS beat（$0.41 vs $0.37）但交付 miss 7,600 辆 + capex 飙到 $25B（之前 $20B），盘后从 +4% 反转跌创 52 周新低 $229.85。4 月 CPI 因油价继续走高跳到 3.8%（共识 3.7%）。',
+      data: { cpi: '3.8%', fedRate: '3.50–3.75%', us10y: '4.50%', nasdaq: '-8%' },
+      expectations: {
+        consensus: 'T-1（3 月底）共识：Mag7 Q1 EPS 同比 +13%，整体 revenue +12%。Capex 总和共识 ~$650B（Wall Street consensus mid-March）。Tesla Q1 交付共识 365,645 辆，EPS $0.37。Alphabet 云收入预期 +28%。',
+        actual: 'Revenue 全部 beat（GOOGL +22%、META +33%、AMZN +17%）。但 capex 总和 $725B（+12% 超共识 $75B）；Tesla 交付 358,023（miss 7,600）+ capex $25B（超 $5B）。',
+        surprise: '✦ 「分子分母双向 surprise」：分子（盈利）超预期但分母（capex）超预期更多——市场用「单位 capex 产生多少 incremental revenue」做新定价。Alphabet 云增长 +35% 证明 ROI、独涨；Meta/MSFT「烧钱看不到回报」、被砸。',
+      },
       chain: ['risk', 'cycle'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: 'Mag7 内部业绩开始分化', effect: '「整体投资 Mag7」策略失效', why: '过去 3 年 Mag7 整体跑赢市场，2026 开始内部分化巨大——Nvidia +21%、Tesla -19%。这意味着「无脑买 Mag7 ETF」不再有效，必须开始「挑公司」。这是牛市进入成熟期的特征。' },
-        { from: 'risk', to: 'risk', cause: '业绩超预期 + 估值已部分消化', effect: '市场从恐慌中修复', why: '4 月反弹的本质是：①Q1 业绩证明 AI 收入是真实的；②股价已经反映了悲观预期。当这两个条件同时满足，反弹就开始。' },
+        {
+          from: 'risk', to: 'cycle',
+          expected: 'T-1 共识：Mag7 Q1 EPS 同比 +13%，市场已 price in「AI 资本开支稳定 in $600-700B 区间」。Tesla 共识 EPS $0.37、交付 365K 辆。',
+          actual: '盈利全部 beat，但 capex 总和 $725B（超共识 +$75B），Meta 单家上调到 $125-145B（之前 $100B），Tesla 交付 miss 7,600 辆 + capex 从 $20B 飙到 $25B。',
+          reaction: 'Meta 4/29 盘后 -6%、MSFT 盘后 -3%；Alphabet 因云收入 +35% 兑现 capex ROI 反而 +5%（月内 +34%，Mag7 唯一独门）。Tesla 4/22 EPS beat 仍跌创 52 周新低 $229.85。',
+          why: '财报季市场重定价的不是「beat or miss」，是「ROI 兑现度」——同样烧 $190B，Microsoft 让市场看到的是「成本」，Alphabet 让市场看到的是「云收入 +35%」。前者杀估值，后者扩估值。这是 AI capex 周期从「盲信」转「兑现检验」的标志性一月。',
+          feedback: 'Meta/MSFT capex 上调 → 半导体（NVDA、AVGO）订单可见性上升 → NVDA 月内 +15% → 强化「卖铲子的赢」叙事 → Mag7 内部资金从「应用层」流向「基础设施层」。',
+        },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 油价共识回落到 $90/桶（基于 Iran 局势缓和预期），4 月 CPI 共识 3.7% YoY、核心 2.7%。',
+          actual: '4 月底 Brent 仍在 $112-126（4/30 触 wartime high $126），4 月 CPI 3.8%（超共识 0.1pp）、核心 2.8%（超 0.1pp）。',
+          reaction: '5/12 CPI 公布日股市反应 muted（已 price in），但 10Y 维持 4.50%（高位震荡）。市场把降息预期推到 9 月以后，2026 全年降息预期降到 0-1 次。',
+          why: '滞胀剧本被 4 月 CPI 进一步确认——油价短期内回不去 $80，Fed 短期内不能降息。这种环境下「现金 + 黄金 + 必需消费」是少数赢家，「成长股 + 长债 + 周期股」三杀。',
+        },
       ],
-      insight: '财报季是市场的「真相时刻」——预期可以扭曲股价，但财报会重新校准。理解这点，就能在每个季度的关键节点把握机会。',
+      insight: '4 月给新手最反直觉的一课：财报 beat 不一定涨。Meta revenue +33% + EPS beat 50% 还是单日 -6%——因为 capex 上调让市场质疑「ROI 兑现速度」。可操作信号：①盯 Mag7 capex 指引上修幅度（>10% 上修 = 卖盈利、买卖铲子），②盯 Alphabet 云收入增速 vs Microsoft Azure（差距扩大 = AI 变现马太效应），③Tesla 交付数 vs 共识每季度的偏差（持续 miss = Tesla 估值锚从「成长股」转「周期股」）。',
     },
     {
       month: 'May', monthCN: '五月',
-      title: 'Nvidia 5.5 万亿 + Trump-Xi 峰会',
-      headline: '当下时刻',
-      summary: '5 月 13 日 Nvidia 市值突破 5.5 万亿美元，成为史上首家。同日 Trump-Xi 峰会，市场期待中美贸易缓和。BofA 预计 2026 是「AI 销售加速年」，Nvidia 5 月 20 日财报关注度爆棚。',
-      data: { cpi: '2.6%', fedRate: '3.50–3.75%', us10y: '4.10%', nasdaq: '+4%' },
+      title: 'Nvidia $5.7T + Trump-Xi 北京峰会',
+      headline: '当下时刻：5/20 财报 + H200 僵局',
+      summary: '5/13 Nvidia 市值突破 $5.5T（盘中高 $227.16），5/14 跳到 $5.7T，超过白银成全球第二大资产（仅次黄金）。同期 5/14-15 Trump-Xi 北京峰会——美方批准 Alibaba/Tencent/ByteDance/JD/Lenovo 等约 10 家中国公司每家最多购买 75,000 颗 H200，但中方指示企业暂缓订单（H200 出口议题未在双边会议讨论）。Nvidia 盘前 -3.07%。BofA 5/8 报告称「2026 是 AI 销售加速年」，5/20 NVDA Q1 FY27 财报（共识 revenue $78.8B vs 公司指引 $78B；EPS $1.77）成全市场关注焦点——决定是「AI 周期再加速」还是「估值过高」剧本兑现。',
+      data: { cpi: '3.8%', fedRate: '3.50–3.75%', us10y: '4.40%', nasdaq: '-2%' },
+      expectations: {
+        consensus: 'T-1（4 月底）共识：①NVDA Q1 FY27 revenue Wall Street consensus $78.8B（高于公司指引 $78B 约 $400M），EPS $1.77，YoY +77%；②Trump-Xi 峰会预期达成 H200 大单 + 稀土协议（Polymarket 隐含概率 55%）；③5 月 FOMC（4/29）已 hold，市场预期 6 月会议 hold 概率 90%（CME FedWatch）。',
+        actual: '①NVDA 市值 $5.5T → $5.7T 单周提前 price in 财报 beat；②5/14-15 峰会 H200 议题未谈，中国实质暂缓订单——Nvidia 中国市占率仍是 0；③Iran 油价持续高位，6 月降息几无可能。',
+        surprise: '✦ 双向尾部风险：①如果 5/20 NVDA revenue 不到 $80B 或 Q2 指引 <$85B → 当前 $5.7T 估值缺乏继续上行的盈利支撑（PE 32x 当前 = 最佳情形已 price in）；②如果 H200 在 6 月仍未出货 → 中国 datacenter 营收预期被市场归零 → 估值锚向下重置 10-15%。',
+      },
       chain: ['cycle', 'risk'],
       steps: [
-        { from: 'cycle', to: 'risk', cause: 'AI 资本开支重新加速', effect: 'Nvidia 估值重估到 5.5 万亿', why: 'Nvidia 当前 PE 大约 32 倍——和一年前接近。这意味着股价上涨主要来自盈利增长（季度收入翻 1.7 倍），而不是估值膨胀。这种「业绩驱动 + 估值合理」的组合，是健康牛股的特征。' },
-        { from: 'risk', to: 'cycle', cause: 'Trump-Xi 峰会期待 + AI 周期再确认', effect: '风险偏好回升', why: '两个利好同时出现：①政治面有缓和预期；②产业面有再加速预期。市场情绪从 Q1 的悲观转向 Q2 的谨慎乐观。但「真正确认」要等 5 月 20 日 Nvidia 财报。' },
+        {
+          from: 'cycle', to: 'risk',
+          expected: 'T-1 共识：NVDA Q1 FY27 revenue $78.8B（vs 公司指引 $78B），EPS $1.77，data center 收入占比 >88%。市场已 price in「revenue beat $1-2B + Q2 指引 raised」。',
+          actual: '5/13-14 NVDA 市值 $5.5T → $5.7T 单周 +$200B，相当于市场提前一周把财报 beat 全 price in。当前 PE 32x（与 12 个月前持平）—— 估值不算贵，但「beat 必须超越已 price in 部分」的门槛被抬高。',
+          reaction: '5/13-14 NVDA +4% 单日 +$200B 市值。但 5/15 因 Trump-Xi 峰会 H200 僵局开盘 -3.07%（盘前），月内涨幅从 +18% 收窄到 +12%。市场进入「等财报 + 等中国突破」的等待状态。',
+          why: '$5.7T 市值 = 当前 4 个季度 trailing revenue ~$200B × 28x P/S。PE 32x 看似合理，但「合理」基于「AI capex 周期持续 2-3 年」假设。一旦 5/20 财报或 Q2 指引显示「订单饱和」或「中国市场归零定价」，估值倍数会从 32x 直接压到 25x（-22%）。这是「成功故事」的悖论——故事越完美，预期越高，越容易出预期差。',
+        },
+        {
+          from: 'risk', to: 'cycle',
+          expected: 'T-1 共识：Trump-Xi 峰会会落地 H200 大单（市场预期 ~$50B 中国订单解锁）+ 稀土协议 + 关税缓和。',
+          actual: '5/14-15 峰会 H200 议题完全未谈，中方指示企业暂缓订单（即使美方批准），稀土协议未落地。中国市场 H200 营收预期实质归零。',
+          reaction: 'NVDA 5/15 盘前 -3.07%，月内表现从 +18% 修正到 +12%。Mag7 内部分化继续：GOOGL 月内 +5%、TSLA -8%。GLD 月内 +3%（地缘溢价 + 央行继续买）。',
+          why: '中美科技脱钩进入「双方都不愿明说但实际执行」的稳定态——美方批 export license 是政治姿态，中方不下单是产业政策。这种「软脱钩」对市场比「硬脱钩」更难定价——预期需要慢慢被磨掉。NVDA 中国市占从 30% → 0% 不是一次性 reprice，是季度性侵蚀。',
+        },
       ],
-      insight: '当下时刻最难写——因为还在发生中。但我们已经能看到的是：①AI 不会被 DeepSeek 终结，反而加速；②关税不会全面回退，会持续调整；③市场学会了「在不确定性中前进」。这是 2026 年至今的核心叙事。',
+      insight: '5 月写到这里——5/15 是当下时刻，5/20 NVDA 财报是下一个最大「预期差检验」。新手记住：①NVDA Q1 revenue 必须超 $80B 才算「真 beat」（共识 $78.8B 已 price in），Q2 指引必须 >$85B 才算「持续 beat」；②H200 中国出货量是季度财报新增的隐含 KPI，归零情景要内化为 base case；③盯 BAC/JPM 在 5/21 早间的 NVDA 评级和目标价调整——这是「真共识」转换的信号。剧本翻转的两个观察点：(a) NVDA 5/20 后 24 小时如果跌 >10%，「AI 牛市」叙事会立刻被「估值泡沫」叙事接管，触发 SOXX、Mag7 整体 -15%；(b) 如果 Iran 局势 6 月缓和、Brent 跌回 $80 → Fed 9 月降息 25bp 概率重回 50%+ → 长债 + R2K + 高估值科技集体反弹 5-10%。',
     },
   ],
 },
+
 
 };
 
@@ -968,6 +1915,9 @@ function CausalChainDetailed({ steps }) {
         const fromC = CONCEPTS.find(x => x.id === step.from);
         const toC = CONCEPTS.find(x => x.id === step.to);
         const isLast = i === steps.length - 1;
+        // 向后兼容：旧数据 cause/effect，新数据 expected/actual/reaction/feedback
+        const expected = step.expected || step.cause;
+        const actual = step.actual || step.effect;
         return (
           <div key={i} className="fade-up relative" style={{animationDelay: `${i*0.12}s`}}>
             <div className="flex items-start gap-6 pt-6">
@@ -995,23 +1945,58 @@ function CausalChainDetailed({ steps }) {
                 </div>
                 <div className="grid md:grid-cols-2 gap-4 mb-4">
                   <div className="p-4 border-l-2" style={{borderColor: 'var(--rule-strong)', background: 'rgba(255,255,255,0.02)'}}>
-                    <p className="mono text-[10px] tracking-widest text-[color:var(--ink-faint)] mb-2">起因</p>
-                    <p className="serif-sc text-sm leading-relaxed text-[color:var(--ink)]">{step.cause}</p>
+                    <p className="mono text-[10px] tracking-widest text-[color:var(--ink-faint)] mb-2">T-1 市场共识</p>
+                    <p className="serif-sc text-sm leading-relaxed text-[color:var(--ink)]">{expected}</p>
                   </div>
                   <div className="p-4 border-l-2" style={{borderColor: 'var(--accent)', background: 'rgba(212,165,116,0.04)'}}>
-                    <p className="mono text-[10px] tracking-widest text-[color:var(--accent)] mb-2">结果</p>
-                    <p className="serif-sc text-sm leading-relaxed text-[color:var(--ink)]">{step.effect}</p>
+                    <p className="mono text-[10px] tracking-widest text-[color:var(--accent)] mb-2">实际值 / 偏差</p>
+                    <p className="serif-sc text-sm leading-relaxed text-[color:var(--ink)]">{actual}</p>
                   </div>
                 </div>
+                {step.reaction && (
+                  <div className="p-4 mb-4" style={{background: 'rgba(196,69,54,0.05)', borderLeft: '2px solid #c44536'}}>
+                    <p className="mono text-[10px] tracking-widest mb-2" style={{color: '#c44536'}}>▸ 市场即时反应</p>
+                    <p className="serif-sc text-sm leading-relaxed text-[color:var(--ink)]">{step.reaction}</p>
+                  </div>
+                )}
                 <div className="pl-4 py-2 border-l border-dashed" style={{borderColor: 'var(--rule-strong)'}}>
                   <p className="mono text-[10px] tracking-widest text-[color:var(--ink-dim)] mb-2">▸ 背后机制</p>
                   <p className="serif-sc text-sm leading-loose text-[color:var(--ink-dim)] italic">{step.why}</p>
                 </div>
+                {step.feedback && (
+                  <div className="mt-3 pl-4 py-2 border-l border-dashed" style={{borderColor: '#a87d9a'}}>
+                    <p className="mono text-[10px] tracking-widest mb-2" style={{color: '#a87d9a'}}>↻ 反身性循环</p>
+                    <p className="serif-sc text-sm leading-loose italic" style={{color: '#a87d9a'}}>{step.feedback}</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
         );
       })}
+    </div>
+  );
+}
+
+function ExpectationBanner({ expectations }) {
+  if (!expectations) return null;
+  return (
+    <div className="mt-8 mb-10 p-6 border" style={{borderColor: 'var(--rule-strong)', background: 'rgba(122,136,150,0.04)'}}>
+      <p className="mono text-[10px] tracking-[0.3em] mb-4" style={{color: 'var(--accent)'}}>预期差 · EXPECTATION GAP</p>
+      <div className="grid md:grid-cols-3 gap-5">
+        <div>
+          <p className="mono text-[10px] tracking-widest text-[color:var(--ink-faint)] mb-2">T-1 市场共识</p>
+          <p className="serif-sc text-sm leading-relaxed text-[color:var(--ink-dim)]">{expectations.consensus}</p>
+        </div>
+        <div>
+          <p className="mono text-[10px] tracking-widest text-[color:var(--ink-faint)] mb-2">实际发生</p>
+          <p className="serif-sc text-sm leading-relaxed text-[color:var(--ink)]">{expectations.actual}</p>
+        </div>
+        <div className="p-3" style={{background: 'rgba(212,165,116,0.08)', borderLeft: '2px solid var(--accent)'}}>
+          <p className="mono text-[10px] tracking-widest mb-2" style={{color: 'var(--accent)'}}>偏差幅度</p>
+          <p className="serif-sc text-sm leading-relaxed font-medium" style={{color: 'var(--ink)'}}>{expectations.surprise}</p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1804,6 +2789,8 @@ function App() {
                   <p className="mono text-[10px] tracking-widest text-[color:var(--ink-dim)] mb-1">概念路径</p>
                   <CausalChainCompact chain={event.chain} />
                 </div>
+
+                <ExpectationBanner expectations={event.expectations} />
 
                 <div className="mt-12 mb-8">
                   <div className="flex items-baseline justify-between mb-2 pb-3 rule-bot">
